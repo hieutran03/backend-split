@@ -184,7 +184,7 @@ Backend và Engine dùng **database riêng**; thiết kế ở [integration.md](
 | ID | Task | Owner | Trạng thái |
 |---|---|---|---|
 | SYNC-01 | Đồng bộ schema 6 bảng của W1 với DB dựng bằng Alembic (dump `python-schema.sql`, tên FK/PK thật, default DB, CHECK, index FTS) — [nhật ký 018](journal/018-dong-bo-schema-alembic.md) | 🤖 | [r] |
-| SYNC-03 | Đồng bộ artifact ↔ repo ↔ Python `80d9bc9b`: mục ◆ trong artifact, script `sync-route-mapping.mjs`, cờ rich E1/E3/E4; danh sách việc cần Hiếu quyết. 26/11: thống nhất thuật ngữ ([glossary.md](glossary.md)), kế hoạch và kiến trúc giữa artifact và repo, chốt các điểm còn lệch — [nhật ký 018 v1.4](journal/018-dong-bo-schema-alembic.md) | 🤖 | [r] |
+| SYNC-03 | Đồng bộ artifact ↔ repo ↔ Python `80d9bc9b`: mục ◆ trong artifact, script `sync-route-mapping.mjs`, cờ rich E1/E3/E4; danh sách việc cần Hiếu quyết. 26/11: thống nhất thuật ngữ ([glossary.md](glossary.md)), kế hoạch và kiến trúc giữa artifact và repo, chốt các điểm còn lệch — [nhật ký 018 v1.4](journal/018-dong-bo-schema-alembic.md). 30/11: tổng hợp điểm tranh cãi — [nhật ký 023](journal/023-tong-hop-diem-tranh-cai.md) | 🤖 | [r] |
 | DEMO-01 | Script demo `pnpm demo`: dựng DB `<db>_demo`, chạy app trong tiến trình với mock Engine, 14 kịch bản HTTP thật cho mọi task đã xong; log đủ request/response/SQL/check ra màn hình và `logs/`; exit 1 khi có check sai — [nhật ký 022](journal/022-demo-script.md), [demo.md](demo.md) | 🤖 | [r] |
 | ENG-01 | Đối chiếu & freeze hợp đồng V3/E1 với code Python (`events.py`, `workflow.py`, `ai_sdk_v6.py`, `internal_sse.py`) — đã có repo chatbot, làm trước W4; chốt `ModelRuntimeV1` với `ModelConfigService` và E7 (sinh task plan) có cần `modelRuntime` không | 🤖 | [ ] |
 | ENG-02 | Mock Engine **dạng HTTP server** riêng (`pnpm mock:engine`) để test `HttpAiEngineClient` + timeout im lặng | 🤖 | [ ] |
@@ -198,7 +198,7 @@ Backend và Engine dùng **database riêng**; thiết kế ở [integration.md](
 
 Chỉ gồm việc ảnh hưởng chính sách bảo mật, FE, hạ tầng hoặc phân công người. Lựa chọn kỹ thuật khác Claude tự chọn và
 ghi lý do trong nhật ký (điểm tranh cãi `TC-n`, danh sách đủ ở [journal/README.md](journal/README.md#điểm-tranh-cãi)).
-Chưa quyết thì Claude chạy phương án tạm và **hỏi lại khi bắt đầu task ở cột "Hạn"**.
+Chưa quyết thì Claude chạy phương án tạm và **hỏi lại khi bắt đầu task ở cột "Hạn"**. Xem theo mốc, cùng mọi điểm tranh cãi khác: [nhật ký 023](journal/023-tong-hop-diem-tranh-cai.md).
 
 | Việc | Đang chạy tạm | Vì sao cần Hiếu | Hạn | Chi tiết |
 |---|---|---|---|---|
@@ -271,3 +271,4 @@ _(Hiếu ghi nhận xét ở đây hoặc comment trong code; Claude xử lý xo
 | 2026-11-26 | 🤖 | DEMO-01: `pnpm demo` — 14 kịch bản, 109 bước, 258 check chạy HTTP thật trên DB `chatbot_demo` (~9 s); demo tìm ra signup chưa cắt khoảng trắng email như Python ⇒ sửa (TC-73), và `sort` lạ bị bỏ qua (TC-74, mở). Rà lại repo (agent độc lập, đối chiếu từng điểm): sửa 11 comment code lệch (OBX-02, "Engine share", migration FTS sai tên, TC-41/49 đã đóng…), how-to-add-a-module (`[~]`→`[r]`, cây thư mục FB-01), engine-contract (fork không dùng summary nguồn, D24 chưa chặn), 8 đoạn nhật ký chưa gạch, docker-compose Redis bật AOF cho `WAITAOF`; artifact version 14 (19 module, H8 `/docs`). |
 | 2026-11-26 | 🤖 | Thống nhất tài liệu (SYNC-03, nhật ký 018 v1.4) theo yêu cầu Hiếu: thêm [glossary.md](glossary.md) làm nơi duy nhất định nghĩa thuật ngữ và ký hiệu (artifact chép lại); PLAN đổi "Phase" thành "đợt W1–W6", gộp hai bảng câu hỏi thành "Việc cần Hiếu quyết" (bỏ mã Q); artifact mục 5 viết lại theo kiến trúc clean của repo, bỏ "đợt M1–M6"; chốt 10 điểm còn lệch (bảng "Đã chốt ngày 26/11"). Code: `sort` lạ dùng thứ tự mặc định, Swagger ghi thứ tự mặc định từng danh sách (mô tả tham số query giờ hiện trong Swagger UI), thêm 5 test. |
 | 2026-11-30 | 🤖 | Rà bảng điểm tranh cãi (SYNC-03, nhật ký 018 v1.5) theo câu hỏi của Hiếu "cần chốt gì để làm tiếp": dòng trạng thái ở 11 nhật ký chưa theo kết quả đối chiếu Python 18/11 và các điểm chốt 26/11 ⇒ gạch và sửa tại chỗ (TC-2, 7, 10, 17, 18, 21, 31, 32, 41, 46, 48, 49, 51, 53, 54, 55, 57); thêm việc "tin nhắn có trả `suggestedQuestions`, `interrupt` như Python" (TC-37) vào "Việc cần Hiếu quyết". Không đổi code. |
+| 2026-11-30 | 🤖 | Nhật ký [023](journal/023-tong-hop-diem-tranh-cai.md): tổng hợp 74 điểm tranh cãi theo nhóm (Hiếu cần chốt, xem kiến trúc, hoãn, Claude tự chọn, đã đóng) và theo mốc, link về khối gốc. Từ nay điểm đổi trạng thái mà chức năng không đổi chỉ sửa 023 và bảng README, không sửa từng nhật ký (Hiếu muốn một chỗ xem). |

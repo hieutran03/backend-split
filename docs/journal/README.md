@@ -35,8 +35,11 @@ File đặt tên `NNN-ten-chuc-nang.md`, số tăng dần theo thứ tự làm. 
 | 020 | [Tin nhắn dạng UIMessage cho AI SDK](020-ui-message-projection.md) | MSG-02 (A26) | 2026-11-18 | chờ review |
 | 021 | [Tách database backend ↔ Engine](021-tach-database.md) | DS-01 | 2026-11-20 | chờ review |
 | 022 | [Script demo chạy toàn bộ chức năng](022-demo-script.md) | DEMO-01 | 2026-11-26 | chờ review |
+| 023 | [Tổng hợp điểm tranh cãi](023-tong-hop-diem-tranh-cai.md) | SYNC-03 | 2026-11-30 | chờ review |
 
 ## Điểm tranh cãi
+
+Xếp theo nhóm (ai cần quyết, hạn, đang chạy tạm gì) và theo mốc: [023](023-tong-hop-diem-tranh-cai.md). Bảng dưới là danh sách phẳng.
 
 | TC | Câu hỏi | Trạng thái | File |
 |---|---|---|---|
@@ -165,3 +168,4 @@ Quy ước:
   trạng thái của **TC** liên quan, không xoá nội dung cũ (gạch đi nếu bị thay thế) — để đọc lại vẫn
   thấy vì sao từng đổi ý.
 - Điểm tranh cãi cần Hiếu quyết được liệt kê ở mục "Việc cần Hiếu quyết" của PLAN (gọi bằng tên, trỏ về `TC-n`); điểm khác chỉ nằm ở bảng trên.
+- Điểm đổi trạng thái mà chức năng không đổi ⇒ sửa nhật ký tổng hợp [023](023-tong-hop-diem-tranh-cai.md) và bảng trên, không cần sửa dòng trạng thái ở từng nhật ký gốc (Hiếu, 30/11).
