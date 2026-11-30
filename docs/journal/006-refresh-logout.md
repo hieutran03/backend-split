@@ -191,7 +191,8 @@ Thử đổi JWT cũ: đặt `JWT_LEGACY_REFRESH_UNTIL` (vd. `2030-01-01T00:00:0
   - B) Ân hạn vài giây — vé vừa xoay vẫn được dùng lại trong N giây và trả lại *cùng* vé mới; an toàn kém
     hơn, phải lưu thêm thông tin (vé mới dạng thô không lưu được ⇒ cần thiết kế thêm).
 - **Đang chọn:** A — đúng spec, đơn giản, an toàn nhất. Đã đo: 5 request song song ⇒ 1 thành công, 4 bị chặn.
-- **Trạng thái:** tạm chọn — **FE/sidecar phải xếp hàng các lần refresh** (một lần tại một thời điểm).
+- **Trạng thái:** tạm chọn — **chờ Hiếu**, cần FE đồng ý (nằm trong "Việc cần Hiếu quyết" của PLAN; ghi rõ 30/11).
+  **FE/sidecar phải xếp hàng các lần refresh** (một lần tại một thời điểm).
 - **Nếu đổi sang B:** thêm cột (vd. `rotated_at`) + lưu bản mã hoá của vé kế tiếp — cần migration expand.
 - **Đối chiếu Python (2026-11-18):** Python không xoay vòng (refresh chỉ trả access mới, gọi song song đều thành công) ⇒ "FE phải refresh tuần tự" là **ràng buộc mới** với FE, cần báo FE ([019](019-doi-chieu-hanh-vi-python.md)).
 
@@ -221,6 +222,7 @@ Thử đổi JWT cũ: đặt `JWT_LEGACY_REFRESH_UNTIL` (vd. `2030-01-01T00:00:0
 | v1.1 | 2026-11-18 | Ghi nhận hành vi Python (refresh không xoay vòng, logout no-op) ở TC-21/22 — không đổi code | [019](019-doi-chieu-hanh-vi-python.md) |
 | v1.2 | 2026-11-25 | Hạn đổi refresh cũ tính từ cutover, không phải W1 | Hiếu thấy bài còn theo quyết định cũ (DB dùng chung) |
 | v1.3 | 2026-11-26 | AUTH-03 đã làm | Rà 26/11: đoạn còn ghi là chưa làm, dù task đã xong |
+| v1.4 | 2026-11-30 | TC-21 ghi rõ chờ Hiếu, như PLAN | Rà bảng điểm tranh cãi 30/11: dòng trạng thái chưa theo kết quả đã có |
 
 ## Gợi ý review
 

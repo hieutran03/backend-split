@@ -135,7 +135,7 @@ Phần chống race dựa vào khoá của Postgres, nên đã kiểm bằng ch�
 ### TC-46 — Gắn/gỡ có đổi `updated_at` của hội thoại
 - **Bối cảnh:** không rõ Python có đổi không.
 - **Đang chọn:** có đổi. Hội thoại vì vậy nhảy lên đầu danh sách (`-updatedAt`).
-- **Trạng thái:** tạm chọn — đối chiếu khi có code Python.
+- **Trạng thái:** ~~tạm chọn — đối chiếu khi có code Python.~~ **Đóng (2026-11-18)** — khớp Python.
 - **Đối chiếu Python (2026-11-18):** **khớp Python** — `onupdate=func.now()` đổi `updated_at` khi gắn/gỡ; gắn lại đúng project cũ thì không UPDATE ([019](019-doi-chieu-hanh-vi-python.md)).
 
 ### TC-47 — Response của PJ6/PJ7
@@ -150,3 +150,4 @@ Phần chống race dựa vào khoá của Postgres, nên đã kiểm bằng ch�
 |---|---|---|---|
 | v1 | 2026-11-11 | PJ6/PJ7; PJ5 gỡ hội thoại + khoá theo thứ tự; A7 khoá project khi tạo | PJ-06, PJ-05 |
 | v1.1 | 2026-11-18 | TC-45/46/47 đối chiếu Python — không đổi code | [019](019-doi-chieu-hanh-vi-python.md) |
+| v1.2 | 2026-11-30 | TC-46: dòng trạng thái ⇒ đóng | Rà bảng điểm tranh cãi 30/11: dòng trạng thái chưa theo kết quả đã có |

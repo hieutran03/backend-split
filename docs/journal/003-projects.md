@@ -154,7 +154,8 @@ lấy token thứ hai bằng `pnpm -s token:dev` kèm `OTHER_USER_ID` trong [scr
 - **Đang chọn:** chưa làm (v1 chỉ xoá project, hội thoại giữ nguyên `project_id` trỏ tới project đã xoá).
   Nghiêng về A.
 - **Cập nhật 2026-11-11:** đã làm A ở PJ-05, đúng spec PJ5 — xem [nhật ký 015](015-project-va-hoi-thoai.md).
-- **Trạng thái:** **mở** — task PJ-05, cần đối chiếu Python.
+- **Trạng thái:** ~~**mở** — task PJ-05, cần đối chiếu Python.~~ **Đóng (2026-11-11):** A, theo spec PJ5
+  ([015](015-project-va-hoi-thoai.md)).
 
 ### TC-11 — Giới hạn độ dài `instructions`
 - **Bối cảnh:** DB là `text` (không giới hạn); spec không nói. Instructions đi vào mọi lượt chat ⇒ quá dài
@@ -185,6 +186,7 @@ lấy token thứ hai bằng `pnpm -s token:dev` kèm `OTHER_USER_ID` trong [scr
 | v1.2 | 2026-11-20 | Payload `project.deleted` có kiểu theo `src/contracts/events`; đi qua Redis Streams | [021](021-tach-database.md) |
 | v1.3 | 2026-11-25 | "Gửi tới Engine (OBX-02)" ⇒ relay Redis Streams (BUS-01) | Hiếu thấy bài còn theo quyết định cũ (DB dùng chung) |
 | v1.4 | 2026-11-26 | PJ-05, PJ6–PJ7 đã làm; còn PJ8–PJ9 | Rà 26/11: đoạn còn ghi là chưa làm, dù task đã xong |
+| v1.5 | 2026-11-30 | TC-10: dòng trạng thái ⇒ đóng (đã làm A ở PJ-05) | Rà bảng điểm tranh cãi 30/11: dòng trạng thái chưa theo kết quả đã có |
 
 ## Gợi ý review
 

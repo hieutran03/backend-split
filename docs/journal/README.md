@@ -41,12 +41,12 @@ File đặt tên `NNN-ten-chuc-nang.md`, số tăng dần theo thứ tự làm. 
 | TC | Câu hỏi | Trạng thái | File |
 |---|---|---|---|
 | TC-1 | Layered hay clean architecture | **đóng 26/11** — clean vừa phải | 001 |
-| TC-2 | Module mỗi context hay 1 composition root | tạm chọn | 001 |
+| TC-2 | Module mỗi context hay 1 composition root | **đóng 26/11** — mỗi miền một Nest module | 001 |
 | TC-3 | zod hay class-validator | tạm chọn | 001 |
 | TC-4 | TypeORM có quản schema không | chốt: không `synchronize`; từ 20/11 migration là schema DB backend | 001 |
 | TC-5 | Chấp nhận token cũ không `type` | chốt (D19) | 001 |
 | TC-6 | Mock in-process hay HTTP server | tạm chọn in-process | 002 |
-| TC-7 | Hợp đồng V3 DRAFT | **mở** | 002 |
+| TC-7 | Hợp đồng V3 DRAFT | **mở** — Claude đối chiếu ở ENG-01 | 002 |
 | TC-8 | Marker trong tin nhắn hay header | tạm chọn marker | 002 |
 | TC-9 | Client ngắt có huỷ lượt (D5) | **mở** | 002 |
 | TC-10 | Xoá project có hội thoại | **đóng** — gỡ liên kết (PJ5) | 003 |
@@ -60,7 +60,7 @@ File đặt tên `NNN-ten-chuc-nang.md`, số tăng dần theo thứ tự làm. 
 | TC-18 | Mật khẩu ≤ 72 byte | **đóng** | 005, 019 |
 | TC-19 | TTL refresh token 30 ngày | chờ Hiếu | 005 |
 | TC-20 | Context `identity` gộp auth + users | tạm chọn | 005 |
-| TC-21 | Refresh song song: nghiêm ngặt hay ân hạn | tạm chọn nghiêm ngặt | 006 |
+| TC-21 | Refresh song song: nghiêm ngặt hay ân hạn | tạm chọn nghiêm ngặt — chờ Hiếu | 006 |
 | TC-22 | Logout allDevices vô hiệu access token | chờ Hiếu | 006 |
 | TC-23 | Logout vé người khác ⇒ 0 | tạm chọn | 006 |
 | TC-24 | Logout cần access token | tạm chọn | 006 |
@@ -76,7 +76,7 @@ File đặt tên `NNN-ten-chuc-nang.md`, số tăng dần theo thứ tự làm. 
 | TC-34 | `threadIds` chụp lúc xoá | tạm chọn | 011 |
 | TC-35 | messages join thẳng bảng `conversations` | tạm chọn — **Hiếu xem** | 012 |
 | TC-36 | Index FTS tin nhắn: 1 migration viết tay | **đóng 26/11** — ngoại lệ được phép | 012, 018 |
-| TC-37 | Trường MessageView so với Python | tạm chọn | 012 |
+| TC-37 | Trường MessageView so với Python (`suggestedQuestions`, `interrupt`) | chờ Hiếu | 012 |
 | TC-38 | `include=feedback` ⇒ 400 tới FB-01 | **đóng** (FB-01) | 012, 014 |
 | TC-39 | Phân trang S2, không cursor | theo spec | 012 |
 | TC-40 | `messageCount` luôn có | tạm chọn | 013 |

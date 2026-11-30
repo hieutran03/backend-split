@@ -189,11 +189,13 @@ Thêm 7 unit test, tổng cộng 88:
 - **Chưa có:**
   - `feedback` ⇒ FB-01;
   - `interrupt` ⇒ W4;
-  - `suggestedQuestions`: chưa rõ Python lấy từ đâu (có thể từ `message_metadata`), nên không đoán.
-- **Trạng thái:** tạm chọn.
+  - `suggestedQuestions`: ~~chưa rõ Python lấy từ đâu (có thể từ `message_metadata`), nên không đoán~~ Python lấy từ
+    `message_metadata` (cập nhật 18/11 bên dưới).
+- **Trạng thái:** ~~tạm chọn.~~ **Chờ Hiếu (30/11)** — có trả thêm `suggestedQuestions` và `interrupt` như Python không.
+  FE thấy khác Python nên đã đưa vào "Việc cần Hiếu quyết" của PLAN.
 - **Cập nhật 2026-11-18 (đọc `schemas/message.py`):** Python lấy `interrupt` từ `message_metadata["interrupt"]` và
   `suggestedQuestions` từ `message_metadata["suggested_questions"]` (chỉ giữ phần tử chuỗi). Python **không** có `sequence`
-  và `sender` là số — NestJS giữ `sender` chuỗi theo S4. Chưa thêm 2 trường này (chờ quyết định có đưa vào W1 không).
+  và `sender` là số — NestJS giữ `sender` chuỗi theo S4. Chưa thêm 2 trường này (~~chờ quyết định có đưa vào W1 không~~ chờ Hiếu, xem dòng trạng thái).
 
 ### TC-38 — `include=feedback` trả 400 tới khi có FB-01
 - **Bối cảnh:** spec giữ tham số này cho A10. Bỏ qua lặng lẽ thì FE tưởng tin nhắn không có feedback.
@@ -218,6 +220,7 @@ Thêm 7 unit test, tổng cộng 88:
 | v1.4 | 2026-11-25 | Lý do giữ `sender` số: ETL 1:1 (TC-69), không phải DB dùng chung | Hiếu thấy bài còn theo quyết định cũ (DB dùng chung) |
 | v1.5 | 2026-11-26 | MSG-02 không còn bị chặn | Rà 26/11: đoạn còn ghi là chưa làm, dù task đã xong |
 | v1.6 | 2026-11-26 | TC-36: ngoại lệ migration viết tay đã chốt | Thống nhất tài liệu 26/11 ([018](018-dong-bo-schema-alembic.md) v1.4) |
+| v1.7 | 2026-11-30 | TC-37 chuyển sang chờ Hiếu: có trả `suggestedQuestions`, `interrupt` như Python không | Rà bảng điểm tranh cãi 30/11: việc chờ quyết định chưa có trong PLAN |
 
 ## Gợi ý review
 

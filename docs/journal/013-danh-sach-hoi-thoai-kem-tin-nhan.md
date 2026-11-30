@@ -85,8 +85,8 @@ SQL, chạy xong đã xoá.
 | # | Kịch bản | Kết quả |
 |---|---|---|
 | 1 | không `include` | có `messageCount` (3 / 0; tin đã xoá không tính), không có `messages` |
-| 2 | `include=messages` | 3 tin, mới nhất trước: `[3,2,1]`; hội thoại trống ⇒ `[]` |
-| 3 | `latestMessages=2` | `[3,2]` |
+| 2 | `include=messages` | 3 tin, ~~mới nhất trước: `[3,2,1]`~~ (từ v1.1 trả cũ → mới, TC-41); hội thoại trống ⇒ `[]` |
+| 3 | `latestMessages=2` | ~~`[3,2]`~~ (từ v1.1: 2 tin mới nhất, xếp cũ → mới) |
 | 4 | `latestMessages=21` | 400 |
 | 5–6 | `include=feedback`, `include=messages&include=feedback` | 400 `only 'messages' can be included` |
 | 7 | `search=ZEBRA` (chỉ có trong nội dung) | tìm được `zz-busy` |
@@ -101,7 +101,7 @@ SQL, chạy xong đã xoá.
 
 Thêm 3 unit test, tổng cộng 91:
 
-- `messageCount` có ở mọi item. `messages` chỉ có khi `include=messages`, mới nhất trước và đúng giới hạn;
+- `messageCount` có ở mọi item. `messages` chỉ có khi `include=messages`, ~~mới nhất trước~~ cũ → mới (từ v1.1) và đúng giới hạn;
   hội thoại trống ⇒ `[]`.
 - `latestMessages=0` ⇒ mảng rỗng và không gọi truy vấn tin nhắn.
 - `search` khớp tiêu đề **hoặc** nội dung tin.
@@ -123,14 +123,16 @@ Thêm 3 unit test, tổng cộng 91:
 - **Trạng thái:** tạm chọn. Cần đối chiếu Python khi có code.
 - **Đối chiếu Python (2026-11-18):** Python chỉ trả `messageCount` khi `include=messages`; NestJS luôn trả (tập lớn hơn) — giữ ([019](019-doi-chieu-hanh-vi-python.md)).
 
-### TC-41 — Thứ tự `messages` trong item: mới nhất trước
+### TC-41 — Thứ tự `messages` trong item: ~~mới nhất trước~~ cũ → mới
 - **Bối cảnh:** "latest N" không nói thứ tự trả về.
-- **Đang chọn:** `-sequence`, giống mặc định của A10. FE muốn hiện theo thời gian thì đảo mảng.
-- **Trạng thái:** tạm chọn — **FE xác nhận**.
+- **Đang chọn:** ~~`-sequence`, giống mặc định của A10. FE muốn hiện theo thời gian thì đảo mảng.~~ Cũ → mới như
+  Python (dòng đối chiếu bên dưới).
+- **Trạng thái:** ~~tạm chọn — **FE xác nhận**.~~ **Đóng (2026-11-18)** — như Python nên FE không phải đổi gì.
 - **Đối chiếu Python (2026-11-18):** ~~mới nhất trước~~ **đã sửa (2026-11-18)** — Python chọn N tin mới nhất theo `(created_at desc, sequence desc)` rồi trả **cũ → mới**. NestJS làm giống ([019](019-doi-chieu-hanh-vi-python.md)).
 
 ### TC-31 (cập nhật) — Tìm kiếm
-- Đã mở rộng sang nội dung tin nhắn bằng `ILIKE`. Chuyển sang FTS khi có TC-36.
+- Đã mở rộng sang nội dung tin nhắn bằng ~~`ILIKE`. Chuyển sang FTS khi có TC-36.~~ `lower() LIKE` như Python. Endpoint
+  danh sách của Python không dùng index FTS nên NestJS cũng không (TC-36; sửa 30/11).
 
 ## Lịch sử phiên bản
 
@@ -139,3 +141,4 @@ Thêm 3 unit test, tổng cộng 91:
 | v1 | 2026-11-11 | A9: `messageCount`, `include=messages` + `latestMessages`, tìm theo nội dung | CONV-04 |
 | v1.1 | 2026-11-18 | Tin xem trước trả cũ → mới (TC-41); tìm kiếm theo độ liên quan | [019](019-doi-chieu-hanh-vi-python.md) |
 | v1.2 | 2026-11-26 | Đoạn "ILIKE, chưa có index" ⇒ cách tìm hiện tại và index FTS | Rà 26/11: đoạn còn ghi là chưa làm, dù task đã xong |
+| v1.3 | 2026-11-30 | TC-41 ⇒ đóng (cũ → mới), kết quả chạy và mô tả test còn ghi "mới nhất trước"; TC-31 không chuyển sang FTS | Rà bảng điểm tranh cãi 30/11: dòng trạng thái chưa theo kết quả đã có |

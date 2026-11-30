@@ -188,8 +188,9 @@ Swagger `/docs` → nhóm **auth** → `POST /auth/login` với `dev@example.loc
   Python sẽ **không đăng nhập được** nữa.
 - **Phương án:** A) giữ nguyên, chỉ trim · B) hạ chữ thường khi lưu và khi tra · C) tra không phân biệt
   (`lower(email) = lower(:email)`) nhưng lưu nguyên.
-- **Đang chọn:** A — an toàn với dữ liệu cũ.
-- **Trạng thái:** **mở** — cần xem Python và thống kê DB thật có email trùng khi hạ chữ thường không.
+- **Đang chọn:** ~~A — an toàn với dữ liệu cũ.~~ (Sửa 18/11:) chuẩn hoá như Python, xem dòng đối chiếu bên dưới.
+- **Trạng thái:** ~~**mở** — cần xem Python và thống kê DB thật có email trùng khi hạ chữ thường không.~~
+  **Đóng (2026-11-18).**
 - **Nếu đổi sang C:** sửa `findActiveByEmail`/`emailExists` + thêm index `lower(email)` (expand).
 - **Đối chiếu Python (2026-11-18):** ~~mở~~ **đã sửa (2026-11-18)** — Python lưu dạng `.normalized` của `email_validator`: domain chữ thường, local part giữ hoa/thường (trừ `postmaster`, `abuse`…). NestJS port lại cho cả signup **và** login ([019](019-doi-chieu-hanh-vi-python.md)).
 
@@ -198,7 +199,7 @@ Swagger `/docs` → nhóm **auth** → `POST /auth/login` với `dev@example.loc
 - **Phương án:** A) chặn > 72 byte khi đăng ký · B) im lặng như bcrypt · C) băm trước bằng SHA-256 rồi bcrypt
   (không giới hạn, nhưng **không tương thích** hash Python).
 - **Đang chọn:** A — rõ ràng với người dùng, giữ tương thích. Chỉ áp khi đăng ký, đăng nhập không áp.
-- **Trạng thái:** tạm chọn.
+- **Trạng thái:** ~~tạm chọn.~~ **Đóng (2026-11-18)** — khớp Python.
 - **Đối chiếu Python (2026-11-18):** **khớp Python** — Python chặn > 72 byte khi đăng ký, đăng nhập cắt 72 byte; `bcrypt` của Node cũng chỉ dùng 72 byte đầu ([019](019-doi-chieu-hanh-vi-python.md)).
 
 ### TC-19 — Thời hạn refresh token
@@ -235,6 +236,7 @@ Swagger `/docs` → nhóm **auth** → `POST /auth/login` với `dev@example.loc
 | v1.2 | 2026-11-25 | `users.role` có ở DB backend, ETL điền `'user'` (bỏ "migration Alembic S1 trên DB thật") | Hiếu thấy bài còn theo quyết định cũ (DB dùng chung) |
 | v1.3 | 2026-11-26 | Signup cắt khoảng trắng đầu/cuối email trước khi kiểm định dạng, như pydantic `EmailStr` (TC-73) | Demo DEMO-01 lộ lệch Python ([022](022-demo-script.md)) |
 | v1.4 | 2026-11-26 | TC-73 chốt: cắt khoảng trắng như Python | Thống nhất tài liệu 26/11 ([018](018-dong-bo-schema-alembic.md) v1.4) |
+| v1.5 | 2026-11-30 | TC-17, TC-18: dòng trạng thái ⇒ đóng theo đối chiếu Python 18/11 | Rà bảng điểm tranh cãi 30/11: dòng trạng thái chưa theo kết quả đã có |
 
 ## Gợi ý review
 

@@ -7,7 +7,7 @@
 > FastAPI sang NestJS). Bản trích để tra cứu nằm ở [docs/reference/](reference/).
 > Thuật ngữ và ký hiệu: [glossary.md](glossary.md). Kiến trúc: [architecture.md](architecture.md).
 
-**Cập nhật lần cuối:** 2026-11-26
+**Cập nhật lần cuối:** 2026-11-30
 
 **Đang ở đâu:** nền tảng và đợt W1 (tài khoản & dữ liệu đọc) đã code xong, **chờ Hiếu review**. Riêng phần còn lại
 của fork (CONV-05) phải chờ các bảng của W2–W4. Thiết kế tách database ([integration.md](integration.md)) cũng chờ review.
@@ -206,6 +206,7 @@ Chưa quyết thì Claude chạy phương án tạm và **hỏi lại khi bắt 
 | Refresh xoay vòng nghiêm ngặt: FE và sidecar phải gọi refresh **tuần tự** | Nghiêm ngặt: dùng lại vé cũ ⇒ huỷ cả chuỗi | Ràng buộc mới với FE, Python không có | Trước cutover, cần FE đồng ý | [006](journal/006-refresh-logout.md) TC-21 |
 | Logout mọi thiết bị có vô hiệu luôn access token đang sống | Không | Bảo mật | Trước cutover | [006](journal/006-refresh-logout.md) TC-22 |
 | Client ngắt kết nối có huỷ lượt chat | Không huỷ (quyết định D5); Python hiện **huỷ** | FE thấy khác | Trước GEN-04 (W4) | [002](journal/002-mock-ai-engine.md) TC-9 |
+| Tin nhắn có trả thêm `suggestedQuestions` và `interrupt` như Python | Chưa trả (Python lấy cả hai từ `message_metadata`) | FE thấy khác Python | Trước cutover | [012](journal/012-doc-tin-nhan.md) TC-37 |
 | Bus sự kiện: Redis Streams hay RabbitMQ | Redis Streams, Redis bật AOF, relay dùng `WAITAOF` | Hạ tầng, chuẩn team | Trước BUS-01 | [021](journal/021-tach-database.md) TC-65 |
 | Cutover **một lần** khi đủ W1–W6, hay từng đợt + đồng bộ tạm DB backend → DB cũ | Một lần | Lịch production; định hạn của ba việc về token ở trên | Càng sớm càng tốt | [021](journal/021-tach-database.md) TC-68 |
 | Gửi key provider **đã giải mã** sang Engine, hay Engine giữ khoá Fernet | Đã giải mã, mạng nội bộ có TLS, không log | Bảo mật bí mật của user | Trước GEN-03 / PRV-01 | [021](journal/021-tach-database.md) TC-67 |
@@ -222,7 +223,7 @@ phần lớn spec, rồi sửa mọi nơi cho khớp. Hiếu muốn đổi đi�
 
 | Điểm | Chốt | Sửa ở đâu |
 |---|---|---|
-| Kiến trúc code | Clean vừa phải, mỗi miền một Nest module, như code đang chạy | Artifact mục 5 viết lại theo [architecture.md](architecture.md); [001](journal/001-nen-tang-kien-truc.md) TC-1 |
+| Kiến trúc code | Clean vừa phải, mỗi miền một Nest module, như code đang chạy | Artifact mục 5 viết lại theo [architecture.md](architecture.md); [001](journal/001-nen-tang-kien-truc.md) TC-1, TC-2 |
 | Xoá hội thoại khi lượt đang chạy | Cho xoá; Engine tự dừng lượt khi nhận `conversation.deleted` (như Python) | Quyết định D24 trong artifact và [engine-contract.md](reference/engine-contract.md); [011](journal/011-xoa-hoi-thoai.md) TC-33 |
 | Registry MCP server | Engine giữ, chuyển từ file JSON vào bảng trong DB Engine; backend chỉ chuyển tiếp API quản trị, không có bảng MCP | Artifact mục 1c.6, rủi ro R28; [integration.md](integration.md) mục 11 |
 | Migration viết tay | Cho phép một ngoại lệ cho thứ TypeORM không sinh được (index full-text) | DoD ở trên; [018](journal/018-dong-bo-schema-alembic.md) TC-36 |
@@ -269,3 +270,4 @@ _(Hiếu ghi nhận xét ở đây hoặc comment trong code; Claude xử lý xo
 | 2026-11-25 | 🤖 | DS-01 v1.3: rà lại nhật ký 001–020 theo tách DB — gạch và sửa tại chỗ 47 đoạn ở 13 file (quy ước gạch của journal/README), cập nhật dòng TC-4; sửa comment code còn nói "schema thuộc Alembic", "Engine đọc cột"; `plan_lifecycle` paused do `MessageService` suy (ghi vào GEN-04, artifact version 13). |
 | 2026-11-26 | 🤖 | DEMO-01: `pnpm demo` — 14 kịch bản, 109 bước, 258 check chạy HTTP thật trên DB `chatbot_demo` (~9 s); demo tìm ra signup chưa cắt khoảng trắng email như Python ⇒ sửa (TC-73), và `sort` lạ bị bỏ qua (TC-74, mở). Rà lại repo (agent độc lập, đối chiếu từng điểm): sửa 11 comment code lệch (OBX-02, "Engine share", migration FTS sai tên, TC-41/49 đã đóng…), how-to-add-a-module (`[~]`→`[r]`, cây thư mục FB-01), engine-contract (fork không dùng summary nguồn, D24 chưa chặn), 8 đoạn nhật ký chưa gạch, docker-compose Redis bật AOF cho `WAITAOF`; artifact version 14 (19 module, H8 `/docs`). |
 | 2026-11-26 | 🤖 | Thống nhất tài liệu (SYNC-03, nhật ký 018 v1.4) theo yêu cầu Hiếu: thêm [glossary.md](glossary.md) làm nơi duy nhất định nghĩa thuật ngữ và ký hiệu (artifact chép lại); PLAN đổi "Phase" thành "đợt W1–W6", gộp hai bảng câu hỏi thành "Việc cần Hiếu quyết" (bỏ mã Q); artifact mục 5 viết lại theo kiến trúc clean của repo, bỏ "đợt M1–M6"; chốt 10 điểm còn lệch (bảng "Đã chốt ngày 26/11"). Code: `sort` lạ dùng thứ tự mặc định, Swagger ghi thứ tự mặc định từng danh sách (mô tả tham số query giờ hiện trong Swagger UI), thêm 5 test. |
+| 2026-11-30 | 🤖 | Rà bảng điểm tranh cãi (SYNC-03, nhật ký 018 v1.5) theo câu hỏi của Hiếu "cần chốt gì để làm tiếp": dòng trạng thái ở 11 nhật ký chưa theo kết quả đối chiếu Python 18/11 và các điểm chốt 26/11 ⇒ gạch và sửa tại chỗ (TC-2, 7, 10, 17, 18, 21, 31, 32, 41, 46, 48, 49, 51, 53, 54, 55, 57); thêm việc "tin nhắn có trả `suggestedQuestions`, `interrupt` như Python" (TC-37) vào "Việc cần Hiếu quyết". Không đổi code. |

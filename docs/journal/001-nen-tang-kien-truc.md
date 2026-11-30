@@ -150,7 +150,7 @@ pnpm verify                 # typecheck + lint + 20 unit test + kiến trúc + b
 - **Phương án:** A) một root (đúng `platform`) · B) mỗi context một module, chỉ import qua `public-api.ts`.
 - **Đang chọn:** B — dễ đọc với người quen Nest, mỗi module tự chứa wiring; vòng import vẫn bị chặn
   bởi rule `no-circular` + cấm `forwardRef()`.
-- **Trạng thái:** tạm chọn, chờ review.
+- **Trạng thái:** ~~tạm chọn, chờ review.~~ **Chốt 26/11:** B. Dòng "Kiến trúc code" trong bảng "Đã chốt ngày 26/11" của PLAN và artifact mục 5 đều ghi "mỗi miền một Nest module" (ghi nhận 30/11).
 
 ### TC-3 — Validation: zod hay class-validator?
 - **Bối cảnh:** Nest mặc định dùng class-validator + DTO class; `platform` dùng zod.
@@ -181,9 +181,10 @@ pnpm verify                 # typecheck + lint + 20 unit test + kiến trúc + b
 | v1.2 | 2026-11-25 | Gạch và sửa tại chỗ: luật schema/migration (TC-4), "chưa có bộ gửi" ⇒ relay BUS-01, công tắc token cũ tắt sau cutover; thêm câu về máy canh bảng Engine | Hiếu thấy bài còn theo quyết định cũ (DB dùng chung) |
 | v1.3 | 2026-11-26 | AUTH-03 đã làm | Rà 26/11: đoạn còn ghi là chưa làm, dù task đã xong |
 | v1.4 | 2026-11-26 | TC-1 chốt clean vừa phải; artifact mục 5 viết lại theo repo | Thống nhất tài liệu 26/11 ([018](018-dong-bo-schema-alembic.md) v1.4) |
+| v1.5 | 2026-11-30 | TC-2 chốt theo dòng "Kiến trúc code" ngày 26/11 | Rà bảng điểm tranh cãi 30/11: dòng trạng thái chưa theo kết quả đã có |
 
 ## Gợi ý review
 
-- ~~TC-1, TC-2: chia 4 tầng + mỗi context một Nest module có hợp với team không?~~ TC-1 đã chốt 26/11; TC-2 (mỗi
-  miền một Nest module) vẫn nên xem.
+- ~~TC-1, TC-2: chia 4 tầng + mỗi context một Nest module có hợp với team không?~~ TC-1 đã chốt 26/11; ~~TC-2 (mỗi
+  miền một Nest module) vẫn nên xem.~~ TC-2 chốt cùng dòng "Kiến trúc code" ngày 26/11 (sửa 30/11).
 - Envelope/mã lỗi có khớp FE mong đợi không?

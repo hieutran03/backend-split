@@ -47,7 +47,8 @@ qua B2, **không** dùng summary của nguồn — như Python (tách DB).
 - **Khoá lượt là hạ tầng dùng chung trong backend** (port `ConversationTurnLock` ở `platform/`). W4 dùng lại khi chạy lượt
   chat.
   - Dùng `pg_try_advisory_xact_lock`, poll 50 ms, tối đa 30 s, trên **một connection riêng** giữ suốt thao
-    tác (giống Python). Hết giờ ⇒ 409 `conversation_busy`.
+    tác (giống Python). Hết giờ ⇒ 409 ~~`conversation_busy`~~ `conversation_turn_conflict`
+    như Python (sửa 18/11, TC-57).
   - Key đúng công thức §11~~, nên khi chạy song song với Python vẫn loại trừ được nhau~~. Tách DB: khoá nằm trong DB
     backend và chỉ backend lấy (Engine không khoá), nên không còn loại trừ với tiến trình Python; giữ công thức để
     khớp spec. Đã có test vector tính bằng chính công thức Python, gồm cả số dương và số âm.
@@ -152,31 +153,33 @@ Thêm 8 unit test, tổng cộng 116:
 
 ### TC-53 — Cách ghép chuỗi để tính fingerprint
 - **Bối cảnh:** spec chỉ ghi `sha256(sourceId, messageId, title yêu cầu)`.
-- **Đang chọn:** `sha256(JSON.stringify([sourceId, messageId, title|null]))` dạng hex, id viết thường.
+- **Đang chọn:** ~~`sha256(JSON.stringify([sourceId, messageId, title|null]))` dạng hex, id viết thường.~~ Công thức
+  của Python (dòng đối chiếu bên dưới).
 - **Ảnh hưởng:** chỉ khi replay một fork **do Python tạo** bằng backend mới. Khi đó fingerprint khác nhau sẽ
   cho 409 thay vì 200.
-- **Trạng thái:** tạm chọn — cần code `conversation_fork_service.py` để khớp.
+- **Trạng thái:** ~~tạm chọn — cần code `conversation_fork_service.py` để khớp.~~ **Đóng (2026-11-18)** — như Python,
+  có test vàng.
 - **Đối chiếu Python (2026-11-18):** ~~tạm chọn~~ **đã sửa (2026-11-18)** — công thức Python: JSON object khoá sắp xếp, không khoảng trắng, `ensure_ascii=False`; test vàng sinh bằng Python ([019](019-doi-chieu-hanh-vi-python.md)).
 
 ### TC-54 — Hội thoại con copy những gì
 - **Đang chọn:**
   - copy: persona, `planningModeEnabled`, `projectId` (sơ đồ S8 ghi `project_id`);
   - không copy: `planLifecycle`;
-  - tiêu đề mặc định = tiêu đề nguồn.
-- **Trạng thái:** tạm chọn.
+  - tiêu đề mặc định = ~~tiêu đề nguồn~~ `"<gốc[:248]> (fork)"` (sửa 18/11).
+- **Trạng thái:** ~~tạm chọn.~~ **Đóng phần W1 (2026-11-18)**; phần còn lại hoãn tới CONV-05.
 - **Đối chiếu Python (2026-11-18):** **đã sửa một phần (2026-11-18)** — tiêu đề mặc định `"<gốc[:248]> (fork)"`, tin copy **giữ `sequence` gốc**, `next_message_sequence = cutoff + 1`. Phần viết lại metadata / copy agent ⇒ CONV-05 ([019](019-doi-chieu-hanh-vi-python.md)).
 
 ### TC-55 — Cách đo "32 MB"
 - **Đang chọn:** tổng `octet_length(content) + octet_length(message_metadata::text)` của các tin chưa xoá
   trong prefix.
-- **Trạng thái:** tạm chọn.
+- **Trạng thái:** ~~tạm chọn.~~ **Đóng (2026-11-18)** — khớp Python.
 - **Đối chiếu Python (2026-11-18):** **khớp Python** ([019](019-doi-chieu-hanh-vi-python.md)).
 
 ### TC-56 — Các điều kiện từ chối phụ thuộc bảng chưa có
 - Xem mục "Giới hạn". Sẽ bổ sung khi W2, W3, W4 tạo bảng.
 - **Đối chiếu Python (2026-11-18):** Thứ tự kiểm của Python đã ghi vào [019](019-doi-chieu-hanh-vi-python.md); làm ở CONV-05 khi có bảng.
 
-### TC-57 — Khoá lượt chờ quá 30 s ⇒ 409 `conversation_busy`
+### TC-57 — Khoá lượt chờ quá 30 s ⇒ 409 ~~`conversation_busy`~~ `conversation_turn_conflict`
 - Không rõ Python trả mã gì khi chờ khoá quá lâu. Đang chọn 409, giống `CONVERSATION_TURN_CONFLICT` của S7.
 - **Đối chiếu Python (2026-11-18):** **đã sửa (2026-11-18)** — mã lỗi đổi thành `conversation_turn_conflict` như Python; key khoá khớp ([019](019-doi-chieu-hanh-vi-python.md)).
 
@@ -194,3 +197,4 @@ Thêm 8 unit test, tổng cộng 116:
 | v1.2 | 2026-11-20 | Ghi chú tách DB: khoá lượt chỉ backend; `conversation.forked` là sự kiện | [021](021-tach-database.md) |
 | v1.3 | 2026-11-25 | Khoá lượt không còn loại trừ với Python; fork: Engine tạo job cho con, không dùng summary nguồn; OBX-02 ⇒ BUS-01/ENG-04 | Hiếu thấy bài còn theo quyết định cũ (DB dùng chung) |
 | v1.4 | 2026-11-26 | CHECK fork_request_fields_together đã có (TC-29) | Rà 26/11: đoạn còn ghi là chưa làm, dù task đã xong |
+| v1.5 | 2026-11-30 | TC-53, TC-54, TC-55 ⇒ đóng; mã lỗi khoá lượt ⇒ `conversation_turn_conflict` ở thân bài và TC-57 | Rà bảng điểm tranh cãi 30/11: dòng trạng thái chưa theo kết quả đã có |

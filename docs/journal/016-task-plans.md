@@ -147,15 +147,17 @@ Thêm 6 unit test, tổng cộng 108:
   ~~Engine đọc cột này (ENGINE_READ: "conversations: persona, plan_lifecycle…")~~ backend gửi giá trị cột này cho
   Engine trong E1 (`planning.planLifecycle`, tách DB), và luồng Continue của
   generations cũng đặt `paused`.
-- **Đang chọn:** chưa ghi. Planning-status trả về giá trị đang lưu.
-- **Trạng thái:** **mở — cần code Python** (TP-02).
+- **Đang chọn:** ~~chưa ghi. Planning-status trả về giá trị đang lưu.~~ Ghi theo quy tắc Python từ TP-02 (dòng đối
+  chiếu bên dưới).
+- **Trạng thái:** ~~**mở — cần code Python** (TP-02).~~ **Đóng (2026-11-18).**
 - **Đối chiếu Python (2026-11-18):** ~~mở~~ **đóng (2026-11-18)** — quy tắc đã port (TP-02): thêm ⇒ `draft` + bật planning; sửa/hoàn thành/xoá ⇒ tính lại từ mọi task ([019](019-doi-chieu-hanh-vi-python.md)).
 
 ### TC-49 — `progressPercentage` và `nextTask` (tạm)
 - **Đang chọn:**
   - `progressPercentage = completed / total × 100`, làm tròn 2 chữ số. Việc `skipped` không tính là xong.
   - `nextTask` = việc `in_progress` đầu tiên theo `task_order`; không có thì lấy việc `pending` đầu tiên.
-- **Trạng thái:** tạm chọn, đối chiếu khi có code Python. Chỉ là phép tính khi đọc nên đổi lại không tốn gì.
+- **Trạng thái:** ~~tạm chọn, đối chiếu khi có code Python. Chỉ là phép tính khi đọc nên đổi lại không tốn gì.~~
+  **Đóng (2026-11-18)** — khớp Python.
 - **Đối chiếu Python (2026-11-18):** **khớp Python**; thêm tác dụng phụ của Python: GET planning-status bật `planning_mode_enabled` khi có task (TC-60, [019](019-doi-chieu-hanh-vi-python.md)).
 
 ### TC-50 — Xoá task không đánh lại số thứ tự
@@ -163,8 +165,8 @@ Thêm 6 unit test, tổng cộng 108:
   1, 3, 4. Việc thêm mới vẫn nối sau số lớn nhất.
 - **Đối chiếu Python (2026-11-18):** **khớp Python** (xoá cứng, không đánh lại số) ([019](019-doi-chieu-hanh-vi-python.md)).
 
-### TC-51 — `task_order` bắt đầu từ 1
-- Không rõ Python bắt đầu từ 0 hay 1. Đang chọn 1.
+### TC-51 — `task_order` bắt đầu từ ~~1~~ 0
+- ~~Không rõ Python bắt đầu từ 0 hay 1. Đang chọn 1.~~ Từ 0 như Python (dòng đối chiếu bên dưới).
 - **Đối chiếu Python (2026-11-18):** ~~từ 1~~ **đã sửa (2026-11-18)** — Python bắt đầu từ **0**; task mới có `task_metadata = {}` ([019](019-doi-chieu-hanh-vi-python.md)).
 
 ### TC-52 — A36/A37 trả mảng, không phân trang
@@ -181,3 +183,4 @@ Thêm 6 unit test, tổng cộng 108:
 | v2.1 | 2026-11-20 | Ghi chú tách DB: trạng thái planning đi trong E1 | [021](021-tach-database.md) |
 | v2.2 | 2026-11-25 | "Engine đọc cột plan_lifecycle" ⇒ backend gửi trong E1 | Hiếu thấy bài còn theo quyết định cũ (DB dùng chung) |
 | v2.3 | 2026-11-26 | Gạch các đoạn "TP-02 chưa làm / TC-49 tạm / planning-status không ghi DB" | Rà 26/11: đoạn còn ghi là chưa làm, dù task đã xong |
+| v2.4 | 2026-11-30 | TC-48, TC-49 ⇒ đóng; tiêu đề TC-51 ⇒ từ 0 | Rà bảng điểm tranh cãi 30/11: dòng trạng thái chưa theo kết quả đã có |

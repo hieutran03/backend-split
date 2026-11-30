@@ -159,12 +159,14 @@ curl -N -X POST localhost:3000/api/v1/dev/engine/turns \
 - **Trạng thái:** tạm chọn.
 
 ### TC-7 — Hợp đồng V3 tự suy ra từ spec, chấp nhận rủi ro sai?
-- **Bối cảnh:** Chưa có quyền đọc `events.py` / `workflow.py` của Python. Spec chỉ mô tả tên sự kiện,
+- **Bối cảnh:** ~~Chưa có quyền đọc `events.py` / `workflow.py` của Python.~~ (Sửa 30/11:) repo chatbot đã có từ 18/11,
+  nhưng hợp đồng V3 chưa được đối chiếu với code. Spec chỉ mô tả tên sự kiện,
   không đủ chi tiết từng trường.
 - **Phương án:** A) chờ có code Python mới làm · B) **làm bản DRAFT** gom vào một chỗ (`src/contracts/engine/`),
   sửa sau.
 - **Đang chọn:** B — không chặn tiến độ; khi sửa hợp đồng, compiler chỉ ra mọi chỗ phải sửa theo.
-- **Trạng thái:** **mở** — cần Hiếu cung cấp code Python (ENG-01).
+- **Trạng thái:** **mở** — ~~cần Hiếu cung cấp code Python (ENG-01)~~ không còn chờ Hiếu: Claude đối chiếu với code
+  Python ở ENG-01, trước W4 (sửa 30/11).
 - **Nếu sai nhiều:** sửa `v3-events.ts`, `internal-api.ts`, mock, http client và test hợp đồng; module
   nghiệp vụ gần như không ảnh hưởng vì chỉ dùng interface.
 
@@ -187,6 +189,7 @@ curl -N -X POST localhost:3000/api/v1/dev/engine/turns \
 | v1 | 2026-11-09 | Hợp đồng DRAFT, mock in-process 12 marker, http client cơ bản, playground | — |
 | v1.1 | 2026-11-20 | Bỏ E5/E8/E9/B1 (thành sự kiện); E1/E3/E4 thêm `modelRuntime`, E1 thêm `history`, `planning.planLifecycle` | [021](021-tach-database.md) |
 | v1.2 | 2026-11-25 | Gạch và sửa tại chỗ: cổng Engine chỉ còn E-API, B1 ⇒ sự kiện, B-API B2–B4; đoạn code chọn adapter theo `MockAiEngineOptions` hiện tại | Hiếu thấy bài còn theo quyết định cũ (DB dùng chung) |
+| v1.3 | 2026-11-30 | TC-7 không còn chờ Hiếu cung cấp code: đối chiếu ở ENG-01 | Rà bảng điểm tranh cãi 30/11: dòng trạng thái chưa theo kết quả đã có |
 
 ## Gợi ý review
 

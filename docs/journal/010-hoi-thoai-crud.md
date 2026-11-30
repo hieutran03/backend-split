@@ -151,14 +151,17 @@ toàn khoảng trắng ⇒ 400; danh sách chỉ của mình, lọc project, tì
 
 ### TC-31 — Tìm kiếm chỉ trên tiêu đề (tạm thời)
 - **Bối cảnh:** Python tìm "title or message". Bảng messages chưa có.
-- **Đang chọn:** chỉ tiêu đề ở lượt này; mở rộng sang nội dung tin nhắn (dùng index FTS `idx_messages_content_simple_fts`) ở MSG-01.
-- **Trạng thái:** tạm chọn.
+- **Đang chọn:** chỉ tiêu đề ở lượt này; mở rộng sang nội dung tin nhắn ~~(dùng index FTS `idx_messages_content_simple_fts`) ở MSG-01~~
+  ở CONV-04, bằng `lower() LIKE` như Python, không dùng index FTS (TC-36; sửa 30/11).
+- **Trạng thái:** ~~tạm chọn.~~ **Đóng (2026-11-18)** — như Python.
 - **Đối chiếu Python (2026-11-18):** **đã sửa (2026-11-18)** — Python: `strip().lower()`, tiêu đề **hoặc** nội dung tin (LIKE có escape), xếp theo độ liên quan và **bỏ qua sort** khi tìm. NestJS port nguyên ([019](019-doi-chieu-hanh-vi-python.md)).
 
 ### TC-32 — `planningModeEnabled: null` khi sửa
-- **Bối cảnh:** Python `ConversationUpdate` cho phép `null` (nghĩa: không đổi). Spec mới chỉ nói về `title` và `personaPrompt`.
+- **Bối cảnh:** ~~Python `ConversationUpdate` cho phép `null` (nghĩa: không đổi).~~ (Sửa 30/11:) đối chiếu 18/11 cho
+  thấy Python cũng từ chối `null` (422). Spec mới chỉ nói về `title` và `personaPrompt`.
 - **Đang chọn:** chỉ nhận `true`/`false`; bỏ trường nếu không muốn đổi. Gửi `null` ⇒ 400.
-- **Trạng thái:** tạm chọn — lớp tương thích (LEG-01) sẽ chuyển `null` cũ thành "không đổi".
+- **Trạng thái:** ~~tạm chọn — lớp tương thích (LEG-01) sẽ chuyển `null` cũ thành "không đổi".~~ **Đóng (2026-11-18)**
+  — khớp Python; client cũ chưa từng gửi `null` thành công nên LEG-01 không cần chuyển đổi.
 - **Đối chiếu Python (2026-11-18):** **khớp Python** — Python cũng từ chối `null` (422) ([019](019-doi-chieu-hanh-vi-python.md)).
 
 ## Lịch sử phiên bản
@@ -167,6 +170,7 @@ toàn khoảng trắng ⇒ 400; danh sách chỉ của mình, lọc project, tì
 |---|---|---|---|
 | v1 | 2026-11-10 | A7/A8/A9/A11, migration `AddConversations` sinh bằng script, ProjectLookup công khai | CONV-01 |
 | v1.1 | 2026-11-18 | Tìm kiếm: `lower() LIKE`, xếp theo độ liên quan, bỏ qua sort (TC-31); tiêu đề đếm theo code point | [019](019-doi-chieu-hanh-vi-python.md) |
+| v1.2 | 2026-11-30 | TC-31, TC-32 ⇒ đóng; bỏ ý "dùng index FTS" và "LEG-01 chuyển `null`" | Rà bảng điểm tranh cãi 30/11: dòng trạng thái chưa theo kết quả đã có |
 
 ## Gợi ý review
 

@@ -190,6 +190,7 @@ spec. Điểm nào thuộc chính sách bảo mật, FE, hạ tầng hay phân c
 | v1.2 | 2026-11-20 | Vai trò mới của dump: nguồn ETL + danh sách 20 FK chéo | [021](021-tach-database.md) |
 | v1.3 | 2026-11-25 | Gạch và sửa tại chỗ: "dùng chung một database", migration "P-cutover" trên DB thật, lý do giữ tên ràng buộc (TC-59) và index FTS (TC-36) | Hiếu thấy bài còn theo quyết định cũ (DB dùng chung) |
 | v1.4 | 2026-11-26 | Thống nhất thuật ngữ, kế hoạch, kiến trúc giữa artifact và repo: `glossary.md`, PLAN theo đợt W1–W6 và một danh sách việc cần quyết, artifact version 15, chốt 10 điểm; TC-36 chốt | Hiếu yêu cầu thống nhất tài liệu, bớt mã |
+| v1.5 | 2026-11-30 | Rà bảng điểm tranh cãi: sửa dòng trạng thái lệch ở 11 nhật ký; TC-37 vào "Việc cần Hiếu quyết" | Hiếu hỏi cần chốt những gì để làm tiếp |
 
 ## Gợi ý review
 
