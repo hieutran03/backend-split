@@ -1,10 +1,10 @@
-# 023 — Tổng hợp điểm tranh cãi (tới 30/11)
+# 023 — Tổng hợp điểm tranh cãi (tới 01/12)
 
 > Task: SYNC-03 · Ngày: 2026-11-30 · Trạng thái: chờ review
 
 ## Tóm tắt dễ hiểu
 
-Dự án có 74 điểm tranh cãi (TC-1…TC-74). Mỗi điểm nằm trong nhật ký của chức năng sinh ra nó, rải ở 22 file. Muốn biết
+Dự án có 77 điểm tranh cãi (TC-1…TC-77). Mỗi điểm nằm trong nhật ký của chức năng sinh ra nó, rải ở 23 file. Muốn biết
 "còn gì phải quyết, quyết trước khi nào" thì phải mở từng file.
 
 File này gom tất cả về một chỗ, xếp theo việc cần làm:
@@ -24,7 +24,7 @@ này không chép lại.
 | Hiếu xem lại kiến trúc | 2 | [2](#2-hiếu-xem-lại-kiến-trúc) |
 | Còn mở, Claude tự giải | 1 | [3](#3-còn-mở-claude-tự-giải) |
 | Hoãn tới khi có bảng | 3 | [4](#4-hoãn-tới-khi-có-bảng) |
-| Claude đã tự chọn, chốt khi Hiếu review | 28 | [5](#5-claude-đã-tự-chọn-chốt-khi-hiếu-review) |
+| Claude đã tự chọn, chốt khi Hiếu review | 31 | [5](#5-claude-đã-tự-chọn-chốt-khi-hiếu-review) |
 | Đã đóng | 32 | [6](#6-đã-đóng) |
 
 ## Theo mốc: cần chốt gì để làm tiếp
@@ -36,7 +36,7 @@ Thứ tự trong [PLAN](../PLAN.md): F-14, F-15 → đợt W2 → BUS-01 → W3 
 | Bây giờ | F-14, F-15 | Không vướng gì |
 | Trước W2 | CRY-01, PRV-01, CA-02, CA-03, PJ-08 | Cutover một lần hay từng đợt (định hạn cho các việc khác); gửi key đã giải mã sang Engine (hạn PRV-01); module đụng bảng của module khác (CA-02, PJ-08 lặp lại kiểu này) |
 | Trước W3 | BUS-01, rồi DOC-01 | Bus sự kiện Redis Streams hay RabbitMQ |
-| Trước W4 | GEN-04, ghép với Engine thật | Client ngắt có huỷ lượt; ai làm phần việc phía Engine. Claude đối chiếu hợp đồng V3 (ENG-01) |
+| Trước W4 | GEN-04, ghép với Engine thật | Client ngắt có huỷ lượt; ai làm phần việc phía Engine. Claude đối chiếu hợp đồng V3 (ENG-01); khi làm A27a hỏi lại tin assistant rỗng chiếu thành UIMessage không có part (TC-75) |
 | Trước cutover | ETL-01, cutover | Thời hạn refresh token; refresh tuần tự (cần FE); logout mọi thiết bị; trường `suggestedQuestions`, `interrupt` |
 
 ## 1. Hiếu cần chốt
@@ -87,7 +87,7 @@ Quy tắc của Python đã chép sẵn trong [019](019-doi-chieu-hanh-vi-python
 ## 5. Claude đã tự chọn, chốt khi Hiếu review
 
 PLAN để Claude tự quyết các lựa chọn kỹ thuật này. Đã có code và test; khối gốc nào cũng có mục "Nếu đổi ý". Hiếu xem khi
-review nhật ký gốc (phần lớn nằm trong 14 nhật ký 009–022 đang chờ review); muốn đổi thì ghi vào "Ghi chú review" của PLAN.
+review nhật ký gốc (phần lớn nằm trong các nhật ký 009–024 đang chờ review); muốn đổi thì ghi vào "Ghi chú review" của PLAN.
 
 ### Công cụ và cấu trúc code
 
@@ -102,6 +102,8 @@ review nhật ký gốc (phần lớn nằm trong 14 nhật ký 009–022 đang 
 | Auth và users | Gộp thành một context `identity`, hai controller | [005 · TC-20](005-dang-ky-dang-nhap.md#tc-20--gộp-auth--users-thành-một-context-identity) |
 | Cache của guard kiểm phiên bản token | Trong process, 30 s như Python; port sẵn để đổi sang Redis | [007 · TC-26](007-guard-token-version.md#tc-26--cache-trong-process-hay-redis) |
 | File migration sinh ra | Không định dạng lại | [009 · TC-30](009-migration-sinh-bang-script.md#tc-30--file-migration-sinh-ra-có-định-dạng-lại-không) |
+| `pnpm verify` có chạy cả giao diện thử (dev-ui) | Có: hợp đồng vỡ phải đỏ ở cùng lệnh, thêm khoảng 15 giây | [024 · TC-76](024-dev-ui.md#tc-76--pnpm-verify-có-chạy-cả-dev-ui-không) |
+| Kiểu dữ liệu của dev-ui | `import type` từ view/schema backend, không sinh từ OpenAPI | [024 · TC-77](024-dev-ui.md#tc-77--kiểu-dữ-liệu-của-dev-ui-lấy-từ-code-backend-hay-từ-openapi) |
 
 ### Đăng nhập và logout
 
@@ -137,6 +139,7 @@ review nhật ký gốc (phần lớn nằm trong 14 nhật ký 009–022 đang 
 | `include=feedback` cùng `format=ui-message` | 400, vì UIMessage không có chỗ cho feedback | [020 · TC-62](020-ui-message-projection.md#tc-62--includefeedback-cùng-formatui-message) |
 | Cờ rich dạng snake_case, giá trị bool kiểu FastAPI | Nhận cả hai như Python | [020 · TC-63](020-ui-message-projection.md#tc-63--nhận-cờ-dạng-snake_case-và-giá-trị-bool-kiểu-fastapi) |
 | Làm sạch metadata | Ở mọi chỗ trả tin nhắn, như `MessageRead` của Python | [020 · TC-64](020-ui-message-projection.md#tc-64--làm-sạch-metadata-ở-a10a19a20-không-chỉ-ui-message) |
+| Tin assistant rỗng ⇒ `parts: []`, validator của `ai@6.0.0` từ chối | Giữ như Python; `useChat` không tự validate lịch sử nên FE không vỡ. Hỏi lại khi làm A27a | [024 · TC-75](024-dev-ui.md#tc-75--tin-assistant-rỗng-chiếu-thành-uimessage-không-có-part-nào) |
 
 ### Hệ quả của việc tách database
 
@@ -211,7 +214,8 @@ review nhật ký gốc (phần lớn nằm trong 14 nhật ký 009–022 đang 
 - Số liệu lấy từ dòng "Trạng thái" và các dòng cập nhật của từng khối `### TC-n` trong 22 nhật ký, sau commit `88e988c`
   (sửa dòng trạng thái còn lệch ở 11 nhật ký).
 - Link "Gốc" trỏ vào tiêu đề khối trong nhật ký đầu tiên ghi điểm đó. Link sinh bằng script từ chính tiêu đề trong file
-  (cách tạo anchor như GitHub); script kiểm đủ 74 điểm, mỗi điểm xếp vào đúng một nhóm và mọi link đều có tiêu đề đích.
+  (cách tạo anchor như GitHub); script kiểm đủ 77 điểm, mỗi điểm xếp vào đúng một nhóm và mọi link đều có tiêu đề đích.
+- TC-75–77 thêm ngày 01/12 từ nhật ký [024](024-dev-ui.md) (giao diện thử).
 
 ## Cách cập nhật
 
@@ -228,6 +232,7 @@ Không có điểm mới.
 | Phiên bản | Ngày | Thay đổi | Lý do |
 |---|---|---|---|
 | v1 | 2026-11-30 | Bản đầu: 74 điểm xếp theo nhóm và theo mốc, link về khối gốc | Hiếu muốn một chỗ xem tổng hợp thay vì mở từng nhật ký |
+| v1.1 | 2026-12-01 | Thêm TC-75, 76, 77 (nhật ký 024) vào mục 5; mốc "Trước W4" nhắc TC-75 | Điểm mới từ giao diện thử |
 
 ## Gợi ý review
 

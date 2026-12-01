@@ -29,6 +29,8 @@ pnpm dev                # http://localhost:3000/api/v1
 pnpm -s token:dev       # access token cho user dev
 ```
 
+Giao diện thử (chỉ dev): `pnpm db:seed:showcase && pnpm dev-ui` rồi mở **http://localhost:5173** — xem [dev-ui/README.md](dev-ui/README.md).
+
 Swagger UI: **http://localhost:3000/docs** (JSON: `/docs-json`) — bấm *Authorize*, dán token.
 
 ```bash
@@ -42,8 +44,10 @@ curl -s -X POST localhost:3000/api/v1/projects -H "authorization: Bearer $T" \
 
 | Lệnh | Việc |
 |---|---|
-| `pnpm verify` | typecheck + lint + unit + architecture + build — phải xanh trước khi đóng task |
+| `pnpm verify` | typecheck + lint + unit + architecture + build, rồi `dev-ui:verify` — phải xanh trước khi đóng task |
 | `pnpm test:unit` | jest |
 | `pnpm test:architecture` | luật phụ thuộc (dependency-cruiser) |
 | `pnpm demo` | chạy thử mọi chức năng đã làm qua HTTP thật trên DB `chatbot_demo`, log đầy đủ ra màn hình + `logs/` ([docs/demo.md](docs/demo.md)) |
+| `pnpm dev-ui` | giao diện thử React + AI SDK v6 ở :5173, proxy `/api` sang backend ([dev-ui/README.md](dev-ui/README.md)) |
+| `pnpm db:seed:showcase` | thêm 2 conversation mẫu cho user dev (13 tin golden UIMessage, 45 tin tiếng Việt); chỉ thêm, không xoá |
 | `pnpm db:migrate` / `db:migrate:revert` | migration (bảng `backend_migrations`) |

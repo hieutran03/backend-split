@@ -17,7 +17,7 @@
     "test:unit:watch": "jest --config config/jest/unit.config.js --watch",
     "test:integration": "jest --config config/jest/integration.config.js",
     "test:architecture": "depcruise --config .dependency-cruiser.cjs src",
-    "verify": "pnpm typecheck && pnpm lint && pnpm test:unit && pnpm test:architecture && pnpm build",
+    "verify": "pnpm typecheck && pnpm lint && pnpm test:unit && pnpm test:architecture && pnpm build && pnpm dev-ui:verify",
     "docker:up": "docker compose up -d",
     "docker:down": "docker compose down",
     "db:migrate": "node scripts/typeorm.js migration:run -d src/data-source.ts",
@@ -26,8 +26,11 @@
     "db:migrate:generate": "node scripts/migration-generate.js",
     "db:migrate:check": "node scripts/typeorm.js migration:generate --check -d src/data-source.ts src/platform/database/migrations/Check",
     "db:seed": "ts-node -r tsconfig-paths/register scripts/seed-dev.ts",
+    "db:seed:showcase": "ts-node -r tsconfig-paths/register scripts/seed-showcase.ts",
     "token:dev": "ts-node -r tsconfig-paths/register scripts/dev-token.ts",
-    "demo": "ts-node --transpile-only -r tsconfig-paths/register scripts/demo/run-demo.ts"
+    "demo": "ts-node --transpile-only -r tsconfig-paths/register scripts/demo/run-demo.ts",
+    "dev-ui": "pnpm --filter dev-ui dev",
+    "dev-ui:verify": "pnpm --filter dev-ui verify"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",

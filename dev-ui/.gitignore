@@ -1,0 +1,16 @@
+# dependencies (installed by `pnpm install` at the repo root)
+node_modules/
+
+# build output (`pnpm --filter dev-ui build`) and Vite's caches
+dist/
+.vite/
+vite.config.ts.timestamp-*
+
+# test output
+coverage/
+
+# local env overrides (VITE_API_BASE_URL, DEV_UI_API_TARGET)
+.env.local
+.env.*.local
+
+*.tsbuildinfo

@@ -1,6 +1,12 @@
+# dev-ui: React + AI SDK v6 test frontend for this backend (dev-ui/README.md)
+packages:
+  - dev-ui
+
 allowBuilds:
   unrs-resolver: true
   '@parcel/watcher': false
   '@scarf/scarf': false
   # bcrypt 6 ships prebuilt binaries (node-gyp-build); no install script needed
   bcrypt: false
+  # dev-ui: Vite uses the prebuilt @esbuild/<platform> package; the install script only re-checks it
+  esbuild: false

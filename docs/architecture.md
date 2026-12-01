@@ -35,6 +35,8 @@ src/
     public-api.ts      bề mặt duy nhất module khác được import
 ```
 
+Ngoài `src/`: `dev-ui/` là giao diện thử (React + AI SDK v6, chỉ chạy lúc dev) với tầng riêng `app → pages → features → shared` và máy canh riêng; nó chỉ đọc **type** của backend qua một file `dev-ui/src/shared/api/contract.ts`, không có code backend nào vào bundle ([dev-ui/README.md](../dev-ui/README.md)).
+
 ## Luật (máy canh: `pnpm test:architecture` + ESLint)
 
 | # | Luật | Rule |

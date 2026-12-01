@@ -1,0 +1,9 @@
+{
+  "//": "Tests run in Node (Vitest) and may execute plain backend code such as the mock Engine, so they get Node types; the app (tsconfig.json) does not.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"]
+  },
+  "include": ["src"],
+  "exclude": []
+}
