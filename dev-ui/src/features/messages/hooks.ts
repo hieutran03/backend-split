@@ -1,12 +1,24 @@
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import {
+  keepPreviousData,
+  useInfiniteQuery,
+  useQuery,
+} from '@tanstack/react-query';
 
 import { queryKeys } from '@/shared/api/query-keys';
 import { messagesApi, type Capabilities, type MessageSort } from './api';
-import { toChatMessages } from './to-chat-message';
+import { toChatMessages, type CheckedMessage } from './to-chat-message';
+
+/** One page of the thread as shown: oldest message first. */
+export interface ThreadPage {
+  /** Page number as the backend counts it (1 = newest messages). */
+  readonly page: number;
+  readonly items: readonly CheckedMessage[];
+}
 
 /**
- * A10 `format=ui-message`, newest page first. The thread shows them oldest first;
- * "Load older" fetches the next page. Every page is checked by the AI SDK validator.
+ * A10 `format=ui-message`, newest page first. The thread shows them oldest first and
+ * keeps the page boundaries, so a gap or a duplicate between two pages is visible.
+ * Every page is checked by the AI SDK validator.
  */
 export function useThread(
   conversationId: string,
@@ -36,9 +48,15 @@ export function useThread(
       last.meta.page < last.meta.totalPages ? last.meta.page + 1 : undefined,
   });
 
-  const pages = query.data?.pages ?? [];
+  const loaded = query.data?.pages ?? [];
   // Pages come newest-first; the thread reads oldest-first.
-  const checked = pages.flatMap((page) => page.checked).reverse();
+  const pages: ThreadPage[] = loaded
+    .map((page) => ({
+      page: page.meta.page,
+      items: [...page.checked].reverse(),
+    }))
+    .reverse();
+  const checked = pages.flatMap((page) => page.items);
   const seen = new Set<string>();
   const duplicateIds = new Set<string>();
   for (const item of checked) {
@@ -47,14 +65,18 @@ export function useThread(
   }
   return {
     query,
+    pages,
     checked,
-    meta: pages.at(-1)?.meta,
+    meta: loaded.at(-1)?.meta,
     duplicateIds: [...duplicateIds],
     rejected: checked.filter((item) => !item.ok).length,
   };
 }
 
-/** A10 stored rows (one page at a time) with `include=feedback`. */
+/**
+ * A10 stored rows (one page at a time) with `include=feedback`. The previous page
+ * stays on screen while the next one loads, so the table does not jump.
+ */
 export function useMessageRows(
   conversationId: string,
   page: number,
@@ -71,5 +93,6 @@ export function useMessageRows(
     ],
     queryFn: async () =>
       (await messagesApi.listRows(conversationId, page, pageSize, sort)).data,
+    placeholderData: keepPreviousData,
   });
 }

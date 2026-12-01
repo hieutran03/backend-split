@@ -1,10 +1,20 @@
 import type { Capabilities } from './api';
 
-const FLAGS: ReadonlyArray<{ key: keyof Capabilities; label: string }> = [
-  { key: 'inlineRichResponseV1', label: 'inlineRichResponseV1' },
-  { key: 'answerVisualsV1', label: 'answerVisualsV1' },
-  { key: 'sourceFiguresV1', label: 'sourceFiguresV1' },
+const FLAGS: ReadonlyArray<keyof Capabilities> = [
+  'inlineRichResponseV1',
+  'answerVisualsV1',
+  'sourceFiguresV1',
 ];
+
+export function isCapabilities(value: unknown): value is Capabilities {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    FLAGS.every(
+      (flag) => typeof (value as Record<string, unknown>)[flag] === 'boolean',
+    )
+  );
+}
 
 /**
  * The client capability flags of the UIMessage projection. The effective flag is
@@ -19,17 +29,21 @@ export function CapabilityToggles({
   onChange: (next: Capabilities) => void;
 }) {
   return (
-    <div className="row wrap small">
+    <div
+      className="toggle-group"
+      role="group"
+      aria-label="Capability flags"
+      title="Effective flag = this flag ∧ inlineRichResponseV1 ∧ server switch inline_rich_response_enabled. Turning one on may change nothing."
+    >
+      <span className="small muted">capabilities</span>
       {FLAGS.map((flag) => (
-        <label key={flag.key} className="inline">
+        <label key={flag} className={`toggle-pill${value[flag] ? ' on' : ''}`}>
           <input
             type="checkbox"
-            checked={value[flag.key]}
-            onChange={(e) =>
-              onChange({ ...value, [flag.key]: e.target.checked })
-            }
+            checked={value[flag]}
+            onChange={(e) => onChange({ ...value, [flag]: e.target.checked })}
           />
-          <code>{flag.label}</code>
+          {flag}
         </label>
       ))}
     </div>

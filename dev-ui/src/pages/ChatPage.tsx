@@ -1,48 +1,89 @@
-import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 
 import {
   ConversationHeader,
   ConversationSidebar,
   ForkButton,
+  useConversationHref,
 } from '@/features/conversations';
 import { FeedbackControl } from '@/features/feedback';
 import { MessageRowsTable, MessageThread } from '@/features/messages';
 import { TaskPlanPanel } from '@/features/task-plans';
+import { useDocumentTitle } from '@/shared/hooks/use-document-title';
+import {
+  isBoolean,
+  usePersistentState,
+} from '@/shared/hooks/use-persistent-state';
+import { EmptyState } from '@/shared/ui/States';
 
 type View = 'thread' | 'rows';
 
 /**
  * Conversations screen. Pages only compose features: the thread comes from
  * `messages`, and the buttons under an assistant message from `feedback` and
- * `conversations`, so no feature has to know about another one.
+ * `conversations`, so no feature has to know about another one. The open tab is in
+ * the URL (?view=rows), like the list filters.
  */
 export function ChatPage() {
   const { conversationId } = useParams();
   const navigate = useNavigate();
-  const [view, setView] = useState<View>('thread');
+  const href = useConversationHref();
+  const [params, setParams] = useSearchParams();
+  const view: View = params.get('view') === 'rows' ? 'rows' : 'thread';
+  const [tasksOpen, setTasksOpen] = usePersistentState(
+    'chat.tasksOpen',
+    true,
+    isBoolean,
+  );
+  useDocumentTitle(conversationId ? undefined : 'Conversations');
+
+  const setView = (next: View) =>
+    setParams(
+      (current) => {
+        const updated = new URLSearchParams(current);
+        if (next === 'rows') updated.set('view', 'rows');
+        else updated.delete('view');
+        return updated;
+      },
+      { replace: true },
+    );
+  const showTasks = Boolean(conversationId) && tasksOpen;
 
   return (
-    <div className="chat-page">
-      <ConversationSidebar onCreated={(id) => void navigate(`/c/${id}`)} />
+    <div className={`chat-page${showTasks ? ' with-tasks' : ''}`}>
+      <ConversationSidebar onCreated={(id) => void navigate(href(id))} />
       {conversationId ? (
         <main className="chat-main" key={conversationId}>
           <ConversationHeader
             conversationId={conversationId}
-            onDeleted={() => void navigate('/')}
+            onDeleted={() => void navigate(href())}
           />
-          <div className="tabs">
+          <div className="tabs-row">
+            <div className="tabs" role="tablist">
+              <button
+                role="tab"
+                aria-selected={view === 'thread'}
+                className={view === 'thread' ? 'active' : ''}
+                onClick={() => setView('thread')}
+              >
+                Thread (UIMessage)
+              </button>
+              <button
+                role="tab"
+                aria-selected={view === 'rows'}
+                className={view === 'rows' ? 'active' : ''}
+                onClick={() => setView('rows')}
+              >
+                Stored rows
+              </button>
+            </div>
+            <span className="grow" />
             <button
-              className={view === 'thread' ? 'active' : ''}
-              onClick={() => setView('thread')}
+              className={`toggle${tasksOpen ? ' on' : ''}`}
+              aria-pressed={tasksOpen}
+              onClick={() => setTasksOpen(!tasksOpen)}
             >
-              Thread (UIMessage)
-            </button>
-            <button
-              className={view === 'rows' ? 'active' : ''}
-              onClick={() => setView('rows')}
-            >
-              Stored rows
+              Task plan {tasksOpen ? '▸' : '◂'}
             </button>
           </div>
           {view === 'thread' ? (
@@ -59,18 +100,35 @@ export function ChatPage() {
                   </>
                 )
               }
+              footer={
+                <p className="thread-note muted small">
+                  Sending a message needs the W4 chat routes (A14/A27a). Try a
+                  live stream on the <Link to="/playground">Engine stream</Link>{' '}
+                  page.
+                </p>
+              }
             />
           ) : (
             <MessageRowsTable conversationId={conversationId} />
           )}
         </main>
       ) : (
-        <main className="chat-main empty">
-          <p className="muted">Pick or create a conversation.</p>
+        <main className="chat-main">
+          <EmptyState>
+            <p>Pick a conversation on the left, or create one.</p>
+            <p className="small">
+              Press <kbd>/</kbd> to search. Filters and the open tab stay in the
+              URL, so a reload or a copied link shows the same screen.
+            </p>
+          </EmptyState>
         </main>
       )}
-      {conversationId && (
-        <TaskPlanPanel key={conversationId} conversationId={conversationId} />
+      {showTasks && conversationId && (
+        <TaskPlanPanel
+          // A sibling of <main key={conversationId}>: keys must differ.
+          key={`tasks:${conversationId}`}
+          conversationId={conversationId}
+        />
       )}
     </div>
   );

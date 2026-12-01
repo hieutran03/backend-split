@@ -25,15 +25,18 @@ export function useProjectMutations() {
   return {
     create: useMutation({
       mutationFn: (body: CreateProjectBody) => projectsApi.create(body),
+      meta: { action: 'Create project', successMessage: 'Project created' },
       onSuccess: refresh,
     }),
     update: useMutation({
       mutationFn: (input: { id: string; body: UpdateProjectBody }) =>
         projectsApi.update(input.id, input.body),
+      meta: { action: 'Rename project', successMessage: 'Project renamed' },
       onSuccess: refresh,
     }),
     remove: useMutation({
       mutationFn: (id: string) => projectsApi.remove(id),
+      meta: { action: 'Delete project', successMessage: 'Project deleted' },
       onSuccess: refresh,
     }),
   };
@@ -53,6 +56,7 @@ export function useMoveConversation() {
         return projectsApi.detach(input.from, input.conversationId);
       return null;
     },
+    meta: { action: 'Move conversation' },
     onSuccess: () =>
       client.invalidateQueries({ queryKey: queryKeys.conversations }),
   });

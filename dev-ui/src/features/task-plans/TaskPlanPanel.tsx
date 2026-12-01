@@ -2,7 +2,13 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import { queryKeys } from '@/shared/api/query-keys';
+import {
+  isBoolean,
+  usePersistentState,
+} from '@/shared/hooks/use-persistent-state';
+import { confirmAction } from '@/shared/ui/confirm-store';
 import { ErrorBox } from '@/shared/ui/ErrorBox';
+import { EmptyState, Skeleton } from '@/shared/ui/States';
 import { taskPlansApi, type TaskStatus } from './api';
 
 const STATUSES: readonly TaskStatus[] = [
@@ -13,13 +19,17 @@ const STATUSES: readonly TaskStatus[] = [
 ];
 
 /**
- * Task plan of a conversation: A42 progress, A37 list, A36 add, A39/A40 update,
- * A41 delete. Adding tasks moves the conversation's plan lifecycle, so the
- * conversation is refreshed too.
+ * Task plan of a conversation: A42 progress, A37 list, A36 add, A39 status change,
+ * A40 complete (the checkbox), A41 delete. Adding tasks moves the conversation's
+ * plan lifecycle, so the conversation is refreshed too.
  */
 export function TaskPlanPanel({ conversationId }: { conversationId: string }) {
   const client = useQueryClient();
-  const [includeCompleted, setIncludeCompleted] = useState(true);
+  const [includeCompleted, setIncludeCompleted] = usePersistentState(
+    'tasks.includeCompleted',
+    true,
+    isBoolean,
+  );
   const [draft, setDraft] = useState('');
   const key = queryKeys.taskPlans(conversationId);
 
@@ -40,6 +50,7 @@ export function TaskPlanPanel({ conversationId }: { conversationId: string }) {
   const add = useMutation({
     mutationFn: (taskDescriptions: string[]) =>
       taskPlansApi.add(conversationId, { taskDescriptions }),
+    meta: { action: 'Add tasks' },
     onSuccess: async () => {
       setDraft('');
       await refresh();
@@ -48,95 +59,182 @@ export function TaskPlanPanel({ conversationId }: { conversationId: string }) {
   const change = useMutation({
     mutationFn: (input: { id: string; status: TaskStatus }) =>
       taskPlansApi.update(input.id, { status: input.status }),
+    meta: { action: 'Change task status' },
     onSuccess: refresh,
   });
   const complete = useMutation({
     mutationFn: (id: string) => taskPlansApi.complete(id),
+    meta: { action: 'Complete task' },
     onSuccess: refresh,
   });
   const remove = useMutation({
     mutationFn: (id: string) => taskPlansApi.remove(id),
+    meta: { action: 'Delete task', successMessage: 'Task deleted' },
     onSuccess: refresh,
   });
 
+  const lines = draft.split('\n').filter((line) => line.trim());
+  const submit = () => {
+    if (lines.length > 0 && !add.isPending) add.mutate(lines);
+  };
+  const busyId =
+    (change.isPending && change.variables?.id) ||
+    (complete.isPending && complete.variables) ||
+    (remove.isPending && remove.variables) ||
+    null;
+  // While a call runs (until the list is refetched), show the status being sent,
+  // so the checkbox and the select react on the click, not a round trip later.
+  const shownStatus = (task: { id: string; status: TaskStatus }): TaskStatus =>
+    complete.isPending && complete.variables === task.id
+      ? 'completed'
+      : change.isPending && change.variables?.id === task.id
+        ? change.variables.status
+        : task.status;
+
+  async function deleteTask(id: string, description: string) {
+    const ok = await confirmAction({
+      title: 'Delete this task?',
+      body: `“${description}” is deleted for good (A41, hard delete).`,
+      confirmLabel: 'Delete task',
+      danger: true,
+    });
+    if (ok) remove.mutate(id);
+  }
+
   const s = status.data;
   return (
-    <aside className="task-panel card">
+    <aside className="task-panel">
       <h3>Task plan</h3>
+      <ErrorBox error={status.error} onRetry={() => void status.refetch()} />
       {s && (
-        <>
-          <progress max={100} value={s.progressPercentage} />
+        <div className="task-progress">
+          <div
+            className="progress"
+            role="progressbar"
+            aria-valuenow={s.progressPercentage}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          >
+            <span style={{ width: `${s.progressPercentage}%` }} />
+          </div>
           <p className="small muted">
-            {s.progressPercentage}% · lifecycle {s.planLifecycle ?? '—'} ·{' '}
-            {s.completedTasks}/{s.totalTasks} done, {s.inProgressTasks} in
-            progress, {s.skippedTasks} skipped
-            {s.nextTask && ` · next: ${s.nextTask.description}`}
+            <b>{s.progressPercentage}%</b> · {s.completedTasks}/{s.totalTasks}{' '}
+            done · {s.inProgressTasks} in progress · {s.skippedTasks} skipped
+            <br />
+            lifecycle <code>{s.planLifecycle ?? '—'}</code>
+            {s.nextTask && (
+              <>
+                <br />
+                next: {s.nextTask.description}
+              </>
+            )}
           </p>
-        </>
+        </div>
       )}
+
       <label className="inline small">
         <input
           type="checkbox"
           checked={includeCompleted}
           onChange={(e) => setIncludeCompleted(e.target.checked)}
         />
-        include completed
+        show completed and skipped
       </label>
+
+      {tasks.isLoading && <Skeleton lines={3} />}
+      <ErrorBox error={tasks.error} onRetry={() => void tasks.refetch()} />
+      {tasks.data?.length === 0 && (
+        <EmptyState>
+          No tasks{includeCompleted ? '' : ' left'}. Add some below.
+        </EmptyState>
+      )}
       <ol className="tasks">
-        {(tasks.data ?? []).map((task) => (
-          <li key={task.id} className={`task task-${task.status}`}>
-            <span className="grow">{task.description}</span>
-            <select
-              value={task.status}
-              onChange={(e) =>
-                change.mutate({
-                  id: task.id,
-                  status: e.target.value as TaskStatus,
-                })
-              }
+        {(tasks.data ?? []).map((task) => {
+          const shown = shownStatus(task);
+          return (
+            <li
+              key={task.id}
+              className={`task task-${shown}${busyId === task.id ? ' busy' : ''}`}
             >
-              {STATUSES.map((value) => (
-                <option key={value}>{value}</option>
-              ))}
-            </select>
-            <button className="link" onClick={() => complete.mutate(task.id)}>
-              complete
-            </button>
-            <button
-              className="link danger"
-              onClick={() => remove.mutate(task.id)}
-            >
-              delete
-            </button>
-          </li>
-        ))}
+              <input
+                type="checkbox"
+                checked={shown === 'completed'}
+                disabled={busyId === task.id}
+                title={
+                  shown === 'completed'
+                    ? 'Back to pending (A39)'
+                    : 'Complete (A40)'
+                }
+                aria-label={`Complete “${task.description}”`}
+                onChange={(e) =>
+                  e.target.checked
+                    ? complete.mutate(task.id)
+                    : change.mutate({ id: task.id, status: 'pending' })
+                }
+              />
+              <span className="grow task-text">{task.description}</span>
+              <select
+                value={shown}
+                disabled={busyId === task.id}
+                aria-label="Task status (A39)"
+                onChange={(e) =>
+                  change.mutate({
+                    id: task.id,
+                    status: e.target.value as TaskStatus,
+                  })
+                }
+              >
+                {STATUSES.map((value) => (
+                  <option key={value}>{value}</option>
+                ))}
+              </select>
+              <button
+                className="icon-button danger"
+                disabled={busyId === task.id}
+                title="Delete (A41)"
+                aria-label={`Delete “${task.description}”`}
+                onClick={() => void deleteTask(task.id, task.description)}
+              >
+                🗑
+              </button>
+            </li>
+          );
+        })}
       </ol>
+
       <form
+        className="task-add"
         onSubmit={(e) => {
           e.preventDefault();
-          add.mutate(draft.split('\n').filter((line) => line.trim()));
+          submit();
         }}
       >
         <textarea
           rows={3}
           placeholder="One task per line"
+          aria-label="New tasks, one per line"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+              e.preventDefault();
+              submit();
+            }
+          }}
         />
-        <button type="submit" disabled={!draft.trim() || add.isPending}>
-          Add tasks
-        </button>
+        <div className="row small">
+          <button
+            type="submit"
+            className="primary"
+            disabled={lines.length === 0 || add.isPending}
+          >
+            {add.isPending
+              ? 'Adding…'
+              : `Add ${lines.length || ''} task${lines.length === 1 ? '' : 's'}`}
+          </button>
+          <span className="muted">Ctrl+Enter</span>
+        </div>
       </form>
-      <ErrorBox
-        error={
-          status.error ??
-          tasks.error ??
-          add.error ??
-          change.error ??
-          complete.error ??
-          remove.error
-        }
-      />
     </aside>
   );
 }

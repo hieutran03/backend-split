@@ -16,6 +16,7 @@ export function ProjectPicker({
   return (
     <select
       value={value ?? ''}
+      aria-label="Project"
       disabled={disabled || projects.isLoading}
       onChange={(e) => onChange(e.target.value || null)}
     >

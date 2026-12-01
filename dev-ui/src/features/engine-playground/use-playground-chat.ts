@@ -1,22 +1,9 @@
 import { useChat } from '@ai-sdk/react';
 import { useMemo, useState } from 'react';
 
-import type { V3StreamEvent } from '@/shared/api/contract';
 import type { ChatMessage } from '@/features/messages';
+import type { LogEntry } from './event-log-model';
 import { EnginePlaygroundTransport } from './playground-transport';
-
-export type LogEntry =
-  | { readonly kind: 'open'; readonly message: string }
-  | {
-      readonly kind: 'event';
-      readonly event: V3StreamEvent;
-      readonly elapsedMs: number;
-    }
-  | {
-      readonly kind: 'close';
-      readonly elapsedMs: number;
-      readonly outcome: string;
-    };
 
 /** `useChat` (AI SDK v6) on the Engine playground, plus the raw event log of each turn. */
 export function usePlaygroundChat() {
@@ -32,6 +19,15 @@ export function usePlaygroundChat() {
       }),
     [],
   );
-  const chat = useChat<ChatMessage>({ transport });
+  const chat = useChat<ChatMessage>({
+    transport,
+    // A clean end is logged by the transport; these catch the other endings.
+    onFinish: ({ isAbort, isDisconnect, isError }) => {
+      if (isAbort) transport.endTurn('stopped by the client');
+      else if (isDisconnect) transport.endTurn('network error');
+      else if (isError) transport.endTurn('ended with an error');
+    },
+    onError: (error) => transport.endTurn(`error: ${error.message}`),
+  });
   return { chat, log, clearLog: () => setLog([]) };
 }

@@ -10,6 +10,9 @@ type Part = ChatMessage['parts'][number];
  * markers and markdown included, without a renderer hiding anything.
  */
 export function MessageParts({ parts }: { parts: ChatMessage['parts'] }) {
+  if (parts.length === 0) {
+    return <p className="muted small">(no parts)</p>;
+  }
   return (
     <div className="parts">
       {parts.map((part, index) => (
@@ -30,22 +33,33 @@ function PartView({ part }: { part: Part }) {
       );
     case 'reasoning':
       return (
-        <details className="part part-reasoning">
-          <summary>reasoning{part.state === 'streaming' ? ' …' : ''}</summary>
-          {part.text}
+        <details
+          className="part part-reasoning"
+          open={part.state === 'streaming'}
+        >
+          <summary>
+            <PartLabel>reasoning</PartLabel>
+            {part.state === 'streaming' && (
+              <span className="muted small"> thinking…</span>
+            )}
+          </summary>
+          <div className="part-text">{part.text}</div>
         </details>
       );
     case 'file':
       return part.mediaType.startsWith('image/') ? (
         <figure className="part part-file">
-          <img src={part.url} alt={part.filename ?? 'image part'} />
+          <a href={part.url} target="_blank" rel="noreferrer">
+            <img src={part.url} alt={part.filename ?? 'image part'} />
+          </a>
           <figcaption className="muted small">
-            file · {part.mediaType} · <code>{part.url.slice(0, 80)}</code>
+            <PartLabel>file</PartLabel> {part.mediaType} ·{' '}
+            <code>{part.url.slice(0, 80)}</code>
           </figcaption>
         </figure>
       ) : (
         <div className="part part-file">
-          file · {part.mediaType} ·{' '}
+          <PartLabel>file</PartLabel> {part.mediaType} ·{' '}
           <a href={part.url} target="_blank" rel="noreferrer">
             {part.filename ?? part.url}
           </a>
@@ -54,20 +68,22 @@ function PartView({ part }: { part: Part }) {
     case 'source-url':
       return (
         <div className="part part-source">
-          source ·{' '}
+          <PartLabel>source</PartLabel>{' '}
           <a href={part.url} target="_blank" rel="noreferrer">
             {part.title ?? part.url}
-          </a>
+          </a>{' '}
+          <span className="muted small">{hostOf(part.url)}</span>
         </div>
       );
     case 'source-document':
       return (
         <div className="part part-source">
-          document · {part.title} ({part.mediaType})
+          <PartLabel>document</PartLabel> {part.title}{' '}
+          <span className="muted small">({part.mediaType})</span>
         </div>
       );
     case 'step-start':
-      return <hr className="part-step" />;
+      return <hr className="part-step" title="step-start" />;
     case 'dynamic-tool':
       return <ToolView name={part.toolName} part={part} />;
     default:
@@ -82,6 +98,10 @@ function PartView({ part }: { part: Part }) {
   }
 }
 
+function PartLabel({ children }: { children: string }) {
+  return <span className="part-label">{children}</span>;
+}
+
 function ToolView({
   name,
   part,
@@ -94,10 +114,18 @@ function ToolView({
     errorText?: string;
   };
 }) {
+  const tone =
+    part.state === 'output-error'
+      ? 'bad'
+      : part.state === 'output-available'
+        ? 'good'
+        : 'busy';
   return (
     <div className="part part-tool">
-      <div>
-        tool <b>{name}</b> · <code>{part.state}</code>
+      <div className="row small">
+        <PartLabel>tool</PartLabel>
+        <b>{name}</b>
+        <span className={`state-badge state-${tone}`}>{part.state}</span>
       </div>
       {part.input !== undefined && (
         <JsonView value={part.input} label="input" />
@@ -108,4 +136,12 @@ function ToolView({
       {part.errorText && <div className="error-box">{part.errorText}</div>}
     </div>
   );
+}
+
+function hostOf(url: string): string {
+  try {
+    return new URL(url).host;
+  } catch {
+    return '';
+  }
 }

@@ -1,6 +1,7 @@
 import type { ChatTransport, UIMessageChunk } from 'ai';
 
 import type { V3StreamEvent } from '@/shared/api/contract';
+import { describeError } from '@/shared/api/describe-error';
 import { http } from '@/shared/api/http';
 import { ndjsonStream } from '@/shared/api/ndjson';
 import type { ChatMessage } from '@/features/messages';
@@ -20,6 +21,9 @@ export interface StreamTap {
  * the backend's own AI SDK projection.
  */
 export class EnginePlaygroundTransport implements ChatTransport<ChatMessage> {
+  /** Closes the current turn's log once, whichever way it ends. */
+  private closeTurn: ((outcome: string) => void) | null = null;
+
   public constructor(private readonly tap: StreamTap) {}
 
   public async sendMessages(options: {
@@ -32,15 +36,36 @@ export class EnginePlaygroundTransport implements ChatTransport<ChatMessage> {
       .join('');
     const startedAt = performance.now();
     const elapsed = () => Math.round(performance.now() - startedAt);
-
-    this.tap.onOpen(message);
-    const response = await http.stream('POST', '/dev/engine/turns', {
-      body: { message },
-      signal: options.abortSignal,
-    });
-    if (!response.body) throw new Error('response without a body');
-
     const tap = this.tap;
+    let closed = false;
+    const close = (outcome: string) => {
+      if (closed) return;
+      closed = true;
+      tap.onClose(elapsed(), outcome);
+    };
+    this.closeTurn = close;
+
+    tap.onOpen(message);
+    options.abortSignal?.addEventListener(
+      'abort',
+      () => close('stopped by the client'),
+      { once: true },
+    );
+    let response: Response;
+    try {
+      response = await http.stream('POST', '/dev/engine/turns', {
+        body: { message },
+        signal: options.abortSignal,
+      });
+    } catch (error) {
+      close(`request failed: ${describeError(error).title}`);
+      throw error;
+    }
+    if (!response.body) {
+      close('response without a body');
+      throw new Error('response without a body');
+    }
+
     return ndjsonStream<V3StreamEvent>(response.body)
       .pipeThrough(
         new TransformStream<V3StreamEvent, V3StreamEvent>({
@@ -49,11 +74,16 @@ export class EnginePlaygroundTransport implements ChatTransport<ChatMessage> {
             controller.enqueue(event);
           },
           flush() {
-            tap.onClose(elapsed(), 'stream closed');
+            close('stream closed');
           },
         }),
       )
       .pipeThrough(v3ToUiChunks());
+  }
+
+  /** For `useChat` callbacks: a turn that ended without a clean close (error, network). */
+  public endTurn(outcome: string): void {
+    this.closeTurn?.(outcome);
   }
 
   public reconnectToStream(): Promise<ReadableStream<UIMessageChunk> | null> {

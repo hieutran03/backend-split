@@ -1,26 +1,40 @@
-import { NavLink, Outlet } from 'react-router';
+import { NavLink, Outlet, useLocation } from 'react-router';
 
 import { logout, useSession } from '@/features/auth';
+import { ActivityBar } from './ActivityBar';
+import { BackendDownBanner, BackendStatusDot } from './BackendStatus';
 
-/** Top bar shared by every logged-in page. */
+/** Frame of every logged-in page: top bar, activity bar, backend banner, page. */
 export function Layout() {
   const session = useSession();
+  const { pathname } = useLocation();
+  const onConversations = pathname === '/' || pathname.startsWith('/c/');
+
   return (
     <div className="layout">
-      <nav className="topbar">
-        <b>dev UI</b>
-        <NavLink to="/" end>
-          Conversations
-        </NavLink>
-        <NavLink to="/playground">Engine stream</NavLink>
-        <NavLink to="/session">Session</NavLink>
+      <header className="topbar">
+        <span className="brand">dev UI</span>
+        <nav className="topnav">
+          <NavLink to="/" className={onConversations ? 'active' : undefined}>
+            Conversations
+          </NavLink>
+          <NavLink to="/playground">Engine stream</NavLink>
+          <NavLink to="/session">Session</NavLink>
+        </nav>
         <span className="grow" />
-        <span className="muted small">{session?.email}</span>
+        <BackendStatusDot />
+        <span className="muted small" title={session?.userId}>
+          {session?.email}
+        </span>
         <button className="link" onClick={() => void logout(false)}>
           Log out
         </button>
-      </nav>
-      <Outlet />
+      </header>
+      <ActivityBar />
+      <BackendDownBanner />
+      <div className="page">
+        <Outlet />
+      </div>
     </div>
   );
 }

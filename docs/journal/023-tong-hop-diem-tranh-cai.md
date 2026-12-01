@@ -4,7 +4,7 @@
 
 ## Tóm tắt dễ hiểu
 
-Dự án có 77 điểm tranh cãi (TC-1…TC-77). Mỗi điểm nằm trong nhật ký của chức năng sinh ra nó, rải ở 23 file. Muốn biết
+Dự án có 78 điểm tranh cãi (TC-1…TC-78). Mỗi điểm nằm trong nhật ký của chức năng sinh ra nó, rải ở 23 file. Muốn biết
 "còn gì phải quyết, quyết trước khi nào" thì phải mở từng file.
 
 File này gom tất cả về một chỗ, xếp theo việc cần làm:
@@ -24,7 +24,7 @@ này không chép lại.
 | Hiếu xem lại kiến trúc | 2 | [2](#2-hiếu-xem-lại-kiến-trúc) |
 | Còn mở, Claude tự giải | 1 | [3](#3-còn-mở-claude-tự-giải) |
 | Hoãn tới khi có bảng | 3 | [4](#4-hoãn-tới-khi-có-bảng) |
-| Claude đã tự chọn, chốt khi Hiếu review | 31 | [5](#5-claude-đã-tự-chọn-chốt-khi-hiếu-review) |
+| Claude đã tự chọn, chốt khi Hiếu review | 32 | [5](#5-claude-đã-tự-chọn-chốt-khi-hiếu-review) |
 | Đã đóng | 32 | [6](#6-đã-đóng) |
 
 ## Theo mốc: cần chốt gì để làm tiếp
@@ -104,6 +104,7 @@ review nhật ký gốc (phần lớn nằm trong các nhật ký 009–024 đan
 | File migration sinh ra | Không định dạng lại | [009 · TC-30](009-migration-sinh-bang-script.md#tc-30--file-migration-sinh-ra-có-định-dạng-lại-không) |
 | `pnpm verify` có chạy cả giao diện thử (dev-ui) | Có: hợp đồng vỡ phải đỏ ở cùng lệnh, thêm khoảng 15 giây | [024 · TC-76](024-dev-ui.md#tc-76--pnpm-verify-có-chạy-cả-dev-ui-không) |
 | Kiểu dữ liệu của dev-ui | `import type` từ view/schema backend, không sinh từ OpenAPI | [024 · TC-77](024-dev-ui.md#tc-77--kiểu-dữ-liệu-của-dev-ui-lấy-từ-code-backend-hay-từ-openapi) |
+| Lỗi của thao tác trong dev-ui hiện ở đâu | Toast chung (tên thao tác + status/code/reason); lỗi tải dữ liệu hiện tại chỗ, có Retry | [024 · TC-78](024-dev-ui.md#tc-78--lỗi-của-một-thao-tác-hiện-ở-đâu) |
 
 ### Đăng nhập và logout
 
@@ -214,8 +215,8 @@ review nhật ký gốc (phần lớn nằm trong các nhật ký 009–024 đan
 - Số liệu lấy từ dòng "Trạng thái" và các dòng cập nhật của từng khối `### TC-n` trong 22 nhật ký, sau commit `88e988c`
   (sửa dòng trạng thái còn lệch ở 11 nhật ký).
 - Link "Gốc" trỏ vào tiêu đề khối trong nhật ký đầu tiên ghi điểm đó. Link sinh bằng script từ chính tiêu đề trong file
-  (cách tạo anchor như GitHub); script kiểm đủ 77 điểm, mỗi điểm xếp vào đúng một nhóm và mọi link đều có tiêu đề đích.
-- TC-75–77 thêm ngày 01/12 từ nhật ký [024](024-dev-ui.md) (giao diện thử).
+  (cách tạo anchor như GitHub); script kiểm đủ 78 điểm, mỗi điểm xếp vào đúng một nhóm và mọi link đều có tiêu đề đích.
+- TC-75–78 thêm ngày 01/12 từ nhật ký [024](024-dev-ui.md) (giao diện thử; TC-78 từ UI-02).
 
 ## Cách cập nhật
 
@@ -233,6 +234,7 @@ Không có điểm mới.
 |---|---|---|---|
 | v1 | 2026-11-30 | Bản đầu: 74 điểm xếp theo nhóm và theo mốc, link về khối gốc | Hiếu muốn một chỗ xem tổng hợp thay vì mở từng nhật ký |
 | v1.1 | 2026-12-01 | Thêm TC-75, 76, 77 (nhật ký 024) vào mục 5; mốc "Trước W4" nhắc TC-75 | Điểm mới từ giao diện thử |
+| v1.2 | 2026-12-01 | Thêm TC-78 (nhật ký 024 v1.1, UI-02) vào mục 5 | Điểm mới khi nâng UX của giao diện thử |
 
 ## Gợi ý review
 

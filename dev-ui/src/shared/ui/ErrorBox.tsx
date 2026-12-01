@@ -1,24 +1,29 @@
-import { ApiError } from '../api/envelope';
+import { describeError } from '../api/describe-error';
 
-/** Shows an error the way a reviewer needs it: HTTP status, envelope code and reason. */
-export function ErrorBox({ error }: { error: unknown }) {
+/**
+ * Shows an error the way a reviewer needs it: HTTP status, envelope code and reason.
+ * Used for data that failed to LOAD; a failed action shows a toast instead.
+ */
+export function ErrorBox({
+  error,
+  onRetry,
+}: {
+  error: unknown;
+  onRetry?: () => void;
+}) {
   if (!error) return null;
-  if (error instanceof ApiError) {
-    return (
-      <div className="error-box" role="alert">
-        <strong>{error.label}</strong> {error.message}
-      </div>
-    );
-  }
-  const message =
-    error instanceof Error
-      ? error.message
-      : typeof error === 'string'
-        ? error
-        : JSON.stringify(error);
+  const { title, detail } = describeError(error);
   return (
     <div className="error-box" role="alert">
-      {message}
+      <div className="grow">
+        <strong>{title}</strong>
+        {detail && <span> {detail}</span>}
+      </div>
+      {onRetry && (
+        <button type="button" onClick={onRetry}>
+          Retry
+        </button>
+      )}
     </div>
   );
 }

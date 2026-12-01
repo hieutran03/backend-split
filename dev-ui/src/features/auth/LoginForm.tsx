@@ -1,33 +1,37 @@
 import { useState, type FormEvent } from 'react';
 
 import { ErrorBox } from '@/shared/ui/ErrorBox';
+import { toast } from '@/shared/ui/toast-store';
 import { authApi } from './api';
 import { sessionStore } from './session';
 
 type Mode = 'login' | 'signup';
 
+/** The users `pnpm db:seed` creates; one click logs in as one of them. */
+const SEEDED_USERS = ['dev@example.local', 'other@example.local'] as const;
+const SEEDED_PASSWORD = 'dev-password-123';
+
 /** A2 login, A1 signup (then logs in with the same credentials). */
 export function LoginForm({ onDone }: { onDone: () => void }) {
   const [mode, setMode] = useState<Mode>('login');
-  const [email, setEmail] = useState('dev@example.local');
+  const [email, setEmail] = useState<string>(SEEDED_USERS[0]);
   const [password, setPassword] = useState('');
   const [username, setUsername] = useState('');
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState('');
 
-  async function submit(event: FormEvent) {
-    event.preventDefault();
+  async function logIn(credentials: { email: string; password: string }) {
     setBusy(true);
     setError(null);
-    setNotice('');
     try {
       if (mode === 'signup') {
-        const created = await authApi.signup({ username, email, password });
-        setNotice(`Signed up as ${created.data.email} (${created.status})`);
+        const created = await authApi.signup({ username, ...credentials });
+        toast.success(`Signed up as ${created.data.email}`, {
+          detail: `A1 answered ${created.status}`,
+        });
       }
-      const token = await authApi.login({ email, password });
-      sessionStore.signIn(token.data, email);
+      const token = await authApi.login(credentials);
+      sessionStore.signIn(token.data, credentials.email);
       onDone();
     } catch (caught) {
       setError(caught);
@@ -36,61 +40,102 @@ export function LoginForm({ onDone }: { onDone: () => void }) {
     }
   }
 
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    void logIn({ email, password });
+  }
+
+  const ready =
+    email.trim() && password && (mode === 'login' || username.trim());
+
   return (
-    <form className="card login-form" onSubmit={(e) => void submit(e)}>
-      <div className="tabs">
-        <button
-          type="button"
-          className={mode === 'login' ? 'active' : ''}
-          onClick={() => setMode('login')}
-        >
-          Log in
-        </button>
-        <button
-          type="button"
-          className={mode === 'signup' ? 'active' : ''}
-          onClick={() => setMode('signup')}
-        >
-          Sign up
-        </button>
-      </div>
-      {mode === 'signup' && (
+    <div className="login-box">
+      {mode === 'login' && (
+        <section className="card quick-login">
+          <h3>Seeded users</h3>
+          <p className="muted small">
+            From <code>pnpm db:seed</code>, password{' '}
+            <code>{SEEDED_PASSWORD}</code>.
+          </p>
+          <div className="row wrap">
+            {SEEDED_USERS.map((user) => (
+              <button
+                key={user}
+                className="primary"
+                disabled={busy}
+                onClick={() => {
+                  setEmail(user);
+                  void logIn({ email: user, password: SEEDED_PASSWORD });
+                }}
+              >
+                Log in as {user}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <form className="card login-form" onSubmit={submit}>
+        <div className="tabs" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === 'login'}
+            className={mode === 'login' ? 'active' : ''}
+            onClick={() => setMode('login')}
+          >
+            Log in
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === 'signup'}
+            className={mode === 'signup' ? 'active' : ''}
+            onClick={() => setMode('signup')}
+          >
+            Sign up
+          </button>
+        </div>
+        {mode === 'signup' && (
+          <label>
+            Username
+            <input
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              autoComplete="username"
+            />
+          </label>
+        )}
         <label>
-          Username
+          Email
           <input
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            autoComplete="username"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            autoComplete="email"
           />
         </label>
-      )}
-      <label>
-        Email
-        <input
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          autoComplete="email"
-        />
-      </label>
-      <label>
-        Password
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-        />
-      </label>
-      <button type="submit" className="primary" disabled={busy}>
-        {mode === 'login' ? 'Log in' : 'Sign up and log in'}
-      </button>
-      {notice && <p className="muted">{notice}</p>}
-      <ErrorBox error={error} />
-      <p className="muted small">
-        Seeded users (<code>pnpm db:seed</code>): <code>dev@example.local</code>{' '}
-        and <code>other@example.local</code>, password{' '}
-        <code>dev-password-123</code>.
-      </p>
-    </form>
+        <label>
+          Password
+          <input
+            type="password"
+            value={password}
+            autoFocus
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete={
+              mode === 'login' ? 'current-password' : 'new-password'
+            }
+          />
+        </label>
+        <button type="submit" className="primary" disabled={busy || !ready}>
+          {busy
+            ? 'Working…'
+            : mode === 'login'
+              ? 'Log in'
+              : 'Sign up and log in'}
+        </button>
+        <ErrorBox error={error} />
+      </form>
+    </div>
   );
 }
