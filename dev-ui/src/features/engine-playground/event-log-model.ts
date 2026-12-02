@@ -85,3 +85,33 @@ export function isNoise(type: string, hidden: readonly NoiseFilter[]): boolean {
   }
   return false;
 }
+
+/** Colour family of an event type, so tools, sources and endings stand out in the log. */
+export type EventTone =
+  'meta' | 'text' | 'tool' | 'source' | 'good' | 'warn' | 'bad';
+
+export function eventTone(type: string): EventTone {
+  switch (type) {
+    case 'message_delta':
+    case 'reasoning_delta':
+      return 'text';
+    case 'tool_execution_start':
+    case 'tool_execution_end':
+    case 'subagent_start':
+    case 'subagent_end':
+      return 'tool';
+    case 'sources':
+    case 'rich_items':
+      return 'source';
+    case 'complete':
+      return 'good';
+    case 'interrupt':
+    case 'continuation_available':
+      return 'warn';
+    case 'error':
+      return 'bad';
+    default:
+      // run_start, agent_selected, heartbeat
+      return 'meta';
+  }
+}

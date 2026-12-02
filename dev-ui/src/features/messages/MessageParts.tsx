@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 import type { ChatMessage } from './to-chat-message';
 import { JsonView } from '@/shared/ui/JsonView';
 
@@ -49,9 +51,11 @@ function PartView({ part }: { part: Part }) {
     case 'file':
       return part.mediaType.startsWith('image/') ? (
         <figure className="part part-file">
-          <a href={part.url} target="_blank" rel="noreferrer">
-            <img src={part.url} alt={part.filename ?? 'image part'} />
-          </a>
+          <ImagePart
+            key={part.url}
+            url={part.url}
+            alt={part.filename ?? 'image part'}
+          />
           <figcaption className="muted small">
             <PartLabel>file</PartLabel> {part.mediaType} ·{' '}
             <code>{part.url.slice(0, 80)}</code>
@@ -96,6 +100,26 @@ function PartView({ part }: { part: Part }) {
         </div>
       );
   }
+}
+
+/**
+ * The image, or a plain box when it does not load (sample URLs of the golden cases,
+ * a `blob:` from another page): a broken-image icon says nothing about why.
+ */
+function ImagePart({ url, alt }: { url: string; alt: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) {
+    return (
+      <div className="image-fallback" title={url}>
+        image did not load
+      </div>
+    );
+  }
+  return (
+    <a href={url} target="_blank" rel="noreferrer">
+      <img src={url} alt={alt} loading="lazy" onError={() => setFailed(true)} />
+    </a>
+  );
 }
 
 function PartLabel({ children }: { children: string }) {

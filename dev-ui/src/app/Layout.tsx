@@ -13,7 +13,10 @@ export function Layout() {
   return (
     <div className="layout">
       <header className="topbar">
-        <span className="brand">dev UI</span>
+        <span className="brand">
+          <span className="brand-mark" aria-hidden="true" />
+          dev UI <span className="brand-sub">backend-split</span>
+        </span>
         <nav className="topnav">
           <NavLink to="/" className={onConversations ? 'active' : undefined}>
             Conversations

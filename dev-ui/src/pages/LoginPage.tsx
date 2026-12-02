@@ -15,7 +15,10 @@ export function LoginPage() {
 
   return (
     <main className="login-page">
-      <h1>backend-split · dev UI</h1>
+      <h1 className="brand login-title">
+        <span className="brand-mark" aria-hidden="true" />
+        backend-split · dev UI
+      </h1>
       <p className="muted">Test screens for the backend. Never deployed.</p>
       <LoginForm onDone={() => void navigate(from, { replace: true })} />
     </main>

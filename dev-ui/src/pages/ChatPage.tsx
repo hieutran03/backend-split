@@ -14,7 +14,6 @@ import {
   isBoolean,
   usePersistentState,
 } from '@/shared/hooks/use-persistent-state';
-import { EmptyState } from '@/shared/ui/States';
 
 type View = 'thread' | 'rows';
 
@@ -114,13 +113,31 @@ export function ChatPage() {
         </main>
       ) : (
         <main className="chat-main">
-          <EmptyState>
-            <p>Pick a conversation on the left, or create one.</p>
-            <p className="small">
-              Press <kbd>/</kbd> to search. Filters and the open tab stay in the
-              URL, so a reload or a copied link shows the same screen.
+          <section className="welcome">
+            <svg
+              className="welcome-icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M4 5h16v10H8l-4 4z" />
+            </svg>
+            <h2>Pick a conversation</h2>
+            <p className="muted">
+              Choose one on the left, or create one. Sample data:{' '}
+              <code>pnpm db:seed:showcase</code>.
             </p>
-          </EmptyState>
+            <ul className="tips small">
+              <li>
+                <kbd>/</kbd> search, <kbd>Esc</kbd> clear
+              </li>
+              <li>click a title to rename it</li>
+              <li>click an id to copy the whole UUID</li>
+              <li>
+                <code>{'{ }'}</code> on a message shows the backend JSON
+              </li>
+              <li>filters and the open tab stay in the URL</li>
+            </ul>
+          </section>
         </main>
       )}
       {showTasks && conversationId && (

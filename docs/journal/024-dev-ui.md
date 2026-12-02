@@ -1,6 +1,6 @@
 # 024 — Giao diện thử (dev-ui) bằng React + AI SDK v6
 
-> Task: UI-01, UI-02 · Ngày: 2026-12-01 · Trạng thái: chờ review
+> Task: UI-01, UI-02, UI-03 · Ngày: 2026-12-01 (UI-03: 02/12) · Trạng thái: chờ review
 
 ## Tóm tắt dễ hiểu
 
@@ -20,6 +20,11 @@ nhất, cuộn lên tự tải trang cũ mà không nhảy chỗ đang đọc. M
 kèm status và mã lỗi, xoá thì hỏi lại bằng hộp thoại. Đổi tên bằng cách bấm vào tên. Bộ lọc nằm trên URL nên tải lại
 trang không mất. Khi backend tắt thì có dải báo đỏ ở đầu trang. Lần này dev-ui được chạy trên Chrome thật (headless).
 Ba lỗi của bản v1 đã được sửa, trong đó hai lỗi do lần chạy đó tìm ra (xem "Kết quả chạy thật").
+
+Bản v1.2 (UI-03) chỉnh phần nhìn một chút, UX giữ nguyên. Tin nhắn thành bong bóng chat: tin user ở bên phải, tin
+assistant ở bên trái. JSON của backend gom vào nút `{ }` ở góc mỗi tin, không chiếm một dòng riêng. Ảnh không tải được
+hiện thành ô "image did not load" thay cho biểu tượng ảnh vỡ. Loại event trong nhật ký stream tô màu theo nhóm. Danh
+sách conversation gọn lại mỗi mục hai dòng. Cả hai chế độ sáng và tối đều đã chụp ảnh để kiểm.
 
 ## Vấn đề cần giải quyết
 
@@ -84,6 +89,22 @@ UX (UI-02), theo từng chỗ khó ở trên:
   Đăng nhập một chạm bằng user seed. Trang Session ghi lại 10 kết quả gần nhất và nói trước mỗi nút sẽ nhận gì. Tiêu đề
   tab trình duyệt theo trang/conversation, để mở nhiều tab vẫn phân biệt được.
 
+Giao diện (UI-03), Hiếu yêu cầu "nâng cấp UI một chút" sau UI-02:
+
+- **Tin nhắn:** bong bóng chat. Tin user canh phải, rộng tối đa 80%; tin assistant canh trái. Đầu tin có avatar nhỏ (U /
+  AI), tên vai, id và thời gian. Nút `{ }` bật/tắt JSON của backend; nút Rate / Fork màu nhạt, rê chuột mới đậm lên.
+- **Part:** tool thành một khung riêng có viền màu; nguồn (source) có viền xanh ngọc; reasoning in nghiêng. Ảnh không
+  tải được thì hiện ô xám ghi "image did not load", rê chuột thấy URL. Các ca golden cố ý dùng URL mẫu nên trước đây
+  chỉ thấy biểu tượng ảnh vỡ.
+- **Nhật ký event:** tên loại event tô màu theo nhóm: tool/subagent xanh dương, sources/rich_items xanh ngọc, delta để
+  chữ thường, heartbeat/run_start xám. Event kết thúc tô theo kết quả: `complete` xanh lá, `interrupt` và
+  `continuation_available` vàng, `error` đỏ. Cột số căn phải. Màu lấy từ `eventTone()` trong `event-log-model.ts`,
+  có test.
+- **Danh sách conversation:** mỗi mục hai dòng. Badge `fork` giữ nguyên chữ; badge tên project tự cắt khi hết chỗ. Mục
+  đang mở có vạch màu bên trái.
+- **Khung chung:** viền nhạt hơn, bo góc 10px, đổ bóng nhẹ cho thẻ, thanh cuộn mảnh. Top bar có logo nhỏ. Màn hình khi
+  chưa chọn conversation có hướng dẫn phím tắt và thao tác. Trang đăng nhập: hai user seed thành hai thẻ có avatar.
+
 ## Chi tiết kỹ thuật
 
 ### File chính
@@ -100,7 +121,8 @@ UX (UI-02), theo từng chỗ khó ở trên:
 | `dev-ui/src/features/auth/session-store.ts` | phiên đăng nhập trong localStorage; refresh single-flight trong tab và giữa các tab |
 | `dev-ui/src/features/messages/to-chat-message.ts` | từng tin qua `safeValidateUIMessages` của `ai@6.0.0` |
 | `dev-ui/src/features/engine-playground/v3-to-ui-chunks.ts` | bộ chiếu **tạm** V3 → `UIMessageChunk` |
-| `dev-ui/src/features/engine-playground/markers.ts`, `event-log-model.ts` | marker bật/tắt; thống kê từng lượt của nhật ký event (thuần, có test) |
+| `dev-ui/src/features/engine-playground/markers.ts`, `event-log-model.ts` | marker bật/tắt; thống kê từng lượt và màu theo loại event (`eventTone`) của nhật ký event (thuần, có test) |
+| `dev-ui/src/app/styles.css` | token màu (sáng/tối), bố cục cột, bong bóng chat, màu event |
 | `dev-ui/src/app/BackendStatus.tsx` | chấm trạng thái + dải báo khi backend không trả lời |
 | `dev-ui/.dependency-cruiser.cjs` | 8 luật phụ thuộc |
 | `scripts/seed-showcase.ts` | dữ liệu mẫu cho dev-ui |
@@ -108,7 +130,7 @@ UX (UI-02), theo từng chỗ khó ở trên:
 
 Phiên bản: `ai@6.0.0` và `@ai-sdk/react@3.0.0` ghim cứng (bản React này phụ thuộc đúng `ai 6.0.0`); React 19.2,
 react-router 7, TanStack Query 5, Vite 7, Vitest 4. Lockfile: các package của backend giữ nguyên phiên bản, chỉ đổi hậu
-tố peer (esbuild/postcss giờ có trong workspace). UI-02 không thêm package nào.
+tố peer (esbuild/postcss giờ có trong workspace). UI-02 và UI-03 không thêm package nào.
 
 ### Code then chốt
 
@@ -213,9 +235,14 @@ kiểm cả ba lỗi đầu:
    để thấy chuyện này.
 4. Request `favicon.ico` 404 làm bẩn console: thêm favicon rỗng.
 
-`pnpm dev-ui:verify` gồm typecheck (2 cấu hình), lint, 109 test, luật phụ thuộc và build, xanh trong 15 giây. `pnpm
-verify` ở gốc cũng xanh: backend 224 test, dev-ui 109 test, tổng 34 giây. Ba luật phụ thuộc và luật "contract chỉ import
-type" đã thử vi phạm cố ý ở v1, đều báo lỗi.
+**v1.2 (UI-03), 02/12:** script chụp ảnh các màn chính ở chế độ sáng và tối, trước và sau khi sửa, để so. Chạy lại
+script 27 kiểm tra của v1.1 trên giao diện mới: 27/27. Khi kiểm thấy một lỗi do chính lần sửa này gây ra: quy tắc
+căn phải cột số làm dòng ▶/■ của lượt cũng bị căn phải. Đã sửa, đo lại bằng style tính trên trình duyệt (`text-align:
+left`).
+
+`pnpm dev-ui:verify` gồm typecheck (2 cấu hình), lint, 111 test, luật phụ thuộc và build, xanh trong 15 giây. `pnpm
+verify` ở gốc cũng xanh: backend 224 test, dev-ui 111 test. Ba luật phụ thuộc và luật "contract chỉ import type" đã
+thử vi phạm cố ý ở v1, đều báo lỗi.
 
 ## Cách thử
 
@@ -233,7 +260,8 @@ pnpm db:seed:showcase`, `pnpm dev`, `pnpm dev-ui`, mở http://localhost:5173, b
   phải đặc tả của GEN-06.
 - Text hiện nguyên văn (không render markdown) để thấy đúng thứ backend gửi, kể cả marker rich.
 - Tuỳ chọn hiển thị nhớ trong localStorage của từng trình duyệt; xoá dữ liệu trang là về mặc định.
-- Ảnh trong tin golden trỏ tới URL mẫu, có thể không tải được: đó là dữ liệu, không phải lỗi giao diện.
+- Ảnh trong tin golden trỏ tới URL mẫu nên không tải được: đó là dữ liệu, không phải lỗi giao diện; giờ hiện thành ô
+  "image did not load".
 
 ## Điểm tranh cãi & quyết định
 
@@ -256,7 +284,7 @@ pnpm db:seed:showcase`, `pnpm dev`, `pnpm dev-ui`, mở http://localhost:5173, b
 
 - **Bối cảnh:** dev-ui đọc kiểu từ backend, nên backend đổi view sẽ làm typecheck của dev-ui đỏ. Nếu `verify` không chạy
   dev-ui, lỗi chỉ lộ khi ai đó mở dev-ui.
-- **Phương án:** A) `verify` gồm `dev-ui:verify` (thêm khoảng 15 giây: typecheck, lint, 109 test, build); B) chỉ thêm
+- **Phương án:** A) `verify` gồm `dev-ui:verify` (thêm khoảng 15 giây: typecheck, lint, 111 test, build); B) chỉ thêm
   typecheck của dev-ui; C) tách riêng, chạy tay.
 - **Đang chọn:** A — hợp đồng vỡ phải đỏ ở cùng một lệnh mà AGENTS bắt chạy trước khi đánh `[r]`.
 - **Trạng thái:** tạm chọn, chốt khi Hiếu review.
@@ -295,12 +323,15 @@ pnpm db:seed:showcase`, `pnpm dev`, `pnpm dev-ui`, mở http://localhost:5173, b
 |---|---|---|---|
 | v1 | 2026-12-01 | Bản đầu: dev-ui (React + AI SDK v6), seed showcase, TC-75–77 | Hiếu chọn hướng C để kiểm bằng mắt những gì mock không thấy |
 | v1.1 | 2026-12-01 | UI-02: bố cục cột tự cuộn, thread mở ở đáy và tự tải trang cũ, toast + hộp xác nhận + sửa tại chỗ, bộ lọc trên URL, marker bật/tắt, thống kê từng lượt stream, dải báo backend tắt; chạy trên Chrome headless 27/27 và sửa 3 lỗi của v1 (Stop gửi lại tin, sao xoá comment, trùng key); TC-78 | Hiếu: "không cần đẹp nhưng phải tốt cho UX" |
+| v1.2 | 2026-12-02 | UI-03: bong bóng chat, nút `{ }` thay dòng JSON, ô thay ảnh hỏng, màu theo loại event (`eventTone`, có test), danh sách gọn, token màu/bo góc/đổ bóng, logo, màn chào; kiểm sáng/tối bằng ảnh chụp, 27/27 | Hiếu: "nâng cấp UI một chút" |
 
 ## Gợi ý review
 
 - Mở dev-ui, đi theo bảng "Màn hình và cần nhìn gì" trong README của dev-ui; trang Session thử với 2 tab.
 - UX: mở "Hội thoại tiếng Việt", chọn page size 5, cuộn lên đầu, xem trang cũ chèn vào mà chỗ đọc không nhảy. Engine
   stream: bật `slow`, gửi, bấm Stop, xem dòng kết thúc lượt. Tắt backend một lúc để thấy dải báo.
+- Giao diện: đổi hệ điều hành sang chế độ tối để xem bảng màu tối; mở "UIMessage showcase" để xem tool, nguồn, ảnh
+  hỏng; nhật ký event với `tool` + `sources` + một ending bất kỳ để xem màu.
 - Đọc code theo thứ tự: `app/wiring.ts` → `shared/api/contract.ts` → một feature (`features/projects` ngắn nhất) →
   `pages/ChatPage.tsx`.
 - TC-75: có cần đổi trước W4 không. TC-76: 15 giây thêm vào `verify` có chấp nhận được không. TC-78: toast cho lỗi thao

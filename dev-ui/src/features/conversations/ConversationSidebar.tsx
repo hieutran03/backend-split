@@ -186,7 +186,7 @@ export function ConversationSidebar({
                     <span className="badge">fork</span>
                   )}
                   {!projectId && c.projectId && (
-                    <span className="badge">
+                    <span className="badge badge-project">
                       {projectName.get(c.projectId) ?? 'project'}
                     </span>
                   )}

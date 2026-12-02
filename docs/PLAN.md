@@ -7,7 +7,7 @@
 > FastAPI sang NestJS). Bản trích để tra cứu nằm ở [docs/reference/](reference/).
 > Thuật ngữ và ký hiệu: [glossary.md](glossary.md). Kiến trúc: [architecture.md](architecture.md).
 
-**Cập nhật lần cuối:** 2026-12-01
+**Cập nhật lần cuối:** 2026-12-02
 
 **Đang ở đâu:** nền tảng và đợt W1 (tài khoản & dữ liệu đọc) đã code xong, **chờ Hiếu review**. Riêng phần còn lại
 của fork (CONV-05) phải chờ các bảng của W2–W4. Thiết kế tách database ([integration.md](integration.md)) cũng chờ review.
@@ -188,6 +188,7 @@ Backend và Engine dùng **database riêng**; thiết kế ở [integration.md](
 | DEMO-01 | Script demo `pnpm demo`: dựng DB `<db>_demo`, chạy app trong tiến trình với mock Engine, 14 kịch bản HTTP thật cho mọi task đã xong; log đủ request/response/SQL/check ra màn hình và `logs/`; exit 1 khi có check sai — [nhật ký 022](journal/022-demo-script.md), [demo.md](demo.md) | 🤖 | [r] |
 | UI-01 | Giao diện thử `dev-ui/` (React + Vercel AI SDK v6 `useChat`, ghim `ai@6.0.0` như FE thật): bấm được mọi route W1 đã làm, xem stream Engine mock theo từng event, phiên đăng nhập nhiều tab; kiểu dữ liệu `import type` từ backend nên hợp đồng vỡ là typecheck đỏ; `pnpm db:seed:showcase` cho dữ liệu mẫu; `pnpm verify` gồm dev-ui — [nhật ký 024](journal/024-dev-ui.md), [dev-ui/README.md](../dev-ui/README.md) | 🤖 | [r] |
 | UI-02 | Nâng UX của dev-ui (Hiếu 01/12: "không cần đẹp nhưng phải tốt cho UX"): cột tự cuộn, thread mở ở đáy và tự tải trang cũ giữ chỗ đọc, toast cho mọi thao tác lỗi (TC-78), hộp xác nhận, sửa tại chỗ, bộ lọc trên URL, marker bật/tắt và thống kê từng lượt stream, dải báo backend tắt; chạy Chrome headless 27/27, sửa 3 lỗi của UI-01 — [nhật ký 024](journal/024-dev-ui.md) v1.1 | 🤖 | [r] |
+| UI-03 | Nâng giao diện dev-ui một chút (Hiếu 02/12), giữ nguyên UX của UI-02: bong bóng chat, nút `{ }` cho JSON, ô thay ảnh hỏng, màu theo loại event, danh sách gọn, token màu/bo góc/đổ bóng; kiểm sáng/tối bằng ảnh chụp, script UX 27/27 — [nhật ký 024](journal/024-dev-ui.md) v1.2 | 🤖 | [r] |
 | ENG-01 | Đối chiếu & freeze hợp đồng V3/E1 với code Python (`events.py`, `workflow.py`, `ai_sdk_v6.py`, `internal_sse.py`) — đã có repo chatbot, làm trước W4; chốt `ModelRuntimeV1` với `ModelConfigService` và E7 (sinh task plan) có cần `modelRuntime` không | 🤖 | [ ] |
 | ENG-02 | Mock Engine **dạng HTTP server** riêng (`pnpm mock:engine`) để test `HttpAiEngineClient` + timeout im lặng | 🤖 | [ ] |
 | ENG-03 | Cứng hoá `HttpAiEngineClient`: retry call idempotent, circuit breaker, timeout im lặng 5 s × 3 | 🤖 | [ ] |
@@ -276,3 +277,4 @@ _(Hiếu ghi nhận xét ở đây hoặc comment trong code; Claude xử lý xo
 | 2026-11-30 | 🤖 | Nhật ký [023](journal/023-tong-hop-diem-tranh-cai.md): tổng hợp 74 điểm tranh cãi theo nhóm (Hiếu cần chốt, xem kiến trúc, hoãn, Claude tự chọn, đã đóng) và theo mốc, link về khối gốc. Từ nay điểm đổi trạng thái mà chức năng không đổi chỉ sửa 023 và bảng README, không sửa từng nhật ký (Hiếu muốn một chỗ xem). |
 | 2026-12-01 | 🤖 | UI-01 (nhật ký [024](journal/024-dev-ui.md)) theo lựa chọn của Hiếu (hướng C): giao diện thử `dev-ui/` chia tầng `app → pages → features → shared` có máy canh; smoke qua proxy Vite 10/10 trên DB nháp `chatbot_demo`. Test của dev-ui tìm ra tin assistant rỗng chiếu thành UIMessage không có part, `ai@6.0.0` từ chối (TC-75, giữ như Python). Thêm TC-76 (`verify` gồm dev-ui), TC-77 (kiểu lấy từ code backend); 023 lên v1.1. Code backend không đổi; thêm script seed. |
 | 2026-12-01 | 🤖 | UI-02 (nhật ký [024](journal/024-dev-ui.md) v1.1): nâng UX của dev-ui theo yêu cầu của Hiếu. Lần đầu chạy dev-ui trên Chrome (headless, script tạm ngoài repo) 27/27; tìm và sửa lỗi của UI-01: bấm Stop gửi lại tin, bấm sao xoá comment feedback, trùng key React. Thêm TC-78 (lỗi thao tác hiện bằng toast); 023 lên v1.2. `pnpm verify` xanh (backend 224 test, dev-ui 109 test). Code backend không đổi. |
+| 2026-12-02 | 🤖 | UI-03 (nhật ký [024](journal/024-dev-ui.md) v1.2): chỉnh phần nhìn của dev-ui theo yêu cầu của Hiếu, UX giữ nguyên. Kiểm bằng ảnh chụp sáng/tối trước-sau và script UX 27/27; `pnpm verify` xanh (backend 224 test, dev-ui 111 test). Không có điểm tranh cãi mới. Code backend không đổi. |

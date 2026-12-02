@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import type { V3StreamEvent } from '@/shared/api/contract';
-import { annotate, isNoise, type LogEntry } from './event-log-model';
+import {
+  annotate,
+  eventTone,
+  isNoise,
+  TERMINAL_TYPES,
+  type LogEntry,
+} from './event-log-model';
 
 const event = (type: string, elapsedMs: number): LogEntry => ({
   kind: 'event',
@@ -55,5 +61,22 @@ describe('isNoise', () => {
     expect(isNoise('message_delta', ['heartbeat'])).toBe(false);
     expect(isNoise('reasoning_delta', ['deltas'])).toBe(true);
     expect(isNoise('complete', ['heartbeat', 'deltas'])).toBe(false);
+  });
+});
+
+describe('eventTone', () => {
+  it('gives every terminal event a tone of its own family', () => {
+    expect([...TERMINAL_TYPES].map(eventTone)).toEqual([
+      'good',
+      'warn',
+      'warn',
+      'bad',
+    ]);
+  });
+
+  it('groups tools with subagents and leaves unknown types neutral', () => {
+    expect(eventTone('subagent_start')).toBe('tool');
+    expect(eventTone('sources')).toBe('source');
+    expect(eventTone('something_new')).toBe('meta');
   });
 });

@@ -41,7 +41,8 @@ Dùng chung mọi màn:
 - Thao tác lỗi ⇒ toast ở góc phải dưới: tên thao tác + `status code / reason` + message, không tự tắt, có nút Copy.
   Dữ liệu tải lỗi ⇒ hộp đỏ tại chỗ có nút Retry. Thanh mảnh dưới top bar chạy khi có request.
 - Chấm *backend* ở top bar; backend không trả lời `GET /health` ⇒ dải đỏ nói cách sửa, tự hết khi backend lên lại.
-- Bấm một id (8 ký tự) để copy cả UUID; JSON nào cũng có nút Copy.
+- Bấm một id (8 ký tự) để copy cả UUID; nút `{ }` ở góc mỗi tin hiện JSON backend gửi; JSON nào cũng có nút Copy.
+- Sáng/tối theo hệ điều hành. Ảnh không tải được hiện ô "image did not load" (ca golden dùng URL mẫu).
 - Bộ lọc và tab nằm trên URL (`?project`, `?q`, `?view=rows`); tuỳ chọn hiển thị nhớ trong localStorage của trình
   duyệt (khoá `dev-ui.pref.*`).
 
@@ -114,7 +115,7 @@ thuần (`toast-store.ts`, `confirm-store.ts`) cùng kiểu `session-store.ts`; 
   của AI SDK, cho từng marker.
 - `auth/session-store.test.ts`: refresh single-flight, tab khác refresh trước, 401 kết thúc phiên.
 - `engine-playground/markers.test.ts`, `event-log-model.test.ts`: bật/tắt marker, một ending; khoảng cách và thống kê
-  từng lượt.
+  từng lượt; màu theo loại event.
 - `shared/api/http-client.test.ts`: envelope, query, thử lại sau 401.
 - `shared/ui/toast-store.test.ts`, `confirm-store.test.ts`, `shared/format.test.ts`: thời gian hiện toast, gộp toast
   trùng; hộp xác nhận; "3 min ago".

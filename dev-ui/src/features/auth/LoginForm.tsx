@@ -57,18 +57,25 @@ export function LoginForm({ onDone }: { onDone: () => void }) {
             From <code>pnpm db:seed</code>, password{' '}
             <code>{SEEDED_PASSWORD}</code>.
           </p>
-          <div className="row wrap">
+          <div className="quick-users">
             {SEEDED_USERS.map((user) => (
               <button
                 key={user}
-                className="primary"
+                className="quick-user"
+                aria-label={`Log in as ${user}`}
                 disabled={busy}
                 onClick={() => {
                   setEmail(user);
                   void logIn({ email: user, password: SEEDED_PASSWORD });
                 }}
               >
-                Log in as {user}
+                <span className="avatar avatar-user" aria-hidden="true">
+                  {user.charAt(0).toUpperCase()}
+                </span>
+                <span className="quick-user-text">
+                  <b>{user}</b>
+                  <span className="muted small">one-click login</span>
+                </span>
               </button>
             ))}
           </div>

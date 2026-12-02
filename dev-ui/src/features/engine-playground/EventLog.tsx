@@ -7,6 +7,7 @@ import { usePersistentState } from '@/shared/hooks/use-persistent-state';
 import { EmptyState } from '@/shared/ui/States';
 import {
   annotate,
+  eventTone,
   isNoise,
   TERMINAL_TYPES,
   type LogEntry,
@@ -140,7 +141,12 @@ export function EventLog({
                             ·{' '}
                             {terminal ? (
                               <>
-                                ended with <code>{stats.lastType}</code>
+                                ended with{' '}
+                                <span
+                                  className={`ev ev-${eventTone(stats.lastType ?? '')}`}
+                                >
+                                  {stats.lastType}
+                                </span>
                               </>
                             ) : (
                               <span className="warn">
@@ -166,7 +172,11 @@ export function EventLog({
                           </td>
                           <td>{entry.event.seq}</td>
                           <td>
-                            <code>{entry.event.type}</code>
+                            <span
+                              className={`ev ev-${eventTone(entry.event.type)}`}
+                            >
+                              {entry.event.type}
+                            </span>
                           </td>
                           <td className="clip">{summarize(entry.event)}</td>
                         </tr>
