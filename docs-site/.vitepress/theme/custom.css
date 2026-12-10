@@ -24,6 +24,18 @@
   white-space: nowrap;
 }
 
+/* Number of journals in a collapsed sidebar group. */
+.sb-count {
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+}
+
 /* /spec: the artifact fills the screen under the nav bar. */
 .spec-frame {
   position: fixed;

@@ -17,7 +17,7 @@ trang tự cập nhật. Link tương đối giữa các file vẫn là link Git
 | Phần | Lấy từ đâu |
 |---|---|
 | Thanh trên, sidebar "Bắt đầu", "Thiết kế", "Tra cứu" | khai báo trong [.vitepress/config.mts](.vitepress/config.mts) |
-| Sidebar "Nhật ký chức năng" | tiêu đề `#` của từng `docs/journal/NNN-*.md`; nhãn "chờ duyệt" lấy từ cột Trạng thái của [journal/README.md](../docs/journal/README.md) |
+| Sidebar "Nhật ký chức năng" | tiêu đề `#` của từng `docs/journal/NNN-*.md`; nhãn "chờ duyệt" lấy từ cột Trạng thái của [journal/README.md](../docs/journal/README.md); chia nhóm xổ xuống theo bảng của [PLAN](../docs/PLAN.md) chứa việc đầu tiên ở cột Task (Nền tảng, W1…), đọc bằng `.vitepress/lib/plan.ts` |
 | Sidebar "Spec" và trang `/spec` | mục lục của [docs/spec/chatbot-backend-split.html](../docs/spec/README.md); trang `/spec` hiện file đó toàn màn hình, `#id` trên thanh địa chỉ đi theo mục đang xem |
 | Trang `/tien-do` | đếm trạng thái `[x] [r] [~] [!] [ ]` trong các bảng của [PLAN](../docs/PLAN.md) lúc build ([.vitepress/theme/plan.data.ts](.vitepress/theme/plan.data.ts)); hàng đợi duyệt gom theo nhật ký |
 | Tìm kiếm (Ctrl+K) | tìm cục bộ trên mọi trang |

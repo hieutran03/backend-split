@@ -39,7 +39,7 @@ File đặt tên `NNN-ten-chuc-nang.md`, số tăng dần theo thứ tự làm. 
 | 022 | [Script demo chạy toàn bộ chức năng](022-demo-script.md) | DEMO-01 | 2026-11-26 | chờ review |
 | 023 | [Tổng hợp điểm tranh cãi](023-tong-hop-diem-tranh-cai.md) | SYNC-03 | 2026-11-30 | chờ review |
 | 024 | [Giao diện thử (dev-ui) bằng React + AI SDK v6](024-dev-ui.md) | UI-01, UI-02, UI-03 | 2026-12-01 | chờ review |
-| 025 | [Spec về repo, trang đọc tài liệu, mục "Đọc thêm"](025-trang-doc-tai-lieu.md) | SYNC-04 | 2026-12-10 | chờ review |
+| 025 | [Spec về repo, trang đọc tài liệu, mục "Đọc thêm"](025-trang-doc-tai-lieu.md) | SYNC-04, SYNC-05 | 2026-12-10 | chờ review |
 
 ## Điểm tranh cãi
 

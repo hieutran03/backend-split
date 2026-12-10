@@ -1,10 +1,10 @@
 # 025 — Spec về repo, trang đọc tài liệu, mục "Đọc thêm"
 
-> Task: SYNC-04 · Ngày: 2026-12-10 · Trạng thái: chờ review
+> Task: SYNC-04, SYNC-05 · Ngày: 2026-12-10 · Trạng thái: chờ review
 
 ## Đọc thêm
 
-- **Trong [PLAN](../PLAN.md):** `SYNC-04` ở bảng "Song song".
+- **Trong [PLAN](../PLAN.md):** `SYNC-04`, `SYNC-05` ở bảng "Song song".
 - **Dùng ngay:** [hướng dẫn đọc & duyệt](../huong-dan-doc.md) — đọc nhật ký thế nào, lộ trình duyệt W1, bước tiếp theo.
 - **Tài liệu repo:** [bản sao spec và cách đồng bộ](../spec/README.md) · [trang đọc tài liệu](../../docs-site/README.md).
 - **Đọc cùng:** [018](018-dong-bo-schema-alembic.md) — các lần đồng bộ artifact ↔ repo trước đây (`SYNC-03`) · [023](023-tong-hop-diem-tranh-cai.md) — điểm tranh cãi của nhật ký này nằm ở mục 5.
@@ -58,6 +58,13 @@ trong tài liệu (khoảng 80 link trong 023) đều đúng.
 xem mục "Kết quả kiểm". Từ ảnh chụp sửa một chỗ: tiêu đề nhật ký 008 có code (`GET /users/me`) hiện dấu backtick trần
 trong sidebar ⇒ hiện thành code.
 
+**Thanh bên chia theo đợt (SYNC-05, 10/12).** Hiếu thấy mục "Nhật ký chức năng" sẽ dài mãi khi nhật ký nhiều lên. Giờ
+nhật ký được xếp vào nhóm theo bảng của PLAN chứa việc đầu tiên của nó (cột Task ở [README](README.md)): Nền tảng, W1,
+tách database, song song; đợt W2–W6 tự hiện khi có nhật ký đầu tiên. Mỗi nhóm đóng sẵn, nhãn ghi số nhật ký và số
+chờ duyệt (vd. "W1 — Tài khoản & dữ liệu đọc 14 · 10 chờ"); mở một nhật ký thì nhóm của nó tự mở. Nhật ký có việc không
+tìm thấy trong PLAN rơi vào nhóm "Chưa gắn task trong PLAN" ở cuối để dễ thấy. Hàm đọc bảng PLAN chuyển sang
+`lib/plan.ts` để trang Tiến độ và thanh bên chia nhóm giống nhau.
+
 ## Chi tiết kỹ thuật
 
 ### File chính
@@ -69,8 +76,9 @@ docs-site/
   package.json                         vitepress 1.6.4, vue; scripts dev (:5174) / build
   .vitepress/config.mts                srcDir = repo root, trang = docs/**, README, AGENTS, dev-ui/README
   .vitepress/lib/links.ts              đổi link (spec → /spec, file khác → vscode://), kiểm #mục sau build
-  .vitepress/lib/sidebar.ts            sidebar nhật ký (tiêu đề + nhãn chờ duyệt) và mục lục spec
-  .vitepress/theme/plan.data.ts        loader đọc bảng trạng thái của PLAN
+  .vitepress/lib/sidebar.ts            sidebar nhật ký (nhóm theo bảng PLAN, xổ xuống, nhãn chờ duyệt) và mục lục spec
+  .vitepress/lib/plan.ts               đọc bảng trạng thái của PLAN (dùng chung cho Tiến độ và sidebar)
+  .vitepress/theme/plan.data.ts        loader của trang Tiến độ, gọi lib/plan.ts
   .vitepress/theme/PlanProgress.vue    trang Tiến độ
   .vitepress/theme/SpecFrame.vue       iframe spec, đồng bộ #id hai chiều
   pages/{index,spec,tien-do}.md        ba trang riêng của site
@@ -151,6 +159,22 @@ PASS  no page errors
 
   Đếm tay trong PLAN khớp: 18 việc `[x]` (14 nền tảng + 4 tài khoản), 21 việc `[r]`.
 
+- SYNC-05: Chrome headless trên bản build (`vitepress preview`), 11/11; ảnh chụp sáng/tối đã xem:
+
+```
+PASS four journal groups — 4
+PASS all groups collapsed on a non-journal page
+PASS no journal link visible while collapsed
+PASS W1 label shows count and waiting badge — W1 — Tài khoản & dữ liệu đọc 14 10 chờ
+PASS 25 journals in total
+PASS click expands Tách database
+PASS other groups stay collapsed
+PASS W1 opens on a W1 journal
+PASS Nền tảng stays collapsed there
+PASS active link is 012 — 012 · Đọc tin nhắn chờ duyệt
+PASS Nền tảng opens on 009, no waiting badge — Nền tảng 5
+```
+
 ## Cách thử
 
 ```bash
@@ -159,7 +183,8 @@ pnpm docs:dev            # http://localhost:5174
 ```
 
 - Trang chủ → **Hướng dẫn đọc & duyệt**; thanh trên → **Tiến độ**: đếm đúng như PLAN, hàng đợi duyệt theo nhật ký.
-- Sidebar: nhật ký 009–025 có nhãn "chờ duyệt".
+- Sidebar: "Nhật ký chức năng" có bốn nhóm đóng sẵn (Nền tảng 5, W1 14, tách database 1, song song 5), nhãn "N chờ";
+  bấm tên nhóm để mở; mở nhật ký 012 thì nhóm W1 tự mở. Nhật ký chưa duyệt có nhãn "chờ duyệt".
 - Mở nhật ký 011 → mục "Đọc thêm" → bấm "S8.3 · xoá hội thoại" ⇒ trang Spec mở đúng sơ đồ; bấm một mục khác trong spec
   ⇒ thanh địa chỉ đổi `#id` theo.
 - Bấm một link file `.ts` (có ↗) ⇒ VS Code mở file.
@@ -171,7 +196,7 @@ pnpm docs:dev            # http://localhost:5174
 - Kéo/đẩy artifact cần công cụ artifact của agent; người không có công cụ đó đọc spec trên claude.ai hoặc bản sao trong repo.
 - Link `vscode://` chứa đường dẫn tuyệt đối lúc build: bản build chỉ dùng trên máy đã build.
 - Trang Tiến độ đọc bảng PLAN theo dạng hiện tại (ô đầu là mã việc `ABC-01`, ô cuối là `[x]`/`[r]`/…); đổi dạng bảng
-  thì sửa `plan.data.ts`.
+  thì sửa `lib/plan.ts` (thanh bên chia nhóm nhật ký cũng dựa vào đây).
 - Mục "Đọc thêm" do Claude viết dựa trên nội dung nhật ký, PLAN và mục lục spec; máy kiểm link còn sống, không kiểm
   link có đúng chủ đề — Hiếu thấy chỗ nào trỏ sai thì ghi vào "Ghi chú review".
 
@@ -223,6 +248,7 @@ pnpm docs:dev            # http://localhost:5174
 | Phiên bản | Ngày | Thay đổi | Lý do |
 |---|---|---|---|
 | v1 | 2026-12-10 | Bản đầu: bản sao spec, trang đọc `docs-site/`, "Đọc thêm" cho 001–024, hướng dẫn đọc & duyệt, TC-79–82 | Hiếu rối vì tài liệu phân tán, nhật ký thiếu tham chiếu, chưa theo dõi được tiến độ |
+| v1.1 | 2026-12-10 | SYNC-05: sidebar nhật ký chia nhóm theo bảng PLAN, mỗi nhóm xổ xuống, nhãn số nhật ký và số chờ duyệt; hàm đọc PLAN dùng chung ở `lib/plan.ts` | Hiếu: tránh lướt bị tràn khi nhật ký nhiều lên |
 
 ## Gợi ý review
 
