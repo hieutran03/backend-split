@@ -1,6 +1,6 @@
 # 009 — Migration sinh bằng script, không viết tay
 
-> Task: F-17 · Ngày: 2026-11-10 · Trạng thái: chờ review
+> Task: F-17 · Ngày: 2026-11-10 · Trạng thái: đã review (2026-12-10)
 >
 > **Cập nhật 2026-11-20 — tách database ([021](021-tach-database.md)):** Migration không còn là "baseline cho DB local": backend có **DB riêng** và migration NestJS là schema thật của nó. Tên ràng buộc giống Alembic vẫn giữ để chép dữ liệu 1:1 lúc cutover (TC-69). Rà lại 2026-11-25: các đoạn trong bài còn theo kế hoạch DB dùng chung đã được gạch và sửa ngay tại chỗ.
 
@@ -163,6 +163,7 @@ pnpm db:migrate && pnpm db:seed
 | v1.2 | 2026-11-20 | Migration là schema thật của DB backend (DB riêng); giữ tên giống Alembic cho ETL | [021](021-tach-database.md) |
 | v1.3 | 2026-11-25 | Gạch và sửa tại chỗ hai đoạn "DB thật dùng chung / migration chỉ cho DB local" | Hiếu thấy bài còn theo quyết định cũ (DB dùng chung) |
 | v1.4 | 2026-11-26 | Gạch đoạn "tên FK sẽ lộ khi chạy check" (đã chạy ở v1.1) | Rà 26/11: đoạn còn ghi là chưa làm, dù task đã xong |
+| v1.5 | 2026-12-10 | Hiếu duyệt. TC-28 giữ `varchar(255)`, TC-30 giữ file migration nguyên văn: cả hai chốt theo phương án đang chạy (trạng thái ghi ở [023](023-tong-hop-diem-tranh-cai.md)). Không đổi code | Duyệt theo từng nhật ký |
 
 ## Gợi ý review
 

@@ -30,8 +30,8 @@ này không chép lại.
 | Hiếu xem lại kiến trúc | 2 | [2](#2-hiếu-xem-lại-kiến-trúc) |
 | Còn mở, Claude tự giải | 1 | [3](#3-còn-mở-claude-tự-giải) |
 | Hoãn tới khi có bảng | 3 | [4](#4-hoãn-tới-khi-có-bảng) |
-| Claude đã tự chọn, chốt khi Hiếu review | 36 | [5](#5-claude-đã-tự-chọn-chốt-khi-hiếu-review) |
-| Đã đóng | 32 | [6](#6-đã-đóng) |
+| Claude đã tự chọn, chốt khi Hiếu review | 34 | [5](#5-claude-đã-tự-chọn-chốt-khi-hiếu-review) |
+| Đã đóng | 34 | [6](#6-đã-đóng) |
 
 ## Theo mốc: cần chốt gì để làm tiếp
 
@@ -93,7 +93,7 @@ Quy tắc của Python đã chép sẵn trong [019](019-doi-chieu-hanh-vi-python
 ## 5. Claude đã tự chọn, chốt khi Hiếu review
 
 PLAN để Claude tự quyết các lựa chọn kỹ thuật này. Đã có code và test; khối gốc nào cũng có mục "Nếu đổi ý". Hiếu xem khi
-review nhật ký gốc (phần lớn nằm trong các nhật ký 009–024 đang chờ review); muốn đổi thì ghi vào "Ghi chú review" của PLAN.
+review nhật ký gốc (phần lớn nằm trong các nhật ký 010–025 đang chờ review); muốn đổi thì ghi vào "Ghi chú review" của PLAN.
 
 ### Công cụ và cấu trúc code
 
@@ -107,7 +107,6 @@ review nhật ký gốc (phần lớn nằm trong các nhật ký 009–024 đan
 | Response schema có thể lệch dữ liệu thật | Khai `z.ZodType<View>` để compiler bắt lệch kiểu | [004 · TC-16](004-swagger.md#tc-16--response-schema-khai-báo-tay-có-thể-lệch-với-dữ-liệu-thật) |
 | Auth và users | Gộp thành một context `identity`, hai controller | [005 · TC-20](005-dang-ky-dang-nhap.md#tc-20--gộp-auth--users-thành-một-context-identity) |
 | Cache của guard kiểm phiên bản token | Trong process, 30 s như Python; port sẵn để đổi sang Redis | [007 · TC-26](007-guard-token-version.md#tc-26--cache-trong-process-hay-redis) |
-| File migration sinh ra | Không định dạng lại | [009 · TC-30](009-migration-sinh-bang-script.md#tc-30--file-migration-sinh-ra-có-định-dạng-lại-không) |
 | `pnpm verify` có chạy cả giao diện thử (dev-ui) | Có: hợp đồng vỡ phải đỏ ở cùng lệnh, thêm khoảng 15 giây | [024 · TC-76](024-dev-ui.md#tc-76--pnpm-verify-có-chạy-cả-dev-ui-không) |
 | Kiểu dữ liệu của dev-ui | `import type` từ view/schema backend, không sinh từ OpenAPI | [024 · TC-77](024-dev-ui.md#tc-77--kiểu-dữ-liệu-của-dev-ui-lấy-từ-code-backend-hay-từ-openapi) |
 | Lỗi của thao tác trong dev-ui hiện ở đâu | Toast chung (tên thao tác + status/code/reason); lỗi tải dữ liệu hiện tại chỗ, có Retry | [024 · TC-78](024-dev-ui.md#tc-78--lỗi-của-một-thao-tác-hiện-ở-đâu) |
@@ -129,7 +128,6 @@ review nhật ký gốc (phần lớn nằm trong các nhật ký 009–024 đan
 | Điểm | Đang chọn | Gốc |
 |---|---|---|
 | Giới hạn `instructions` của project | 20.000 ký tự, chỉ chặn khi sửa | [003 · TC-11](003-projects.md#tc-11--giới-hạn-độ-dài-instructions) |
-| `outbox_events.aggregate_id` | `varchar(255)` thay vì `uuid`, vì id interrupt không phải UUID | [009 · TC-28](009-migration-sinh-bang-script.md#tc-28--outbox_eventsaggregate_id-là-uuid-spec-hay-varchar255) |
 | Tên ràng buộc | Theo tên thật trong dump Alembic, kể cả tên "xấu" | [018 · TC-59](018-dong-bo-schema-alembic.md#tc-59--tên-ràng-buộc-theo-db-thật-thay-vì-quy-ước-table_column_fkey) |
 | DB riêng có giữ schema giống Alembic | Giữ, để ETL chép 1:1; dọn di sản sau cutover | [021 · TC-69](021-tach-database.md#tc-69--db-riêng-nhưng-giữ-schema-giống-alembic) |
 
@@ -220,6 +218,13 @@ review nhật ký gốc (phần lớn nằm trong các nhật ký 009–024 đan
 | Email đăng ký có khoảng trắng đầu/cuối | Cắt rồi kiểm, như Python | [005 · TC-73](005-dang-ky-dang-nhap.md#tc-73--email-đăng-ký-có-khoảng-trắng-đầucuối) |
 | `sort` theo trường không được phép | Dùng thứ tự mặc định (Hiếu chọn) | [022 · TC-74](022-demo-script.md#tc-74--sort-theo-trường-không-được-phép) |
 
+### Hiếu chốt khi duyệt từng nhật ký (từ 10/12)
+
+| Điểm | Chốt | Gốc |
+|---|---|---|
+| `outbox_events.aggregate_id` | Giữ `varchar(255)`: id interrupt không phải UUID; spec đã ghi như vậy | [009 · TC-28](009-migration-sinh-bang-script.md#tc-28--outbox_eventsaggregate_id-là-uuid-spec-hay-varchar255) |
+| File migration sinh ra | Giữ nguyên văn script sinh, không định dạng lại | [009 · TC-30](009-migration-sinh-bang-script.md#tc-30--file-migration-sinh-ra-có-định-dạng-lại-không) |
+
 ## Chi tiết kỹ thuật
 
 - Số liệu lấy từ dòng "Trạng thái" và các dòng cập nhật của từng khối `### TC-n` trong 22 nhật ký, sau commit `88e988c`
@@ -248,6 +253,7 @@ Không có điểm mới.
 | v1.1 | 2026-12-01 | Thêm TC-75, 76, 77 (nhật ký 024) vào mục 5; mốc "Trước W4" nhắc TC-75 | Điểm mới từ giao diện thử |
 | v1.2 | 2026-12-01 | Thêm TC-78 (nhật ký 024 v1.1, UI-02) vào mục 5 | Điểm mới khi nâng UX của giao diện thử |
 | v1.3 | 2026-12-10 | Thêm TC-79–82 (nhật ký 025) vào mục 5; thêm mục "Đọc thêm" | Điểm mới từ trang đọc tài liệu |
+| v1.4 | 2026-12-10 | TC-28, TC-30 chuyển từ mục 5 sang mục 6 (nhóm mới "Hiếu chốt khi duyệt từng nhật ký") | Hiếu duyệt nhật ký 009 |
 
 ## Gợi ý review
 

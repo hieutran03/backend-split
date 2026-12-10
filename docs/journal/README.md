@@ -23,7 +23,7 @@ File đặt tên `NNN-ten-chuc-nang.md`, số tăng dần theo thứ tự làm. 
 | 006 | [Refresh & logout](006-refresh-logout.md) | AUTH-02 (A3, A4, D19) | 2026-11-09 | đã review |
 | 007 | [Guard kiểm phiên bản token](007-guard-token-version.md) | AUTH-03 | 2026-11-09 | đã review |
 | 008 | [Hồ sơ của tôi](008-users-me.md) | USR-01 (A5) | 2026-11-09 | đã review |
-| 009 | [Migration sinh bằng script](009-migration-sinh-bang-script.md) | F-17 | 2026-11-10 | chờ review |
+| 009 | [Migration sinh bằng script](009-migration-sinh-bang-script.md) | F-17 | 2026-11-10 | đã review |
 | 010 | [Hội thoại: tạo/xem/sửa/danh sách](010-hoi-thoai-crud.md) | CONV-01 | 2026-11-10 | chờ review |
 | 011 | [Xoá hội thoại](011-xoa-hoi-thoai.md) | CONV-02 (A12, A25) | 2026-11-11 | chờ review |
 | 012 | [Đọc tin nhắn](012-doc-tin-nhan.md) | MSG-01 (A10, A19, A20) | 2026-11-11 | chờ review |
@@ -74,9 +74,9 @@ Xếp theo nhóm (ai cần quyết, hạn, đang chạy tạm gì) và theo mố
 | TC-25 | Lý do lỗi tách `user_inactive` / `token_revoked` | tạm chọn | 007 |
 | TC-26 | Cache trong process hay Redis | tạm chọn process | 007 |
 | TC-27 | Token thiếu `ver` = 0 | theo spec | 007 |
-| TC-28 | `aggregate_id` varchar | tạm chọn | 009 |
+| TC-28 | `aggregate_id` varchar | **chốt 10/12** — giữ `varchar(255)` | 009 |
 | TC-29 | CHECK fork_request_fields_together | **đóng** | 009, 018 |
-| TC-30 | Giữ nguyên file migration sinh ra | tạm chọn | 009 |
+| TC-30 | Giữ nguyên file migration sinh ra | **chốt 10/12** — giữ nguyên văn | 009 |
 | TC-31 | Tìm hội thoại: tiêu đề hoặc nội dung tin, độ liên quan | **đóng** | 010, 013, 019 |
 | TC-32 | `planningModeEnabled: null` ⇒ 400 | **đóng** | 010 |
 | TC-33 | Lượt đang chạy không chặn xoá hội thoại | **đóng 26/11** — cho xoá, spec D24 sửa theo | 011 |

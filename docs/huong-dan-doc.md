@@ -57,6 +57,7 @@ PLAN thì phiên chat sau vẫn thấy):
 
 | Bạn nói | Claude làm |
 |---|---|
+| "Xong 009" (đọc xong một nhật ký) | hỏi bằng hộp câu hỏi các điểm còn mở của đúng nhật ký đó (mỗi câu ghi phương án đang chạy, phương án khác và đổi thì tốn gì), cuối cùng hỏi "chốt 009?". Chốt thì làm như dòng dưới; chọn khác phương án đang chạy thì Claude báo phần phải sửa trước |
 | "Duyệt 010–017" | chuyển việc của các nhật ký đó `[r]` → `[x]`, đổi trạng thái nhật ký thành "đã review", điểm tranh cãi "tạm chọn" của chúng coi như chốt (cập nhật 023), commit |
 | "012: TC-37 trả thêm `suggestedQuestions` như Python" | sửa code + test + nhật ký (thêm dòng lịch sử phiên bản), rồi `[x]` |
 | "Bus dùng Redis Streams" (một việc trong "Việc cần Hiếu quyết") | ghi quyết định vào PLAN, 023 và nhật ký gốc; sửa code/tài liệu nếu khác phương án tạm |
