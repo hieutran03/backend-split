@@ -4,6 +4,15 @@
 >
 > **Cập nhật 2026-11-20 — tách database ([021](021-tach-database.md)):** S4 ghi `sender` là số "khi còn dùng chung DB": DB đã tách nhưng vẫn giữ số để chép dữ liệu 1:1 (TC-69). TC-35 không bị ảnh hưởng — `messages` và `conversations` cùng nằm trong DB backend. Engine đọc tin nhắn qua B-API B2, không đọc bảng. Rà lại 2026-11-25: các đoạn trong bài còn theo kế hoạch DB dùng chung đã được gạch và sửa ngay tại chỗ.
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `MSG-01` ở bảng "Đợt W1".
+- **Spec:** [mục 4 · API migration](../spec/chatbot-backend-split.html#api) — 4.1 quy ước S4 (`sender` số ⇒ chuỗi) và S2 (phân trang) · [mục 6 · Database mapping](../spec/chatbot-backend-split.html#database) — bảng `messages` · sơ đồ [S7.1 · UI tải lịch sử hội thoại](../spec/chatbot-backend-split.html#seq-s7-1).
+- **Tra cứu:** [route tin nhắn](../reference/route-mapping.md#messages--generations) · [bảng `messages`](../reference/database-schema.md#messages).
+- **Đọc sau:** [013](013-danh-sach-hoi-thoai-kem-tin-nhan.md) danh sách kèm tin · [014](014-feedback.md) `include=feedback` · [020](020-ui-message-projection.md) `format=ui-message`.
+- **Đã đổi về sau:** [018](018-dong-bo-schema-alembic.md) index full-text tin nhắn bằng một migration viết tay (TC-36 đóng) · [021](021-tach-database.md) Engine đọc lịch sử chat qua B2 (TC-66).
+- **Hiếu cần xem / quyết:** module messages đọc thẳng bảng `conversations` để kiểm sở hữu ([TC-35](#tc-35--module-messages-join-thẳng-bảng-conversations), xem kiến trúc) · tin nhắn có trả `suggestedQuestions`, `interrupt` như Python không ([TC-37](#tc-37--trường-của-messageview-so-với-python-messageread), hạn trước cutover) — xem [Việc cần Hiếu quyết](../PLAN.md#việc-cần-hiếu-quyết).
+
 ## Tóm tắt dễ hiểu
 
 Người dùng giờ **xem được tin nhắn** theo ba cách:

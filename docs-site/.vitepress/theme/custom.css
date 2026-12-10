@@ -1,0 +1,117 @@
+/* Wide tables in PLAN / journal: let them scroll instead of squeezing the text. */
+.vp-doc table {
+  display: block;
+  overflow-x: auto;
+}
+.vp-doc td code {
+  white-space: nowrap;
+}
+
+/* Links that open a repo file in VS Code. */
+.vp-doc a.vscode-link::after {
+  content: ' ↗';
+  font-size: 0.8em;
+  opacity: 0.6;
+}
+
+.sb-badge {
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-size: 11px;
+  background: var(--vp-c-warning-soft);
+  color: var(--vp-c-warning-1);
+  white-space: nowrap;
+}
+
+/* /spec: the artifact fills the screen under the nav bar. */
+.spec-frame {
+  position: fixed;
+  top: var(--vp-nav-height);
+  left: 0;
+  width: 100%;
+  height: calc(100vh - var(--vp-nav-height));
+  border: 0;
+  background: var(--vp-c-bg);
+}
+
+/* Progress page */
+.pp-meta,
+.pp-where {
+  color: var(--vp-c-text-2);
+}
+.pp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.pp-chip {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.st-x {
+  background: var(--vp-c-green-soft);
+  color: var(--vp-c-green-1);
+}
+.st-r {
+  background: var(--vp-c-warning-soft);
+  color: var(--vp-c-warning-1);
+}
+.st-\~ {
+  background: var(--vp-c-indigo-soft);
+  color: var(--vp-c-indigo-1);
+}
+.st-\! {
+  background: var(--vp-c-danger-soft);
+  color: var(--vp-c-danger-1);
+}
+.st-todo {
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-text-2);
+}
+.pp-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.pp-bar-cell {
+  min-width: 180px;
+}
+.pp-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--vp-c-default-soft);
+}
+.pp-bar span {
+  display: block;
+  height: 100%;
+}
+.pp-bar .st-x {
+  background: var(--vp-c-green-2);
+}
+.pp-bar .st-r {
+  background: var(--vp-c-warning-2);
+}
+.pp-bar .st-\~ {
+  background: var(--vp-c-indigo-2);
+}
+.pp-bar .st-\! {
+  background: var(--vp-c-danger-2);
+}
+.pp-bar .st-todo {
+  background: transparent;
+}
+.pp-group summary {
+  cursor: pointer;
+  font-weight: 500;
+  margin: 6px 0;
+}
+.pp-queue > li {
+  margin-bottom: 10px;
+}

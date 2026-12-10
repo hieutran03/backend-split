@@ -2,6 +2,13 @@
 
 > Task: F-16 · Ngày: 2026-11-09 · Trạng thái: đã review (2026-11-10)
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `F-16` ở bảng "Nền tảng".
+- **Spec:** [mục 4 · API migration](../spec/chatbot-backend-split.html#api) — 4.1 envelope mới và quy ước S1–S8 mà Swagger mô tả · [mục 3b · API hiện tại](../spec/chatbot-backend-split.html#api-hien-tai) — tài liệu API của Python trước khi tách, để so.
+- **Tài liệu repo:** [how-to-add-a-module.md §3b](../how-to-add-a-module.md#3b-swagger) — cách khai báo Swagger cho route mới.
+- **Đã đổi về sau:** [022](022-demo-script.md#tc-74--sort-theo-trường-không-được-phép) — Swagger ghi thứ tự mặc định và trường `sort` được phép (TC-74) · [024](024-dev-ui.md#tc-77--kiểu-dữ-liệu-của-dev-ui-lấy-từ-code-backend-hay-từ-openapi) — dev-ui lấy kiểu từ code backend, không sinh từ OpenAPI (TC-77).
+
 ## Tóm tắt dễ hiểu
 
 Swagger là một **trang web tự sinh** liệt kê mọi API của backend: đường dẫn, cần gửi gì, nhận về gì,

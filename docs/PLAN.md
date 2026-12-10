@@ -4,13 +4,16 @@
 > một task thì **sửa file này trong cùng commit**.
 >
 > Nguồn yêu cầu: artifact "Chatbot Backend Split" (tách phần quản lý/lưu trữ của chatbot
-> FastAPI sang NestJS). Bản trích để tra cứu nằm ở [docs/reference/](reference/).
+> FastAPI sang NestJS). Bản sao nguyên trang trong repo: [docs/spec/](spec/README.md); bản trích để tra cứu nằm ở
+> [docs/reference/](reference/).
 > Thuật ngữ và ký hiệu: [glossary.md](glossary.md). Kiến trúc: [architecture.md](architecture.md).
 
-**Cập nhật lần cuối:** 2026-12-02
+**Cập nhật lần cuối:** 2026-12-10
 
 **Đang ở đâu:** nền tảng và đợt W1 (tài khoản & dữ liệu đọc) đã code xong, **chờ Hiếu review**. Riêng phần còn lại
 của fork (CONV-05) phải chờ các bảng của W2–W4. Thiết kế tách database ([integration.md](integration.md)) cũng chờ review.
+Đọc và duyệt theo [hướng dẫn đọc & duyệt](huong-dan-doc.md) (lộ trình bốn buổi, quyết định nào chặn bước tiếp theo);
+đọc mọi tài liệu trên web: `pnpm docs:dev`.
 
 **Phạm vi của file này:** phần việc của backend, tức giai đoạn P3 "xây NestJS" và phần backend của việc tách
 database. Kế hoạch tổng 7 giai đoạn (P0–P6) và lịch cutover nằm ở artifact mục 10.
@@ -185,6 +188,7 @@ Backend và Engine dùng **database riêng**; thiết kế ở [integration.md](
 |---|---|---|---|
 | SYNC-01 | Đồng bộ schema 6 bảng của W1 với DB dựng bằng Alembic (dump `python-schema.sql`, tên FK/PK thật, default DB, CHECK, index FTS) — [nhật ký 018](journal/018-dong-bo-schema-alembic.md) | 🤖 | [r] |
 | SYNC-03 | Đồng bộ artifact ↔ repo ↔ Python `80d9bc9b`: mục ◆ trong artifact, script `sync-route-mapping.mjs`, cờ rich E1/E3/E4; danh sách việc cần Hiếu quyết. 26/11: thống nhất thuật ngữ ([glossary.md](glossary.md)), kế hoạch và kiến trúc giữa artifact và repo, chốt các điểm còn lệch — [nhật ký 018 v1.4](journal/018-dong-bo-schema-alembic.md). 30/11: tổng hợp điểm tranh cãi — [nhật ký 023](journal/023-tong-hop-diem-tranh-cai.md) | 🤖 | [r] |
+| SYNC-04 | Kéo artifact spec về repo ([docs/spec/](spec/README.md): bản sao giống từng byte, cách kéo/đẩy, bảng `#id` 23 mục); trang đọc tài liệu `docs-site/` (VitePress: PLAN, nhật ký, spec, tra cứu, trang Tiến độ đếm từ PLAN; build kiểm mọi link và `#mục`, nằm trong `verify`); mục "Đọc thêm" cho nhật ký 001–024; [hướng dẫn đọc & duyệt](huong-dan-doc.md) — [nhật ký 025](journal/025-trang-doc-tai-lieu.md) | 🤖 | [r] |
 | DEMO-01 | Script demo `pnpm demo`: dựng DB `<db>_demo`, chạy app trong tiến trình với mock Engine, 14 kịch bản HTTP thật cho mọi task đã xong; log đủ request/response/SQL/check ra màn hình và `logs/`; exit 1 khi có check sai — [nhật ký 022](journal/022-demo-script.md), [demo.md](demo.md) | 🤖 | [r] |
 | UI-01 | Giao diện thử `dev-ui/` (React + Vercel AI SDK v6 `useChat`, ghim `ai@6.0.0` như FE thật): bấm được mọi route W1 đã làm, xem stream Engine mock theo từng event, phiên đăng nhập nhiều tab; kiểu dữ liệu `import type` từ backend nên hợp đồng vỡ là typecheck đỏ; `pnpm db:seed:showcase` cho dữ liệu mẫu; `pnpm verify` gồm dev-ui — [nhật ký 024](journal/024-dev-ui.md), [dev-ui/README.md](../dev-ui/README.md) | 🤖 | [r] |
 | UI-02 | Nâng UX của dev-ui (Hiếu 01/12: "không cần đẹp nhưng phải tốt cho UX"): cột tự cuộn, thread mở ở đáy và tự tải trang cũ giữ chỗ đọc, toast cho mọi thao tác lỗi (TC-78), hộp xác nhận, sửa tại chỗ, bộ lọc trên URL, marker bật/tắt và thống kê từng lượt stream, dải báo backend tắt; chạy Chrome headless 27/27, sửa 3 lỗi của UI-01 — [nhật ký 024](journal/024-dev-ui.md) v1.1 | 🤖 | [r] |
@@ -278,3 +282,4 @@ _(Hiếu ghi nhận xét ở đây hoặc comment trong code; Claude xử lý xo
 | 2026-12-01 | 🤖 | UI-01 (nhật ký [024](journal/024-dev-ui.md)) theo lựa chọn của Hiếu (hướng C): giao diện thử `dev-ui/` chia tầng `app → pages → features → shared` có máy canh; smoke qua proxy Vite 10/10 trên DB nháp `chatbot_demo`. Test của dev-ui tìm ra tin assistant rỗng chiếu thành UIMessage không có part, `ai@6.0.0` từ chối (TC-75, giữ như Python). Thêm TC-76 (`verify` gồm dev-ui), TC-77 (kiểu lấy từ code backend); 023 lên v1.1. Code backend không đổi; thêm script seed. |
 | 2026-12-01 | 🤖 | UI-02 (nhật ký [024](journal/024-dev-ui.md) v1.1): nâng UX của dev-ui theo yêu cầu của Hiếu. Lần đầu chạy dev-ui trên Chrome (headless, script tạm ngoài repo) 27/27; tìm và sửa lỗi của UI-01: bấm Stop gửi lại tin, bấm sao xoá comment feedback, trùng key React. Thêm TC-78 (lỗi thao tác hiện bằng toast); 023 lên v1.2. `pnpm verify` xanh (backend 224 test, dev-ui 109 test). Code backend không đổi. |
 | 2026-12-02 | 🤖 | UI-03 (nhật ký [024](journal/024-dev-ui.md) v1.2): chỉnh phần nhìn của dev-ui theo yêu cầu của Hiếu, UX giữ nguyên. Kiểm bằng ảnh chụp sáng/tối trước-sau và script UX 27/27; `pnpm verify` xanh (backend 224 test, dev-ui 111 test). Không có điểm tranh cãi mới. Code backend không đổi. |
+| 2026-12-10 | 🤖 | SYNC-04 (nhật ký [025](journal/025-trang-doc-tai-lieu.md)) theo yêu cầu của Hiếu (rối vì tài liệu phân tán, nhật ký thiếu tham chiếu, chưa theo dõi được tiến độ): bản sao artifact ở `docs/spec/` (artifact chưa đổi từ 26/11; bảng route sinh lại không đổi); trang đọc `pnpm docs:dev` (VitePress) có trang Tiến độ và máy kiểm link; mục "Đọc thêm" cho 001–024; [hướng dẫn đọc & duyệt](huong-dan-doc.md). Build tìm ra một đoạn của 024 bị ẩn như thẻ HTML ⇒ sửa. Thêm TC-79–82; 023 lên v1.3. Code backend không đổi. |

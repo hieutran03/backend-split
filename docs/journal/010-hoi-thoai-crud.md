@@ -2,6 +2,14 @@
 
 > Task: CONV-01 (route A7, A8, A9, A11; gộp A21–A24) · Ngày: 2026-11-10 · Trạng thái: chờ review
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `CONV-01` ở bảng "Đợt W1".
+- **Spec:** [mục 4 · API migration](../spec/chatbot-backend-split.html#api) — 4.1 quy ước S2 (phân trang, `sort`) · [mục 6 · Database mapping](../spec/chatbot-backend-split.html#database) — bảng `conversations` · [mục 5 · Module NestJS](../spec/chatbot-backend-split.html#modules) — có ví dụ rút gọn "tạo hội thoại".
+- **Tra cứu:** [route hội thoại](../reference/route-mapping.md#conversations) · [bảng `conversations`](../reference/database-schema.md#conversations) · [thuật ngữ: nghiệp vụ](../glossary.md#nghiệp-vụ).
+- **Đọc sau:** [011](011-xoa-hoi-thoai.md) xoá · [013](013-danh-sach-hoi-thoai-kem-tin-nhan.md) danh sách kèm tin nhắn · [015](015-project-va-hoi-thoai.md) gắn vào project · [017](017-fork-hoi-thoai.md) fork.
+- **Đã đổi về sau:** [019](019-doi-chieu-hanh-vi-python.md) tìm theo tiêu đề hoặc nội dung tin, xếp theo độ liên quan (TC-31 đóng) · [022](022-demo-script.md#tc-74--sort-theo-trường-không-được-phép) `sort` lạ dùng thứ tự mặc định (TC-74).
+
 ## Tóm tắt dễ hiểu
 
 Người dùng giờ có thể **tạo cuộc trò chuyện**, xem danh sách (có phân trang, lọc theo project, tìm theo

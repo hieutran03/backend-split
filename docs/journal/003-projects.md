@@ -4,6 +4,14 @@
 >
 > **Cập nhật 2026-11-20 — tách database ([021](021-tach-database.md)):** `project.deleted` là **sự kiện** có kiểu theo hợp đồng (`ProjectDeletedV1`); relay đưa lên Redis Streams, Engine xoá mềm `user_memories` khi nhận. Code module không đổi. Rà lại 2026-11-25: các đoạn trong bài còn theo kế hoạch DB dùng chung đã được gạch và sửa ngay tại chỗ.
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `F-10` ở bảng "Nền tảng". Phần còn lại của project: `PJ-05`, `PJ-06` (đợt W1, nhật ký 015), `PJ-08` (đợt W2).
+- **Spec:** [mục 4 · API migration](../spec/chatbot-backend-split.html#api) — 4.1 quy ước chung cho mọi route JSON (S1–S8), 4.2 bảng route (PJ1–PJ9) · [mục 6 · Database mapping](../spec/chatbot-backend-split.html#database) — bảng `projects` · [mục 5 · Module NestJS](../spec/chatbot-backend-split.html#modules) · sơ đồ [S8.2 · project: gắn hội thoại, allowlist agent, xoá project](../spec/chatbot-backend-split.html#seq-s8-2).
+- **Tra cứu:** [route PJ1–PJ9](../reference/route-mapping.md#projects) · [bảng `projects`](../reference/database-schema.md#projects).
+- **Tài liệu repo:** [how-to-add-a-module.md](../how-to-add-a-module.md) — module này là khung mẫu để copy.
+- **Đã đổi về sau:** [015](015-project-va-hoi-thoai.md) xoá project gỡ mọi hội thoại trong cùng transaction (TC-10 đóng), gắn/gỡ hội thoại · [021](021-tach-database.md) sự kiện `project.deleted` đi từ outbox lên Redis Streams.
+
 ## Tóm tắt dễ hiểu
 
 **Project** là một "thư mục" gom các cuộc trò chuyện cùng chủ đề, kèm một đoạn **hướng dẫn chung**

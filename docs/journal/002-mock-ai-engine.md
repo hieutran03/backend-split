@@ -4,6 +4,14 @@
 >
 > **Cập nhật 2026-11-20 — tách database ([021](021-tach-database.md)):** E5/E8/E9 và callback B1 bỏ khỏi hợp đồng, port, mock, http client — đã thành **sự kiện** Redis Streams. E1/E3/E4 có `modelRuntime` bắt buộc; E1 có `history.throughSequence` (thay `historyHint`) và `planning.planLifecycle`. Bỏ env `AI_ENGINE_MOCK_INDEX_DELAY_MS`; giả lập index tài liệu chuyển sang BUS-01. Rà lại 2026-11-25: các đoạn trong bài còn theo kế hoạch DB dùng chung đã được gạch và sửa ngay tại chỗ.
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `F-07`…`F-09`, `F-11`. Việc tiếp theo của mảng này ở bảng "Song song": `ENG-01` (đối chiếu và chốt hợp đồng với code Python), `ENG-02` (mock dạng HTTP server), `ENG-03`.
+- **Spec:** [mục 8 · Hợp đồng với AI Engine](../spec/chatbot-backend-split.html#internal-api) — body E1 backend phải gom, sự kiện cuối Engine trả về · [mục 7 · Luồng chính](../spec/chatbot-backend-split.html#luong) — 7.1 lượt chat stream, 7.2 Stop · sơ đồ [S1 · một lượt chat stream](../spec/chatbot-backend-split.html#seq-s1) và [S1.6 · client ngắt, Stop, lỗi giữa lượt](../spec/chatbot-backend-split.html#seq-s1-6) (nền của TC-9).
+- **Tài liệu repo:** [ai-engine-mock.md](../ai-engine-mock.md) — marker `[mock:*]` chọn kịch bản · [engine-contract.md](../reference/engine-contract.md) — bảng E1–E21 · [integration.md §5.1](../integration.md#51-e-api-backend--engine--đổi-gì-so-với-spec) — API Engine đổi gì khi tách DB · [thuật ngữ: lượt chat](../glossary.md#lượt-chat).
+- **Đã đổi về sau:** [021](021-tach-database.md) gỡ E5/E8/E9/B1 khỏi port Engine; E1/E3/E4 mang thêm `modelRuntime`, `history` · [024](024-dev-ui.md) xem stream của mock theo từng event trên dev-ui.
+- **Hiếu cần quyết:** client ngắt kết nối có huỷ lượt chat không ([TC-9](#tc-9--client-ngắt-kết-nối-có-huỷ-lượt-chat-không-d5)) — hạn trước `GEN-04` (đợt W4), xem [Việc cần Hiếu quyết](../PLAN.md#việc-cần-hiếu-quyết).
+
 ## Tóm tắt dễ hiểu
 
 Phần "trí tuệ" của chatbot (LLM, tìm tài liệu, gọi tool…) vẫn nằm ở hệ thống Python gọi là

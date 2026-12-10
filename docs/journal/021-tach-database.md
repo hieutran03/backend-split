@@ -5,6 +5,15 @@
 > Thiết kế đầy đủ: [docs/integration.md](../integration.md). Nhật ký này ghi lý do, những gì đã đổi trong code/tài
 > liệu và các điểm còn tranh cãi.
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `DS-01` và các việc sinh ra từ nó ở bảng "Tách database & kênh giao tiếp": `BUS-01`, `BUS-02`, `INT-01`, `ETL-01`, `ENG-04`.
+- **Tài liệu chính:** [integration.md](../integration.md) — thiết kế đầy đủ; nên đọc §1–4 trước nhật ký này.
+- **Spec:** [mục ◇ · Tách database 20/11](../spec/chatbot-backend-split.html#tach-db-2011) · [mục 6 · Database mapping](../spec/chatbot-backend-split.html#database) — 6.4 hai database, không quyền chéo · [mục 8 · Hợp đồng với AI Engine](../spec/chatbot-backend-split.html#internal-api) — API nội bộ, B-API, sự kiện · [mục 10 · Kế hoạch & đợt cutover](../spec/chatbot-backend-split.html#ke-hoach).
+- **Tra cứu:** [engine-contract.md](../reference/engine-contract.md) · [FK chéo phải bỏ](../reference/database-schema.md#fk-chéo-phải-bỏ-khi-tách-db-phía-engine-eng-04).
+- **Đọc cùng:** [018](018-dong-bo-schema-alembic.md) · [023 — hệ quả của việc tách database](023-tong-hop-diem-tranh-cai.md#hệ-quả-của-việc-tách-database).
+- **Hiếu cần quyết:** bus Redis Streams hay RabbitMQ ([TC-65](#tc-65--bus-sự-kiện-redis-streams-hay-rabbitmq), trước `BUS-01`) · gửi key provider đã giải mã sang Engine ([TC-67](#tc-67--key-provider-đã-giải-mã-đi-sang-engine), trước `PRV-01`/`GEN-03`) · cutover một lần ([TC-68](#tc-68--cutover-dữ-liệu-một-lần), càng sớm càng tốt) · ai làm phần việc phía Engine ([integration.md §11](../integration.md#11-việc-phía-engine-phải-làm-task-này-không-sửa-repo-chatbot)) — xem [Việc cần Hiếu quyết](../PLAN.md#việc-cần-hiếu-quyết).
+
 ## Tóm tắt dễ hiểu
 
 Hiếu yêu cầu: backend NestJS và AI Engine Python **không dùng chung database nữa**; bên nào cần dữ liệu của bên kia thì

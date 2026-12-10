@@ -4,6 +4,13 @@
 >
 > **Cập nhật 2026-11-20 — tách database ([021](021-tach-database.md)):** Luật "schema DB thuộc Alembic" và "migration chỉ cho DB local" không còn đúng: backend có **DB riêng**, migration NestJS là schema thật của nó. Outbox sẽ được relay đẩy lên Redis Streams (BUS-01), không gọi HTTP Engine. Thêm luật 7 + máy canh `src/app.entities.spec.ts`. Rà lại 2026-11-25: các đoạn trong bài còn theo kế hoạch DB dùng chung đã được gạch và sửa ngay tại chỗ.
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** các dòng `F-01`…`F-06`, `F-12` ở bảng "Nền tảng".
+- **Spec:** [mục 1 · Kiến trúc trước / sau](../spec/chatbot-backend-split.html#kien-truc) — backend nhận phần nào, Engine giữ phần nào · [mục 5 · Module NestJS](../spec/chatbot-backend-split.html#modules) — danh sách module và cây thư mục của repo · [mục 11 · Checklist cho dev backend](../spec/chatbot-backend-split.html#checklist) — "xong" một module nghĩa là gì, quyết định phải nhớ.
+- **Tài liệu repo:** [architecture.md](../architecture.md) — bản đồ `src/`, luật máy canh, luồng một request, transaction · [how-to-add-a-module.md](../how-to-add-a-module.md) — thêm một module theo khung này · [thuật ngữ: kiến trúc code](../glossary.md#kiến-trúc-code).
+- **Đã đổi về sau:** [009](009-migration-sinh-bang-script.md) thay migration baseline viết tay bằng migration sinh bằng script · [021](021-tach-database.md) tách database: migration giờ là schema của DB backend (TC-4) · [018 v1.4](018-dong-bo-schema-alembic.md#thống-nhất-thuật-ngữ-kế-hoạch-kiến-trúc-v14-2026-11-26) chốt kiến trúc ngày 26/11 (TC-1, TC-2).
+
 ## Tóm tắt dễ hiểu
 
 Đây là "móng nhà" của backend mới. Chưa có tính năng người dùng nhìn thấy, nhưng mọi

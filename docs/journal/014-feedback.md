@@ -2,6 +2,14 @@
 
 > Task: FB-01 (route A30, A32–A34; bỏ A31) · Ngày: 2026-11-11 · Trạng thái: chờ review
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `FB-01` ở bảng "Đợt W1".
+- **Đọc trước:** [012](012-doc-tin-nhan.md) — tin nhắn mà feedback gắn vào.
+- **Spec:** [mục 6 · Database mapping](../spec/chatbot-backend-split.html#database) — bảng `feedbacks` · [mục 4 · API migration](../spec/chatbot-backend-split.html#api).
+- **Tra cứu:** [route feedback](../reference/route-mapping.md#feedback) · [bảng `feedbacks`](../reference/database-schema.md#feedbacks).
+- **Đã đổi về sau:** [018](018-dong-bo-schema-alembic.md) CHECK `rating` 1–5 theo DB Alembic (TC-42) · [024](024-dev-ui.md) thử feedback bằng giao diện.
+
 ## Tóm tắt dễ hiểu
 
 Người dùng giờ có thể **chấm điểm 1–5 sao** cho một tin nhắn, kèm nhận xét nếu muốn. Họ cũng xem lại và

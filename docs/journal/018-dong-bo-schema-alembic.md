@@ -4,6 +4,14 @@
 >
 > **Cập nhật 2026-11-20 — tách database ([021](021-tach-database.md)):** Backend và Engine **không dùng chung DB** nữa. Dump `python-schema.sql` giờ là nguồn cho ETL-01 và cho danh sách 20 FK chéo phía Engine phải bỏ; schema NestJS vẫn giữ giống để chép 1:1. Rà lại 2026-11-25: các đoạn trong bài còn theo kế hoạch DB dùng chung đã được gạch và sửa ngay tại chỗ.
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `SYNC-01`, `SYNC-03` ở bảng "Song song".
+- **Spec:** [mục ◆ · Đối chiếu 18/11](../spec/chatbot-backend-split.html#doi-chieu-1811) — artifact so với DB thật và code Python mới · [mục 0b · Thuật ngữ](../spec/chatbot-backend-split.html#thuat-ngu) — bản chép của glossary · [mục 6 · Database mapping](../spec/chatbot-backend-split.html#database).
+- **Tra cứu:** [database-schema.md](../reference/database-schema.md) · dump [python-schema.sql](../reference/python-schema.sql).
+- **Tài liệu repo:** [glossary.md](../glossary.md) · [bản sao spec trong repo và cách đồng bộ](../spec/README.md) (từ 10/12).
+- **Đọc cùng:** [009](009-migration-sinh-bang-script.md) migration sinh bằng script · [019](019-doi-chieu-hanh-vi-python.md) đối chiếu hành vi · [023](023-tong-hop-diem-tranh-cai.md) tổng hợp điểm tranh cãi (phần 30/11 của `SYNC-03`).
+
 ## Tóm tắt dễ hiểu
 
 ~~Backend NestJS và chatbot Python **dùng chung một database**.~~ Backend NestJS có database riêng (tách DB 20/11), nhưng bảng backend phải giống hệt DB Alembic của chatbot Python để lúc cutover chép dữ liệu 1:1 (TC-69). Tới nay bảng của NestJS được mô tả theo

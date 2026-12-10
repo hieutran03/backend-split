@@ -2,6 +2,15 @@
 
 > Task: AUTH-01 (route A1, A2) · Ngày: 2026-11-09 · Trạng thái: đã review (2026-11-10)
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `AUTH-01` ở bảng "Đợt W1".
+- **Spec:** [mục 4 · API migration](../spec/chatbot-backend-split.html#api) — 4.1 quy ước chung, 4.4 lớp tương thích (chuyển tiếp JWT cũ, quyết định D19) · [mục 6 · Database mapping](../spec/chatbot-backend-split.html#database) — bảng `users`.
+- **Tra cứu:** [route A1–A5](../reference/route-mapping.md#auth--users) · [bảng `users`](../reference/database-schema.md#users) (bảng `refresh_tokens` là bảng mới của backend: cột chốt ở spec mục 6.3, cách xoay vòng ở [006](006-refresh-logout.md)) · [thuật ngữ: API](../glossary.md#api) — token cũ, refresh token xoay vòng.
+- **Đọc sau:** [006](006-refresh-logout.md) refresh xoay vòng và logout, dùng refresh token phát ở đây · [007](007-guard-token-version.md) guard kiểm phiên bản token.
+- **Đã đổi về sau:** [019](019-doi-chieu-hanh-vi-python.md) chuẩn hoá email cả lúc login (TC-17 đóng, như Python) · [022](022-demo-script.md) tìm ra email đăng ký chưa cắt khoảng trắng ⇒ sửa ([TC-73](#tc-73--email-đăng-ký-có-khoảng-trắng-đầucuối)) · [018](018-dong-bo-schema-alembic.md) bảng `users` theo schema Alembic thật.
+- **Hiếu cần quyết:** thời hạn refresh token ([TC-19](#tc-19--thời-hạn-refresh-token)) — hạn trước cutover, xem [Việc cần Hiếu quyết](../PLAN.md#việc-cần-hiếu-quyết).
+
 ## Tóm tắt dễ hiểu
 
 Người dùng giờ có thể **tạo tài khoản** (tên đăng nhập, email, mật khẩu) và **đăng nhập** để nhận

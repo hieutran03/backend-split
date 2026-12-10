@@ -10,3 +10,8 @@ trim_trailing_whitespace = true
 
 [*.md]
 trim_trailing_whitespace = false
+
+# Copy of the spec artifact, kept byte-identical to what the artifact server returns (docs/spec/README.md)
+[docs/spec/*.html]
+insert_final_newline = false
+trim_trailing_whitespace = false

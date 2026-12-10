@@ -2,6 +2,15 @@
 
 > Task: PJ-06 (PJ6, PJ7) + PJ-05 (PJ5) · Ngày: 2026-11-11 · Trạng thái: chờ review
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `PJ-05`, `PJ-06` ở bảng "Đợt W1"; copy custom agent của project để ở `PJ-08` (đợt W2).
+- **Đọc trước:** [003](003-projects.md) project · [010](010-hoi-thoai-crud.md) hội thoại.
+- **Spec:** sơ đồ [S8.2 · project: gắn hội thoại, allowlist agent, xoá project](../spec/chatbot-backend-split.html#seq-s8-2).
+- **Tra cứu:** [route PJ5–PJ7](../reference/route-mapping.md#projects).
+- **Đọc cùng:** [019](019-doi-chieu-hanh-vi-python.md) đối chiếu với code Python.
+- **Hiếu cần xem:** module projects ghi cột `conversations.project_id` ([TC-44](#tc-44--module-projects-ghi-cột-conversationsproject_id), xem kiến trúc).
+
 ## Tóm tắt dễ hiểu
 
 - Người dùng giờ **chuyển** được một cuộc trò chuyện vào project, sang project khác, hoặc **gỡ** nó ra khỏi

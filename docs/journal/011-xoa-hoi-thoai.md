@@ -4,6 +4,14 @@
 >
 > **Cập nhật 2026-11-20 — tách database ([021](021-tach-database.md)):** `conversation.deleted` là **sự kiện** Redis Streams; Engine tự dừng run của hội thoại rồi xoá thread (TC-71), thay "bộ phát gọi E2 rồi E5". Payload có kiểu `ConversationDeletedV1`; bỏ interface `ConversationDeletedPayload` trong module. Rà lại 2026-11-25: các đoạn trong bài còn theo kế hoạch DB dùng chung đã được gạch và sửa ngay tại chỗ.
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `CONV-02` ở bảng "Đợt W1".
+- **Đọc trước:** [010](010-hoi-thoai-crud.md).
+- **Spec:** sơ đồ [S8.3 · xoá hội thoại: hiện tại](../spec/chatbot-backend-split.html#seq-s8-3) và [S6 · việc nền: outbox, lease reaper, xoá hội thoại](../spec/chatbot-backend-split.html#seq-s6) · [mục 8 · Hợp đồng với AI Engine](../spec/chatbot-backend-split.html#internal-api) — outbox → sự kiện Redis Streams.
+- **Tra cứu:** [route A12](../reference/route-mapping.md#conversations) (A25 gộp vào A12) · [integration.md §6.4 — danh mục sự kiện](../integration.md#64-danh-mục-sự-kiện) — `conversation.deleted` · [engine-contract.md — sự kiện](../reference/engine-contract.md#sự-kiện-thay-cho-outbox--http).
+- **Đã đổi về sau:** [021](021-tach-database.md) Engine tự dừng lượt khi nhận `conversation.deleted` (TC-71) · [018 v1.4](018-dong-bo-schema-alembic.md#thống-nhất-thuật-ngữ-kế-hoạch-kiến-trúc-v14-2026-11-26) chốt 26/11: lượt đang chạy không chặn xoá (TC-33, quyết định D24).
+
 ## Tóm tắt dễ hiểu
 
 Người dùng giờ có thể **xoá một cuộc trò chuyện**. Sau khi xoá:

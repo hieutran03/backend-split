@@ -2,6 +2,14 @@
 
 > Task: CONV-04 (route A9, phần mở rộng) · Ngày: 2026-11-11 · Trạng thái: chờ review
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `CONV-04` ở bảng "Đợt W1".
+- **Đọc trước:** [010](010-hoi-thoai-crud.md), [012](012-doc-tin-nhan.md).
+- **Spec:** sơ đồ [S7.1 · UI tải lịch sử hội thoại](../spec/chatbot-backend-split.html#seq-s7-1) · [mục 4 · API migration](../spec/chatbot-backend-split.html#api).
+- **Tra cứu:** [route A9](../reference/route-mapping.md#conversations).
+- **Đã đổi về sau:** [019](019-doi-chieu-hanh-vi-python.md) tin trong mỗi item xếp cũ → mới như Python (TC-41), tìm theo độ liên quan (TC-31).
+
 ## Tóm tắt dễ hiểu
 
 Danh sách cuộc trò chuyện giờ có thêm thông tin về tin nhắn:

@@ -2,6 +2,13 @@
 
 > Task: USR-01 (route A5) · Ngày: 2026-11-09 · Trạng thái: đã review (2026-11-10)
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `USR-01` ở bảng "Đợt W1".
+- **Đọc trước:** [005](005-dang-ky-dang-nhap.md) · [007](007-guard-token-version.md) — guard đã chặn user bị xoá và token cũ trước khi tới route này.
+- **Spec:** [mục 4 · API migration](../spec/chatbot-backend-split.html#api) — 4.1 envelope chung.
+- **Tra cứu:** [route A5](../reference/route-mapping.md#auth--users) · [bảng `users`](../reference/database-schema.md#users).
+
 ## Tóm tắt dễ hiểu
 
 Ứng dụng gọi một API duy nhất để lấy thông tin người đang đăng nhập: tên, email, ảnh đại diện, vai trò.

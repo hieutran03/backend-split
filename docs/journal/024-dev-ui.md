@@ -2,6 +2,13 @@
 
 > Task: UI-01, UI-02, UI-03 · Ngày: 2026-12-01 (UI-03: 02/12) · Trạng thái: chờ review
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `UI-01`, `UI-02`, `UI-03` ở bảng "Song song".
+- **Tài liệu repo:** [dev-ui/README.md](../../dev-ui/README.md) — cách chạy, từng màn hình, cấu trúc thư mục · [demo.md](../demo.md) — dựng DB nháp `chatbot_demo`.
+- **Đọc trước:** [002](002-mock-ai-engine.md) mock Engine và marker — màn "Engine stream" gọi `POST /dev/engine/turns` · [020](020-ui-message-projection.md) UIMessage.
+- **Spec:** [mục 4 · API migration](../spec/chatbot-backend-split.html#api) · [route nhóm AI SDK](../reference/route-mapping.md#ai-sdk-surface) — dạng dữ liệu FE thật dùng.
+
 ## Tóm tắt dễ hiểu
 
 Có thêm một frontend giả ở thư mục `dev-ui/`, chỉ chạy trên máy dev, không bao giờ deploy. Mở trình duyệt là bấm được
@@ -307,8 +314,8 @@ pnpm db:seed:showcase`, `pnpm dev`, `pnpm dev-ui`, mở http://localhost:5173, b
 
 - **Bối cảnh:** ở v1 mỗi component tự đặt một hộp lỗi cạnh nút của nó. Có chỗ gộp 4–6 lỗi vào một hộp và chỉ hiện lỗi
   đầu tiên, hộp không tự mất, và kiểu hiển thị mỗi chỗ một khác. Thao tác thành công thì không báo gì.
-- **Phương án:** A) một đường chung: `MutationCache` trong `app/wiring.ts` biến mọi thao tác lỗi thành toast "<tên
-  thao tác> failed — <status code / reason> — <message>". Toast lỗi không tự tắt và có nút Copy. Lỗi khi **tải**
+- **Phương án:** A) một đường chung: `MutationCache` trong `app/wiring.ts` biến mọi thao tác lỗi thành toast
+  `<tên thao tác> failed — <status code / reason> — <message>`. Toast lỗi không tự tắt và có nút Copy. Lỗi khi **tải**
   dữ liệu vẫn hiện tại chỗ, có nút Retry. B) giữ hộp lỗi cạnh từng nút như v1, sửa cho đủ lỗi. C) cả hai.
 - **Đang chọn:** A. Người thử luôn thấy lỗi ở một chỗ, đọc được mã lỗi, copy được để dán vào nhật ký hay báo lỗi. Code
   component ngắn hơn: chỉ đặt `meta: { action: '…' }`. Chỗ nào cần hiện lỗi ngay tại chỗ thì đặt `toastError: false`.

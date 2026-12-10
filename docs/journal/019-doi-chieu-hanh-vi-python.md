@@ -2,6 +2,13 @@
 
 > Task: SYNC-02, TP-02 · Ngày: 2026-11-18 · Trạng thái: chờ review
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `SYNC-02`, `TP-02` ở bảng "Đợt W1".
+- **Đọc trước:** các nhật ký có hành vi được sửa theo kết quả đối chiếu: [005](005-dang-ky-dang-nhap.md) email · [010](010-hoi-thoai-crud.md), [013](013-danh-sach-hoi-thoai-kem-tin-nhan.md) tìm kiếm và thứ tự tin · [016](016-task-plans.md) `plan_lifecycle` · [017](017-fork-hoi-thoai.md) fork.
+- **Spec:** [mục ◆ · Đối chiếu 18/11](../spec/chatbot-backend-split.html#doi-chieu-1811) · sơ đồ [S8 · fork](../spec/chatbot-backend-split.html#seq-s8).
+- **Đọc sau:** [023 — điểm đã đóng nhờ đối chiếu này](023-tong-hop-diem-tranh-cai.md#đối-chiếu-code-python-1811-019).
+
 ## Tóm tắt dễ hiểu
 
 Nhiều chỗ ở đợt W1 trước đây phải **đoán** cách Python làm (ghi thành `TC-n`, "tạm chọn"). Giờ đã đọc được

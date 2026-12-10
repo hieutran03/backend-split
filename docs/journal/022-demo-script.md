@@ -4,6 +4,13 @@
 >
 > Hướng dẫn dùng: [docs/demo.md](../demo.md).
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `DEMO-01` ở bảng "Song song".
+- **Tài liệu repo:** [demo.md](../demo.md) — chuẩn bị, chạy, đọc output, danh sách kịch bản.
+- **Đọc cùng:** [005 TC-73](005-dang-ky-dang-nhap.md#tc-73--email-đăng-ký-có-khoảng-trắng-đầucuối) — lỗi email mà demo tìm ra · [024](024-dev-ui.md) — giao diện để bấm tay những gì demo chạy bằng script.
+- **Spec:** [mục 12 · Gate trước từng đợt](../spec/chatbot-backend-split.html#gates) — bằng chứng phải nộp trước từng mốc.
+
 ## Tóm tắt dễ hiểu
 
 Hiếu muốn một bản chạy thử kiểu "demo": một lệnh chạy qua mọi chức năng đã làm và in đầy đủ thông tin trong lúc chạy.

@@ -2,7 +2,8 @@
 // "Chatbot Backend Split" (the source of truth for the route table, §4.2–4.3).
 //
 // Usage: node scripts/reference/sync-route-mapping.mjs <artifact.html> <chatbot-commit>
-//   <artifact.html>   the artifact page saved locally (Artifact read gives its path)
+//   <artifact.html>   the artifact page; the repo keeps a synced copy at
+//                     docs/spec/chatbot-backend-split.html (how to sync: docs/spec/README.md)
 //   <chatbot-commit>  chatbot commit the artifact was last checked against (header line)
 //
 // Never edit the generated files by hand: change the artifact, then run this.

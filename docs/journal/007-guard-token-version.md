@@ -2,6 +2,14 @@
 
 > Task: AUTH-03 · Ngày: 2026-11-09 · Trạng thái: đã review (2026-11-10)
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `AUTH-03` ở bảng "Đợt W1".
+- **Đọc trước:** [005](005-dang-ky-dang-nhap.md), [006](006-refresh-logout.md).
+- **Spec:** sơ đồ [S9.1 · kiểm access token và thu hồi theo token_version](../spec/chatbot-backend-split.html#seq-s9-1) · [mục 0b · Thuật ngữ](../spec/chatbot-backend-split.html#thuat-ngu) — "phiên bản token".
+- **Tra cứu:** [bảng `users`](../reference/database-schema.md#users) — cột `token_version`, `deleted_at`.
+- **Tài liệu repo:** [architecture.md — luồng một request](../architecture.md#luồng-một-request) — guard chạy ở bước nào.
+
 ## Tóm tắt dễ hiểu
 
 Trước đây, chỉ cần cầm một access token còn hạn là gọi được API — kể cả khi tài khoản đã bị xoá.

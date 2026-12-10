@@ -1,6 +1,8 @@
 # dev-ui: React + AI SDK v6 test frontend for this backend (dev-ui/README.md)
+# docs-site: local reading site for docs/ (docs-site/README.md)
 packages:
   - dev-ui
+  - docs-site
 
 allowBuilds:
   unrs-resolver: true

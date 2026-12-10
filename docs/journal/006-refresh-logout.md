@@ -2,6 +2,15 @@
 
 > Task: AUTH-02 (route A3, A4) · Ngày: 2026-11-09 · Trạng thái: đã review (2026-11-10)
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `AUTH-02` ở bảng "Đợt W1".
+- **Đọc trước:** [005](005-dang-ky-dang-nhap.md) — refresh token được phát lúc đăng nhập.
+- **Spec:** [mục 4 · API migration](../spec/chatbot-backend-split.html#api) — 4.4 lớp tương thích, đoạn "Chuyển tiếp JWT (D19)": refresh JWT cũ của Python đổi được một lần.
+- **Tra cứu:** [route A3, A4](../reference/route-mapping.md#auth--users) · [thuật ngữ: API](../glossary.md#api) — refresh token xoay vòng · [ký hiệu tra cứu](../glossary.md#ký-hiệu-tra-cứu) — các mã quyết định D1–D24.
+- **Đọc sau:** [007](007-guard-token-version.md) guard kiểm `token_version` (liên quan TC-22).
+- **Hiếu cần quyết:** refresh nghiêm ngặt, FE và sidecar phải gọi tuần tự ([TC-21](#tc-21--hai-lần-refresh-song-song-cùng-một-vé-có-nên-được-tha)) · logout mọi thiết bị có huỷ luôn access token ([TC-22](#tc-22--logout-có-huỷ-luôn-access-token-đang-sống-không)) — hạn trước cutover, xem [Việc cần Hiếu quyết](../PLAN.md#việc-cần-hiếu-quyết).
+
 ## Tóm tắt dễ hiểu
 
 **Refresh** — Access token chỉ sống 15 phút. Khi hết, ứng dụng dùng refresh token để xin cặp vé mới

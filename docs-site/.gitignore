@@ -1,0 +1,6 @@
+# dependencies (installed by `pnpm install` at the repo root)
+node_modules/
+
+# VitePress build output (`pnpm docs:build`) and cache
+.vitepress/dist/
+.vitepress/cache/

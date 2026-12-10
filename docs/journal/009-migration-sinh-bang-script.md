@@ -4,6 +4,13 @@
 >
 > **Cập nhật 2026-11-20 — tách database ([021](021-tach-database.md)):** Migration không còn là "baseline cho DB local": backend có **DB riêng** và migration NestJS là schema thật của nó. Tên ràng buộc giống Alembic vẫn giữ để chép dữ liệu 1:1 lúc cutover (TC-69). Rà lại 2026-11-25: các đoạn trong bài còn theo kế hoạch DB dùng chung đã được gạch và sửa ngay tại chỗ.
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `F-17` ở bảng "Nền tảng"; điểm 4 của "Định nghĩa xong" ở [PLAN — Cách đọc](../PLAN.md#cách-đọc).
+- **Spec:** [mục 6 · Database mapping](../spec/chatbot-backend-split.html#database) — 6.3 thay đổi schema (expand → migrate → contract), 6.4 hai database, không quyền chéo.
+- **Tài liệu repo:** [architecture.md — DB](../architecture.md#db) · [database-schema.md](../reference/database-schema.md) — cột từng bảng mà Record phải khớp.
+- **Đã đổi về sau:** [018](018-dong-bo-schema-alembic.md) so với DB dựng bằng Alembic thật: sửa tên FK/PK, default, CHECK, thêm migration viết tay cho index full-text · [021](021-tach-database.md) DB riêng, migration là schema của DB backend.
+
 ## Tóm tắt dễ hiểu
 
 *Migration* là file mô tả "thay đổi cấu trúc database" (thêm bảng, thêm cột, thêm chỉ mục…). Trước đây

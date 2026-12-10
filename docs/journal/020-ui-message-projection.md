@@ -2,6 +2,14 @@
 
 > Task: MSG-02 (A26 → A10 `format=ui-message`) · Ngày: 2026-11-18 · Trạng thái: chờ review
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `MSG-02` ở bảng "Đợt W1".
+- **Đọc trước:** [012](012-doc-tin-nhan.md).
+- **Spec:** [mục 4 · API migration](../spec/chatbot-backend-split.html#api) — route A26 gộp vào A10 `format=ui-message` · sơ đồ [S7.1 · UI tải lịch sử hội thoại](../spec/chatbot-backend-split.html#seq-s7-1).
+- **Tra cứu:** [route nhóm AI SDK (A26)](../reference/route-mapping.md#ai-sdk-surface) · [route tin nhắn (A10)](../reference/route-mapping.md#messages--generations).
+- **Đọc sau:** [024](024-dev-ui.md) dev-ui hiện tin bằng `format=ui-message`; tin assistant rỗng bị `ai@6.0.0` từ chối ([TC-75](024-dev-ui.md#tc-75--tin-assistant-rỗng-chiếu-thành-uimessage-không-có-part-nào)).
+
 ## Tóm tắt dễ hiểu
 
 Giao diện chat (FE) dùng thư viện Vercel AI SDK. Thư viện này muốn lịch sử tin nhắn ở một dạng riêng gọi là

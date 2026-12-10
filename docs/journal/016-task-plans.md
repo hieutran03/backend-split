@@ -4,6 +4,14 @@
 >
 > **Cập nhật 2026-11-20 — tách database ([021](021-tach-database.md)):** Engine không đọc `conversations.plan_lifecycle`/`task_plans` nữa (ENGINE_READ cũ): backend gửi trong E1 `planning` (`planningModeEnabled`, `planLifecycle`, `tasks`). Rà lại 2026-11-25: các đoạn trong bài còn theo kế hoạch DB dùng chung đã được gạch và sửa ngay tại chỗ.
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `TP-01` ở bảng "Đợt W1"; `TP-02` (tính `plan_lifecycle`) làm ở [019](019-doi-chieu-hanh-vi-python.md).
+- **Spec:** [mục 6 · Database mapping](../spec/chatbot-backend-split.html#database) — bảng `task_plans` · [mục 4 · API migration](../spec/chatbot-backend-split.html#api).
+- **Tra cứu:** [route task plans](../reference/route-mapping.md#task-plans) · [bảng `task_plans`](../reference/database-schema.md#task_plans).
+- **Đã đổi về sau:** [019](019-doi-chieu-hanh-vi-python.md) quy tắc `plan_lifecycle` port từ Python, `task_order` từ 0 (TC-48, TC-51 đóng).
+- **Còn ở đợt sau:** trạng thái paused/completed/executing do lượt chat suy ra — `GEN-04` (đợt W4).
+
 ## Tóm tắt dễ hiểu
 
 Mỗi cuộc trò chuyện có thể có một **danh sách việc cần làm** (kế hoạch). Người dùng giờ có thể:

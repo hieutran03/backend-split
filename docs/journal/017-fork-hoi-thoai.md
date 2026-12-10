@@ -4,6 +4,14 @@
 >
 > **Cập nhật 2026-11-20 — tách database ([021](021-tach-database.md)):** Khoá lượt chỉ còn backend dùng, trên DB của mình (không chung với Python). `conversation.forked` là **sự kiện**: Engine tạo job tóm tắt cho hội thoại con tới `forkedThroughSequence` (đọc tin qua B2, không dùng summary của nguồn), thay việc ghi `conversation_summary_jobs` trong transaction fork. Rà lại 2026-11-25: các đoạn trong bài còn theo kế hoạch DB dùng chung đã được gạch và sửa ngay tại chỗ.
 
+## Đọc thêm
+
+- **Trong [PLAN](../PLAN.md):** `CONV-03` ở bảng "Đợt W1"; phần còn lại theo Python là `CONV-05` (chờ bảng của W2–W4).
+- **Đọc trước:** [010](010-hoi-thoai-crud.md), [012](012-doc-tin-nhan.md).
+- **Spec:** sơ đồ [S8 · fork hội thoại qua một câu trả lời đã hoàn tất](../spec/chatbot-backend-split.html#seq-s8) và [S8.1 · lượt đầu của hội thoại con](../spec/chatbot-backend-split.html#seq-s8-1).
+- **Tra cứu:** [route A12a](../reference/route-mapping.md#conversations) — điều kiện từ chối, mã lỗi.
+- **Đã đổi về sau:** [019](019-doi-chieu-hanh-vi-python.md) fingerprint, tiêu đề "(fork)", giữ `sequence` khi copy, `conversation_turn_conflict` theo Python (TC-53, TC-57) · [021](021-tach-database.md) khoá lượt nằm trong DB backend sau khi tách.
+
 ## Tóm tắt dễ hiểu
 
 Người dùng có thể **tách nhánh** một cuộc trò chuyện tại một câu trả lời của AI. Kết quả là một cuộc trò

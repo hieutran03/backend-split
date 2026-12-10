@@ -2,6 +2,8 @@
 
 Mỗi chức năng làm xong có **một file riêng** ở đây. Mỗi file có 2 lớp:
 
+Đọc thế nào và duyệt thế nào: [hướng dẫn đọc & duyệt](../huong-dan-doc.md). Đọc trên web: `pnpm docs:dev`.
+
 1. **Phần dễ hiểu** — viết bằng lời thường: chức năng này để làm gì, người dùng thấy gì,
    giải quyết vấn đề gì. Người không đọc code cũng hiểu.
 2. **Phần kỹ thuật** — file nào, code chính, request/response thật, cách thử, giới hạn còn lại.
@@ -37,6 +39,7 @@ File đặt tên `NNN-ten-chuc-nang.md`, số tăng dần theo thứ tự làm. 
 | 022 | [Script demo chạy toàn bộ chức năng](022-demo-script.md) | DEMO-01 | 2026-11-26 | chờ review |
 | 023 | [Tổng hợp điểm tranh cãi](023-tong-hop-diem-tranh-cai.md) | SYNC-03 | 2026-11-30 | chờ review |
 | 024 | [Giao diện thử (dev-ui) bằng React + AI SDK v6](024-dev-ui.md) | UI-01, UI-02, UI-03 | 2026-12-01 | chờ review |
+| 025 | [Spec về repo, trang đọc tài liệu, mục "Đọc thêm"](025-trang-doc-tai-lieu.md) | SYNC-04 | 2026-12-10 | chờ review |
 
 ## Điểm tranh cãi
 
@@ -122,6 +125,10 @@ Xếp theo nhóm (ai cần quyết, hạn, đang chạy tạm gì) và theo mố
 | TC-76 | `pnpm verify` chạy cả dev-ui | tạm chọn | 024 |
 | TC-77 | dev-ui lấy kiểu từ code backend, không sinh từ OpenAPI | tạm chọn | 024 |
 | TC-78 | Lỗi thao tác trong dev-ui hiện bằng toast chung, lỗi tải hiện tại chỗ | tạm chọn | 024 |
+| TC-79 | Trang đọc tài liệu: gói VitePress riêng, không gộp vào dev-ui | tạm chọn | 025 |
+| TC-80 | Bản sao spec giữ nguyên byte server trả về (kể cả khung) | tạm chọn | 025 |
+| TC-81 | `pnpm verify` build trang đọc để kiểm link | tạm chọn | 025 |
+| TC-82 | Link tới file code trong trang đọc mở bằng VS Code | tạm chọn | 025 |
 
 Số `TC-n` đánh liên tục toàn dự án (không reset theo file) để trích dẫn ngắn gọn.
 
@@ -131,6 +138,13 @@ Số `TC-n` đánh liên tục toàn dự án (không reset theo file) để tr�
 # NNN — <Tên chức năng>
 
 > Task: <ID trong PLAN> · Ngày: <YYYY-MM-DD> · Trạng thái: chờ review / đã review
+
+## Đọc thêm
+- **Trong PLAN:** <ID, bảng nào>
+- **Spec:** <mục spec, link ../spec/chatbot-backend-split.html#id; sơ đồ #seq-…> — <để xem gì>
+- **Tra cứu:** <route-mapping#nhóm, database-schema#bảng, glossary#…>
+- **Đọc trước / đọc sau / đã đổi về sau:** <nhật ký liên quan, mỗi cái một vế ngắn>
+- **Hiếu cần quyết:** <TC-n đang chờ, link tới khối bên dưới> (nếu có)
 
 ## Tóm tắt dễ hiểu
 <2–5 câu: chức năng này làm gì, ai dùng, khác gì so với trước>
@@ -172,5 +186,8 @@ Quy ước:
 - Mỗi lần sửa chức năng sau review ⇒ thêm 1 dòng **Lịch sử phiên bản** (v1.1, v2…) và cập nhật
   trạng thái của **TC** liên quan, không xoá nội dung cũ (gạch đi nếu bị thay thế) — để đọc lại vẫn
   thấy vì sao từng đổi ý.
+- Mục **Đọc thêm** đặt ngay sau dòng đầu, mỗi link kèm một vế "để xem gì". Link tới mục spec dùng
+  `../spec/chatbot-backend-split.html#<id>` (bảng `id` ở [docs/spec/README.md](../spec/README.md)); `pnpm docs:build` kiểm
+  mọi link và `#mục`. Sửa riêng mục này không cần thêm dòng lịch sử phiên bản (thêm cho 001–024 ngày 10/12, nhật ký 025).
 - Điểm tranh cãi cần Hiếu quyết được liệt kê ở mục "Việc cần Hiếu quyết" của PLAN (gọi bằng tên, trỏ về `TC-n`); điểm khác chỉ nằm ở bảng trên.
 - Điểm đổi trạng thái mà chức năng không đổi ⇒ sửa nhật ký tổng hợp [023](023-tong-hop-diem-tranh-cai.md) và bảng trên, không cần sửa dòng trạng thái ở từng nhật ký gốc (Hiếu, 30/11).
