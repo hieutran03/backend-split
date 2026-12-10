@@ -129,6 +129,7 @@ Xếp theo nhóm (ai cần quyết, hạn, đang chạy tạm gì) và theo mố
 | TC-80 | Bản sao spec giữ nguyên byte server trả về (kể cả khung) | tạm chọn | 025 |
 | TC-81 | `pnpm verify` build trang đọc để kiểm link | tạm chọn | 025 |
 | TC-82 | Link tới file code trong trang đọc mở bằng VS Code | tạm chọn | 025 |
+| TC-83 | Nhãn đợt của nhật ký suy từ PLAN, không khai tay | tạm chọn | 025 |
 
 Số `TC-n` đánh liên tục toàn dự án (không reset theo file) để trích dẫn ngắn gọn.
 

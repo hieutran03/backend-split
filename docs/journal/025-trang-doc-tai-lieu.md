@@ -58,12 +58,22 @@ trong tài liệu (khoảng 80 link trong 023) đều đúng.
 xem mục "Kết quả kiểm". Từ ảnh chụp sửa một chỗ: tiêu đề nhật ký 008 có code (`GET /users/me`) hiện dấu backtick trần
 trong sidebar ⇒ hiện thành code.
 
-**Thanh bên chia theo đợt (SYNC-05, 10/12).** Hiếu thấy mục "Nhật ký chức năng" sẽ dài mãi khi nhật ký nhiều lên. Giờ
-nhật ký được xếp vào nhóm theo bảng của PLAN chứa việc đầu tiên của nó (cột Task ở [README](README.md)): Nền tảng, W1,
-tách database, song song; đợt W2–W6 tự hiện khi có nhật ký đầu tiên. Mỗi nhóm đóng sẵn, nhãn ghi số nhật ký và số
-chờ duyệt (vd. "W1 — Tài khoản & dữ liệu đọc 14 · 10 chờ"); mở một nhật ký thì nhóm của nó tự mở. Nhật ký có việc không
-tìm thấy trong PLAN rơi vào nhóm "Chưa gắn task trong PLAN" ở cuối để dễ thấy. Hàm đọc bảng PLAN chuyển sang
-`lib/plan.ts` để trang Tiến độ và thanh bên chia nhóm giống nhau.
+**Thanh bên chia cụm 10, nhãn đợt, trang lọc (SYNC-05, 10/12).** Hiếu thấy mục "Nhật ký chức năng" sẽ dài mãi khi
+nhật ký nhiều lên. Bản đầu (v1.1) chia nhóm theo đợt; Hiếu thấy theo đợt khó tìm, muốn chia theo cụm số và thêm nhãn để
+lọc theo đợt. Bản hiện tại:
+
+- Thanh bên chia **cụm 10 nhật ký** (001–010, 011–020, 021–030…), cụm nào cũng đóng sẵn; nhãn cụm ghi số nhật ký và số
+  chờ duyệt ("011–020 · 10 · 10 chờ"); mở một nhật ký thì cụm của nó tự mở.
+- Mỗi nhật ký có **nhãn đợt** (`W1`, `Nền tảng`, `Tách DB`, `Song song`; `W2`–`W6` tự có khi có nhật ký đầu tiên), lấy
+  từ bảng của PLAN chứa việc đầu tiên ở cột Task của [README](README.md); rê chuột vào nhãn thấy tên đầy đủ của bảng.
+  Nhãn "chờ duyệt" rút thành "chờ" cho gọn. Nhật ký có việc không tìm thấy trong PLAN mang nhãn
+  "Chưa gắn task trong PLAN" để dễ thấy.
+- Trang mới **Nhật ký — lọc theo đợt** `/nhat-ky` (thanh trên → Nhật ký): bấm nhãn đợt, trạng thái (chờ/đã duyệt), gõ
+  số/tên/task; bộ lọc nằm trên thanh địa chỉ (`/nhat-ky?dot=W1&status=cho-duyet`) nên gửi link là thấy đúng danh sách.
+  Bấm nhãn đợt ở một dòng cũng lọc theo nhãn đó.
+
+Thanh bên và trang lọc đọc cùng một danh sách (`lib/journals.ts`), hàm đọc bảng PLAN dùng chung với trang Tiến độ
+(`lib/plan.ts`), nên ba chỗ luôn khớp nhau.
 
 ## Chi tiết kỹ thuật
 
@@ -76,12 +86,15 @@ docs-site/
   package.json                         vitepress 1.6.4, vue; scripts dev (:5174) / build
   .vitepress/config.mts                srcDir = repo root, trang = docs/**, README, AGENTS, dev-ui/README
   .vitepress/lib/links.ts              đổi link (spec → /spec, file khác → vscode://), kiểm #mục sau build
-  .vitepress/lib/sidebar.ts            sidebar nhật ký (nhóm theo bảng PLAN, xổ xuống, nhãn chờ duyệt) và mục lục spec
-  .vitepress/lib/plan.ts               đọc bảng trạng thái của PLAN (dùng chung cho Tiến độ và sidebar)
+  .vitepress/lib/sidebar.ts            sidebar nhật ký (cụm 10, xổ xuống, nhãn đợt + chờ) và mục lục spec
+  .vitepress/lib/journals.ts           danh sách nhật ký + nhãn đợt (dùng chung cho sidebar và trang lọc)
+  .vitepress/lib/plan.ts               đọc bảng trạng thái của PLAN (dùng chung cho Tiến độ và nhãn đợt)
   .vitepress/theme/plan.data.ts        loader của trang Tiến độ, gọi lib/plan.ts
+  .vitepress/theme/journals.data.ts    loader của trang lọc nhật ký, gọi lib/journals.ts
+  .vitepress/theme/JournalIndex.vue    trang lọc nhật ký (nhãn đợt, trạng thái, tìm; bộ lọc trên URL)
   .vitepress/theme/PlanProgress.vue    trang Tiến độ
   .vitepress/theme/SpecFrame.vue       iframe spec, đồng bộ #id hai chiều
-  pages/{index,spec,tien-do}.md        ba trang riêng của site
+  pages/{index,spec,tien-do,nhat-ky}.md  bốn trang riêng của site
 ```
 
 Gốc repo: `pnpm-workspace.yaml` thêm `docs-site`; `package.json` thêm `docs:dev`, `docs:build`, `verify` chạy thêm
@@ -159,20 +172,31 @@ PASS  no page errors
 
   Đếm tay trong PLAN khớp: 18 việc `[x]` (14 nền tảng + 4 tài khoản), 21 việc `[r]`.
 
-- SYNC-05: Chrome headless trên bản build (`vitepress preview`), 11/11; ảnh chụp sáng/tối đã xem:
+- SYNC-05: Chrome headless trên bản build (`vitepress preview`), 21/21; ảnh chụp sáng/tối đã xem. Lỗi console duy nhất là
+  trình duyệt tự xin `/favicon.ico` (site chưa có favicon, có từ trước), không tính:
 
 ```
-PASS four journal groups — 4
-PASS all groups collapsed on a non-journal page
-PASS no journal link visible while collapsed
-PASS W1 label shows count and waiting badge — W1 — Tài khoản & dữ liệu đọc 14 10 chờ
-PASS 25 journals in total
-PASS click expands Tách database
-PASS other groups stay collapsed
-PASS W1 opens on a W1 journal
-PASS Nền tảng stays collapsed there
-PASS active link is 012 — 012 · Đọc tin nhắn chờ duyệt
-PASS Nền tảng opens on 009, no waiting badge — Nền tảng 5
+PASS three blocks of ten — 001–010 10 1 chờ | 011–020 10 10 chờ | 021–030 5 5 chờ
+PASS block sizes 10/10/5
+PASS all blocks collapsed off-journal
+PASS first sidebar link is the filter page
+PASS 011–020 opens on journal 012
+PASS every journal entry has a tag — 25
+PASS 012 tagged W1 with full section in tooltip — ["W1","Đợt W1 — Tài khoản & dữ liệu đọc (39 route)"]
+PASS nav "Nhật ký" opens /nhat-ky with 25 rows
+PASS tag chips in PLAN order with counts — Nền tảng 5 | W1 14 | Tách DB 1 | Song song 5
+PASS W1 filter -> 14 rows — 005,006,007,008,010,011,012,013,014,015,016,017,019,020
+PASS W1 + chờ duyệt -> 10 rows (010–017, 019, 020) — 010,011,012,013,014,015,016,017,019,020
+PASS filters in the URL — http://localhost:4179/nhat-ky?dot=W1&status=cho-duyet
+PASS status counts follow the tag — Tất cả 14 | Chờ duyệt 10 | Đã duyệt 4
+PASS reload keeps the filter — 10
+PASS search "fork" -> 017 — 017
+PASS search by task SYNC-0 -> 018, 019, 023, 025 — 018,019,023,025
+PASS row tag click filters to Tách DB — http://localhost:4179/nhat-ky?dot=T%C3%A1ch+DB
+PASS deep link Nền tảng + đã duyệt -> 001–004, 009 — 001,002,003,004,009
+PASS unknown tag falls back to all
+PASS row link opens the journal
+PASS no page errors (favicon.ico excluded)
 ```
 
 ## Cách thử
@@ -183,8 +207,10 @@ pnpm docs:dev            # http://localhost:5174
 ```
 
 - Trang chủ → **Hướng dẫn đọc & duyệt**; thanh trên → **Tiến độ**: đếm đúng như PLAN, hàng đợi duyệt theo nhật ký.
-- Sidebar: "Nhật ký chức năng" có bốn nhóm đóng sẵn (Nền tảng 5, W1 14, tách database 1, song song 5), nhãn "N chờ";
-  bấm tên nhóm để mở; mở nhật ký 012 thì nhóm W1 tự mở. Nhật ký chưa duyệt có nhãn "chờ duyệt".
+- Sidebar: "Nhật ký chức năng" có ba cụm đóng sẵn (001–010, 011–020, 021–030), nhãn "N chờ"; mở nhật ký 012 thì cụm
+  011–020 tự mở, mỗi dòng có nhãn đợt (`W1`) và "chờ" nếu chưa duyệt.
+- Thanh trên → **Nhật ký**: bấm `W1` rồi "Chờ duyệt" ⇒ 10 nhật ký (010–017, 019, 020), thanh địa chỉ thành
+  `/nhat-ky?dot=W1&status=cho-duyet`; tải lại trang vẫn giữ bộ lọc.
 - Mở nhật ký 011 → mục "Đọc thêm" → bấm "S8.3 · xoá hội thoại" ⇒ trang Spec mở đúng sơ đồ; bấm một mục khác trong spec
   ⇒ thanh địa chỉ đổi `#id` theo.
 - Bấm một link file `.ts` (có ↗) ⇒ VS Code mở file.
@@ -196,7 +222,9 @@ pnpm docs:dev            # http://localhost:5174
 - Kéo/đẩy artifact cần công cụ artifact của agent; người không có công cụ đó đọc spec trên claude.ai hoặc bản sao trong repo.
 - Link `vscode://` chứa đường dẫn tuyệt đối lúc build: bản build chỉ dùng trên máy đã build.
 - Trang Tiến độ đọc bảng PLAN theo dạng hiện tại (ô đầu là mã việc `ABC-01`, ô cuối là `[x]`/`[r]`/…); đổi dạng bảng
-  thì sửa `lib/plan.ts` (thanh bên chia nhóm nhật ký cũng dựa vào đây).
+  thì sửa `lib/plan.ts` (nhãn đợt của nhật ký cũng dựa vào đây).
+- Mỗi nhật ký chỉ có một nhãn đợt, theo việc đầu tiên ở cột Task: 019 (`SYNC-02, TP-02`) là `W1`; 018 (đồng bộ schema
+  các bảng W1, việc `SYNC-01`) là `Song song` vì `SYNC-01` nằm ở bảng "Song song suốt dự án" (TC-83).
 - Mục "Đọc thêm" do Claude viết dựa trên nội dung nhật ký, PLAN và mục lục spec; máy kiểm link còn sống, không kiểm
   link có đúng chủ đề — Hiếu thấy chỗ nào trỏ sai thì ghi vào "Ghi chú review".
 
@@ -243,12 +271,25 @@ pnpm docs:dev            # http://localhost:5174
 - **Trạng thái:** tạm chọn, chốt khi Hiếu review.
 - **Nếu đổi ý:** sửa `rewriteRepoLink` trong `docs-site/.vitepress/lib/links.ts`.
 
+### TC-83 — Nhãn đợt của nhật ký: suy từ PLAN hay khai tay trong nhật ký
+
+- **Bối cảnh:** Hiếu muốn lọc nhật ký theo đợt. Một nhật ký có thể gồm việc ở nhiều bảng của PLAN (018: `SYNC-01` ở bảng
+  "Song song" nhưng nội dung là schema W1).
+- **Phương án:** A) suy từ PLAN: bảng chứa việc đầu tiên ở cột Task của README, mỗi nhật ký một nhãn, không phải khai
+  gì thêm và không lệch PLAN. B) khai tay `tags:` ở đầu từng nhật ký: được nhiều nhãn (018 vừa `W1` vừa `Song song`),
+  nhưng mỗi nhật ký mới phải nhớ khai, sửa PLAN thì nhãn không tự theo.
+- **Đang chọn:** A.
+- **Trạng thái:** tạm chọn, chốt khi Hiếu review.
+- **Nếu đổi ý:** thêm đọc frontmatter `tags` trong `readJournals` (`docs-site/.vitepress/lib/journals.ts`), giữ A làm
+  mặc định khi nhật ký không khai.
+
 ## Lịch sử phiên bản
 
 | Phiên bản | Ngày | Thay đổi | Lý do |
 |---|---|---|---|
 | v1 | 2026-12-10 | Bản đầu: bản sao spec, trang đọc `docs-site/`, "Đọc thêm" cho 001–024, hướng dẫn đọc & duyệt, TC-79–82 | Hiếu rối vì tài liệu phân tán, nhật ký thiếu tham chiếu, chưa theo dõi được tiến độ |
 | v1.1 | 2026-12-10 | SYNC-05: sidebar nhật ký chia nhóm theo bảng PLAN, mỗi nhóm xổ xuống, nhãn số nhật ký và số chờ duyệt; hàm đọc PLAN dùng chung ở `lib/plan.ts` | Hiếu: tránh lướt bị tràn khi nhật ký nhiều lên |
+| v1.2 | 2026-12-10 | SYNC-05 sửa lại: sidebar chia cụm 10 (001–010…), mỗi nhật ký có nhãn đợt; trang `/nhat-ky` lọc theo đợt, trạng thái, chữ; nhãn "chờ duyệt" ở sidebar rút thành "chờ"; thêm TC-83. Viết lại đoạn SYNC-05 tại chỗ | Hiếu: chia theo đợt khó tìm, muốn theo cụm số và có nhãn để lọc theo đợt |
 
 ## Gợi ý review
 

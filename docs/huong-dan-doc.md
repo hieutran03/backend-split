@@ -10,7 +10,8 @@ pnpm docs:dev        # http://localhost:5174
 ```
 
 Một chỗ có đủ: PLAN, nhật ký 001–025, spec (bản sao artifact, mở đúng mục), tài liệu tra cứu, thuật ngữ. Sidebar trái
-đánh dấu nhật ký **chờ duyệt**; Ctrl+K tìm trên mọi trang; link tới file code (có dấu ↗) mở thẳng trong VS Code.
+chia nhật ký theo cụm 10 (001–010…), mỗi nhật ký có nhãn đợt (`W1`…) và nhãn **chờ** nếu chưa duyệt; thanh trên →
+**Nhật ký** mở [trang lọc](/nhat-ky) theo đợt và trạng thái; Ctrl+K tìm trên mọi trang; link tới file code (có dấu ↗) mở thẳng trong VS Code.
 Không chạy được trang thì đọc file `.md` trong VS Code như cũ, link vẫn bấm được. Chi tiết: [docs-site/README.md](../docs-site/README.md).
 
 ## 2. Muốn biết gì thì đọc ở đâu

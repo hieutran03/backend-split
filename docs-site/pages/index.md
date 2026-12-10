@@ -19,8 +19,8 @@ features:
     details: Anchor của dự án — đang ở đâu, việc nào chờ duyệt, việc cần Hiếu quyết.
     link: /docs/PLAN
   - title: Nhật ký chức năng
-    details: Mỗi chức năng một nhật ký, có phần dễ hiểu, kỹ thuật, điểm tranh cãi và mục "Đọc thêm".
-    link: /docs/journal/README
+    details: Mỗi chức năng một nhật ký, có phần dễ hiểu, kỹ thuật, điểm tranh cãi và mục "Đọc thêm". Lọc theo đợt (W1…) và trạng thái duyệt.
+    link: /nhat-ky
   - title: Tổng hợp điểm tranh cãi
     details: Mọi điểm cần chốt, xếp theo nhóm và theo mốc.
     link: /docs/journal/023-tong-hop-diem-tranh-cai

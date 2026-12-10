@@ -138,7 +138,7 @@ export default defineConfig({
       { text: 'Hướng dẫn đọc', link: '/docs/huong-dan-doc' },
       { text: 'Tiến độ', link: '/tien-do' },
       { text: 'PLAN', link: '/docs/PLAN' },
-      { text: 'Nhật ký', link: '/docs/journal/README' },
+      { text: 'Nhật ký', link: '/nhat-ky' },
       { text: 'Spec', link: '/spec' },
     ],
     sidebar: [
@@ -156,6 +156,7 @@ export default defineConfig({
         text: 'Nhật ký chức năng',
         collapsed: false,
         items: [
+          { text: 'Lọc theo đợt / trạng thái', link: '/nhat-ky' },
           { text: 'Danh sách & điểm tranh cãi', link: '/docs/journal/README' },
           ...journalItems(repoRoot),
         ],
