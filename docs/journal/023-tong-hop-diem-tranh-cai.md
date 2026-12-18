@@ -93,7 +93,7 @@ Quy tắc của Python đã chép sẵn trong [019](019-doi-chieu-hanh-vi-python
 ## 5. Claude đã tự chọn, chốt khi Hiếu review
 
 PLAN để Claude tự quyết các lựa chọn kỹ thuật này. Đã có code và test; khối gốc nào cũng có mục "Nếu đổi ý". Hiếu xem khi
-review nhật ký gốc (phần lớn nằm trong các nhật ký 010–025 đang chờ review); muốn đổi thì ghi vào "Ghi chú review" của PLAN.
+review nhật ký gốc (phần lớn nằm trong các nhật ký còn "chờ review" ở [bảng nhật ký](README.md#danh-sách)); muốn đổi thì ghi vào "Ghi chú review" của PLAN.
 
 ### Công cụ và cấu trúc code
 
@@ -256,6 +256,7 @@ Không có điểm mới.
 | v1.3 | 2026-12-10 | Thêm TC-79–82 (nhật ký 025) vào mục 5; thêm mục "Đọc thêm" | Điểm mới từ trang đọc tài liệu |
 | v1.4 | 2026-12-10 | TC-28, TC-30 chuyển từ mục 5 sang mục 6 (nhóm mới "Hiếu chốt khi duyệt từng nhật ký") | Hiếu duyệt nhật ký 009 |
 | v1.5 | 2026-12-10 | Thêm TC-83 (nhật ký 025 v1.2) vào mục 5 | Điểm mới khi thêm nhãn đợt cho trang đọc |
+| v1.6 | 2026-12-18 | Mục 5 trỏ tới bảng nhật ký thay vì ghi cứng dải "010–025 chờ review" | Dải này cũ đi mỗi lần duyệt một nhật ký (010 vừa duyệt) |
 
 ## Gợi ý review
 

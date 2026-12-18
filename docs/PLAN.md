@@ -8,7 +8,7 @@
 > [docs/reference/](reference/).
 > Thuật ngữ và ký hiệu: [glossary.md](glossary.md). Kiến trúc: [architecture.md](architecture.md).
 
-**Cập nhật lần cuối:** 2026-12-10
+**Cập nhật lần cuối:** 2026-12-18
 
 **Đang ở đâu:** nền tảng và đợt W1 (tài khoản & dữ liệu đọc) đã code xong, **chờ Hiếu review**. Riêng phần còn lại
 của fork (CONV-05) phải chờ các bảng của W2–W4. Thiết kế tách database ([integration.md](integration.md)) cũng chờ review.
@@ -95,7 +95,7 @@ Hiếu muốn đổi thứ tự ưu tiên thì sửa thứ tự hoặc ghi vào 
 | AUTH-02 | Refresh token **opaque** xoay vòng (bảng `refresh_tokens`, SHA-256, `replaced_by_id`, thu hồi cả chuỗi khi dùng lại); logout thu hồi; refresh JWT cũ của Python đổi được 1 lần trong 7 ngày (quyết định D19) — [nhật ký 006](journal/006-refresh-logout.md) | A3, A4 | 🤖 | [x] |
 | AUTH-03 | Guard kiểm claim `ver` với `users.token_version` + `deleted_at` (cache ≤ 30 s); admin từ `ADMIN_USER_IDS` → sau này `users.role` — [nhật ký 007](journal/007-guard-token-version.md) | — | 🤖 | [x] |
 | USR-01 | `GET /users/me` — [nhật ký 008](journal/008-users-me.md) | A5 | 🤖 | [x] |
-| CONV-01 | Conversations CRUD (tạo, xem, sửa, danh sách phân trang / lọc project / tìm tiêu đề); migration sinh bằng script — [nhật ký 010](journal/010-hoi-thoai-crud.md). Xoá ⇒ CONV-02 | A7–A9, A11, A21–A24 | 🤖 | [r] |
+| CONV-01 | Conversations CRUD (tạo, xem, sửa, danh sách phân trang / lọc project / tìm tiêu đề); migration sinh bằng script — [nhật ký 010](journal/010-hoi-thoai-crud.md). Xoá ⇒ CONV-02 | A7–A9, A11, A21–A24 | 🤖 | [x] |
 | CONV-02 | Xoá hội thoại: xoá mềm + outbox `conversation.deleted` (threadIds), khoá dòng chống xoá trùng; lượt đang chạy **không** chặn xoá (chốt 26/11) — [nhật ký 011](journal/011-xoa-hoi-thoai.md) | A12, A25 | 🤖 | [r] |
 | CONV-03 | Fork: REPEATABLE READ (retry 40001) dưới khoá lượt nguồn (advisory lock trong DB backend), fingerprint sha256, replay 200/409/410, 413, outbox `conversation.forked` — [nhật ký 017](journal/017-fork-hoi-thoai.md) | A12a | 🤖 | [r] |
 | MSG-01 | Messages đọc: `GET /messages/{id}`, list theo hội thoại (phân trang chuẩn, mặc định `-sequence`), list của tôi, `sender` số ⇒ chuỗi; bảng `messages` sinh bằng script — [nhật ký 012](journal/012-doc-tin-nhan.md) | A10, A19, A20 | 🤖 | [r] |
@@ -139,7 +139,7 @@ Hiếu muốn đổi thứ tự ưu tiên thì sửa thứ tự hoặc ghi vào 
 | GEN-01 | Dùng khoá lượt trong lượt chat (E1/E3/E4): `PgConversationTurnLock` đã có từ CONV-03 (advisory xact lock trong DB backend, connection riêng, poll 50 ms ≤ 30 s ⇒ 409 `conversation_turn_conflict`); còn phần gắn vào orchestrator lượt chat | — | 🤖 | [ ] |
 | GEN-02 | Domain `Generation` state machine + version fence + bảng `generations`, `generation_commands` | — | 🤖 | [ ] |
 | GEN-03 | Gom body E1 (persona, `documents[]` = phạm vi RAG, project instructions, custom agents, hitl policy, **`modelRuntime` key đã giải mã**, `history.throughSequence`) qua port của từng module | — | 🤖 | [ ] |
-| GEN-04 | `TurnOrchestrator`: lock → user message + generation (lease 30 s) → E1 → gia hạn lease 10 s → persist terminal (assistant msg, chat_images, web_image_refs, task_plans) + event `conversation.turn_persisted` → unlock; suy `plan_lifecycle` (paused/completed/executing) từ metadata sự kiện cuối như `MessageService._infer_plan_lifecycle` của Python. Client ngắt không huỷ lượt | A13, A14 | 🤖 | [ ] |
+| GEN-04 | `TurnOrchestrator`: lock → user message + generation (lease 30 s) → E1 → gia hạn lease 10 s → persist terminal (assistant msg, chat_images, web_image_refs, task_plans) + event `conversation.turn_persisted` → unlock; suy `plan_lifecycle` (paused/completed/executing) từ metadata sự kiện cuối như `MessageService._infer_plan_lifecycle` của Python. Client ngắt không huỷ lượt. Xem lại: sửa hội thoại (A11) có cần khoá dòng để không đè lên lượt đang ghi không ([010](journal/010-hoi-thoai-crud.md), "Giới hạn") | A13, A14 | 🤖 | [ ] |
 | GEN-05 | Projector **SSE nội bộ** (heartbeat 1 s) — byte-compatible với Python | A14 | 🤖 | [ ] |
 | GEN-06 | Projector **AI SDK v6** (UI Message Stream v1, `: keepalive` 15 s, `[DONE]`, `finishReason:"error"`) | A27 | 🤖 | [ ] |
 | GEN-07 | Stop: CAS version ⇒ `stop_requested`, `generation_commands`, E2; replay idempotent | A15 | 🤖 | [ ] |
@@ -287,3 +287,4 @@ _(Hiếu ghi nhận xét ở đây hoặc comment trong code; Claude xử lý xo
 | 2026-12-10 | Hiếu | Bắt đầu duyệt theo từng nhật ký: đọc xong một nhật ký thì Claude hỏi các điểm còn mở của nó rồi hỏi "chốt?" ([hướng dẫn](huong-dan-doc.md#4-duyệt-và-báo-kết-quả)). Duyệt [009](journal/009-migration-sinh-bang-script.md): TC-28 giữ `varchar(255)`, TC-30 giữ file migration nguyên văn; F-17 `[x]`; 023 lên v1.4. Không đổi code. |
 | 2026-12-10 | 🤖 | SYNC-05 (nhật ký [025](journal/025-trang-doc-tai-lieu.md) v1.1) theo yêu cầu của Hiếu: sidebar "Nhật ký chức năng" của trang đọc chia nhóm theo bảng PLAN (Nền tảng, W1, tách database, song song), mỗi nhóm xổ xuống, nhãn số nhật ký và số chờ duyệt; Chrome headless 11/11. Code backend không đổi. |
 | 2026-12-10 | 🤖 | SYNC-05 sửa theo Hiếu (nhật ký [025](journal/025-trang-doc-tai-lieu.md) v1.2): chia theo đợt khó tìm ⇒ sidebar chia cụm 10, mỗi nhật ký có nhãn đợt; trang lọc nhật ký `/nhat-ky` theo đợt/trạng thái/chữ, bộ lọc trên URL; thêm TC-83 (nhãn suy từ PLAN); 023 lên v1.5. Chrome headless 21/21. Code backend không đổi. |
+| 2026-12-18 | Hiếu | Duyệt [010](journal/010-hoi-thoai-crud.md): không còn điểm mở (TC-31, TC-32 đã đóng 18/11); CONV-01 `[x]`. Việc hẹn W4 "sửa hội thoại có khoá dòng không" ghi vào GEN-04. Không đổi code. |

@@ -1,6 +1,6 @@
 # 010 — Hội thoại: tạo, xem, sửa, danh sách
 
-> Task: CONV-01 (route A7, A8, A9, A11; gộp A21–A24) · Ngày: 2026-11-10 · Trạng thái: chờ review
+> Task: CONV-01 (route A7, A8, A9, A11; gộp A21–A24) · Ngày: 2026-11-10 · Trạng thái: đã review (2026-12-18)
 
 ## Đọc thêm
 
@@ -153,7 +153,7 @@ toàn khoảng trắng ⇒ 400; danh sách chỉ của mình, lọc project, tì
 - Xoá hội thoại (A12) ⇒ CONV-02, xem [nhật ký 011](011-xoa-hoi-thoai.md).
 - Chuyển hội thoại giữa các project ⇒ PJ-06.
 - Sửa hội thoại cũng nên **khoá** để không đè lên thao tác khác cùng lúc (lost update) — chưa cần khi chưa có
-  lượt chat ghi vào bảng; sẽ xem lại ở W4.
+  lượt chat ghi vào bảng; sẽ xem lại ở W4 (đã ghi vào task `GEN-04` của PLAN ngày 18/12).
 
 ## Điểm tranh cãi & quyết định
 
@@ -179,6 +179,7 @@ toàn khoảng trắng ⇒ 400; danh sách chỉ của mình, lọc project, tì
 | v1 | 2026-11-10 | A7/A8/A9/A11, migration `AddConversations` sinh bằng script, ProjectLookup công khai | CONV-01 |
 | v1.1 | 2026-11-18 | Tìm kiếm: `lower() LIKE`, xếp theo độ liên quan, bỏ qua sort (TC-31); tiêu đề đếm theo code point | [019](019-doi-chieu-hanh-vi-python.md) |
 | v1.2 | 2026-11-30 | TC-31, TC-32 ⇒ đóng; bỏ ý "dùng index FTS" và "LEG-01 chuyển `null`" | Rà bảng điểm tranh cãi 30/11: dòng trạng thái chưa theo kết quả đã có |
+| v1.3 | 2026-12-18 | Hiếu duyệt, không còn điểm mở. Việc "khoá dòng khi sửa hội thoại" ghi vào `GEN-04`. Không đổi code | Duyệt theo từng nhật ký; việc hẹn W4 chưa có dòng nào trong PLAN |
 
 ## Gợi ý review
 
