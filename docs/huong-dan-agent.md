@@ -12,6 +12,9 @@
 3. Xếp yêu cầu vào một loại ở [mục 2](#2-đổi-gì-thì-cập-nhật-những-đâu) và làm theo checklist của loại đó.
 4. Yêu cầu chưa có dòng nào trong PLAN ⇒ **thêm dòng trước khi làm** (dùng họ mã có sẵn: `F-`, `CONV-`, `SYNC-`,
    `UI-`…), đặt `[~] <ngày>`. Hiếu theo dõi tiến độ bằng PLAN; việc làm ngoài PLAN sẽ bị mất dấu giữa các phiên.
+5. Hiếu giao việc mới khi đang có việc `[~]`: việc mới chỉ là chỉnh sửa của chính việc đang dở thì gộp vào (thêm dòng
+   lịch sử phiên bản ở nhật ký của nó). Việc khác hẳn thì commit phần đã xong, ghi ở PLAN việc dở dừng ở đâu
+   (`[~] tạm dừng <ngày> — <lý do>`), rồi mới chuyển. Không rõ làm việc nào trước thì hỏi Hiếu.
 
 Người duyệt duy nhất là Hiếu. Hiếu đọc tài liệu bằng tiếng Việt và theo dõi bằng [trang Tiến độ](/tien-do)
 (`pnpm docs:dev`). Viết cho Hiếu thì dùng lời thường, gọi việc bằng tên rồi mới kèm mã trong ngoặc
@@ -43,6 +46,7 @@ Tìm dòng khớp với thay đổi; một việc thường khớp nhiều dòng
 | Thay đổi | Backend & test | dev-ui (frontend thử) | Mock, demo, seed | Tài liệu |
 |---|---|---|---|---|
 | **Thêm hoặc sửa route FE gọi** | zod schema + controller + use case + unit test (có ca "user khác ⇒ 404"); Swagger sinh từ chính schema zod | type trong `contract.ts`, `api.ts` + `hooks.ts` + component của feature, ghép vào page ([mục 4](#4-dev-ui-frontend-thử)) | kịch bản demo cho route ([mục 5](#5-mock-engine-demo-seed-dữ-liệu-vàng)) | route lệch spec ⇒ sửa spec trước rồi sinh lại bảng route ([mục 7](#7-đồng-bộ-ba-nguồn)); dòng trong bảng màn hình của dev-ui/README |
+| **Route mới chưa có trong spec** | như dòng trên, sau khi spec đã có route | như dòng trên | như dòng trên | **không tự đặt mã**: tra [route-mapping.md](reference/route-mapping.md) lấy số kế tiếp còn trống của nhóm (vd. PJ8, PJ9 đã có), thêm vào bản sao spec (`ROUTES_NEW`) rồi sinh lại bảng route; việc mới đặt ở bảng của đợt cần nó, cột Route ghi "mới" như `OBX-03`. **Đăng lên artifact cần Hiếu đồng ý** (bản chia sẻ cho tổ chức); chưa đăng thì ghi chỗ lệch vào PLAN ([mục 7](#7-đồng-bộ-ba-nguồn)) |
 | **Đổi hình dạng response/view** | sửa view + `z.ZodType<View>` | `pnpm dev-ui:verify` sẽ đỏ ở typecheck ⇒ sửa chỗ dùng | sửa điều kiện kiểm trong kịch bản demo | nhật ký ghi rõ khác Python ở đâu (nếu có) |
 | **Bảng hoặc cột mới** | Record + `app.entities.ts`; **sinh** migration (`db:migrate:generate`), `db:migrate:check`, revert rồi migrate lại; thêm tên bảng vào `src/app.entities.spec.ts` | — | seed nếu dev-ui cần dữ liệu (`scripts/seed-showcase.ts`); demo kiểm bằng `ctx.sql()` | [database-schema.md](reference/database-schema.md); tên cột snake_case giữ nguyên |
 | **Module nghiệp vụ mới** | theo [how-to-add-a-module.md](how-to-add-a-module.md); `public-api.ts` là bề mặt duy nhất | feature mới cùng tên module trong `dev-ui/src/features/` | kịch bản demo mới | nhật ký mới |
@@ -58,7 +62,9 @@ Tìm dòng khớp với thay đổi; một việc thường khớp nhiều dòng
 ### Thứ tự một lượt làm (định nghĩa xong ở [PLAN](PLAN.md#cách-đọc))
 
 1. PLAN: `[ ]` → `[~] <ngày>`.
-2. Đổi API hay hợp đồng Engine ⇒ sửa `src/contracts/` và `docs/reference/` trước (luật 4).
+2. Hợp đồng trước code (luật 4): route FE gọi ⇒ spec và `docs/reference/` (route-mapping, database-schema); hợp đồng
+   Engine hay sự kiện ⇒ `src/contracts/` và `docs/reference/engine-contract.md`. `src/contracts/` chỉ dành cho Engine và
+   sự kiện; hình dạng request/response cho FE nằm ở schema zod và view của module.
 3. Code theo [architecture.md](architecture.md); máy canh là `pnpm test:architecture`.
 4. Unit test use case với fake repo (`test/support/`).
 5. Migration nếu đổi schema (sinh bằng script, không viết tay; ngoại lệ duy nhất ghi ở PLAN).
@@ -79,7 +85,10 @@ Tìm dòng khớp với thay đổi; một việc thường khớp nhiều dòng
   integration.md.
 - **Module gặp nhau** chỉ qua `public-api.ts`. Kiểm sở hữu bằng join đọc bảng module khác là chấp nhận được (điểm
   kiến trúc chờ Hiếu xem: [023 mục 2](journal/023-tong-hop-diem-tranh-cai.md#2-hiếu-xem-lại-kiến-trúc)); **ghi** bảng
-  module khác thì không.
+  module khác thì không. Cần dữ liệu khác của module kia (đếm, tóm tắt…) ⇒ module đó export một port qua
+  `public-api.ts`, không join thêm.
+- **Spec không nói rõ** (có tính bản ghi đã xoá mềm không, project đã xoá trả gì…) ⇒ làm như Python nếu Python có;
+  không có thì tự chọn và ghi thành điểm tranh cãi "tạm chọn" trong nhật ký.
 - **Lỗi:** `AppError` + envelope chuẩn; không tồn tại và của người khác đều trả 404 (quyết định D15).
 - **Ngôn ngữ trong code:** comment, message lỗi, Swagger summary, tên test viết tiếng Anh (luật 9).
 - Chạy local: `pnpm docker:up` (Postgres 5432, Redis 6379, MinIO), chép `.env.example` thành `.env`,
@@ -125,7 +134,12 @@ Riêng phần tin nhắn và stream:
 | Seed | `scripts/seed-dev.ts` (user dev), `scripts/seed-showcase.ts` (hội thoại mẫu cho dev-ui) | dev-ui hoặc thử tay cần dữ liệu mới |
 | Dữ liệu vàng | `test/fixtures/ui-message-golden.json`, sinh bằng `scripts/golden/ui_message_golden.py` chạy với virtualenv của repo chatbot | Python đổi cách chiếu UIMessage, hoặc cần thêm ca. **Không sửa tay**: sinh lại từ code Python thật |
 
-Chuỗi trong kịch bản demo viết tiếng Anh. Câu giải thích trong kịch bản chỉ ghi hành vi đã kiểm.
+- **Demo:** mỗi file trong `scenarios/` gom kịch bản của một module; mỗi kịch bản (`id`) là một luồng người dùng thấy được.
+  Task thêm route vào luồng đã có thì thêm bước vào kịch bản đó; luồng mới thì thêm kịch bản mới trong file của module.
+  Cả hai trường hợp đều sửa bảng kịch bản trong demo.md (cột Task).
+- **Seed:** chỉ seed dữ liệu mà API chưa tạo được (tin nhắn trước W4, thứ Engine ghi). Tạo được qua API thì tạo bằng
+  dev-ui hoặc demo, không seed.
+- Chuỗi trong kịch bản demo viết tiếng Anh. Câu giải thích trong kịch bản chỉ ghi hành vi đã kiểm.
 
 ## 6. Tài liệu
 
@@ -136,7 +150,7 @@ glossary trước. Đổi thiết kế ⇒ **sửa thẳng mọi chỗ cũ** (g�
 | Tài liệu | Sửa khi | Cách |
 |---|---|---|
 | [PLAN](PLAN.md) | bắt đầu, xong một việc; có yêu cầu mới; Hiếu quyết hoặc duyệt | đổi trạng thái; thêm dòng việc; "Việc cần Hiếu quyết"; một dòng ở bảng Nhật ký cuối file; sửa "Cập nhật lần cuối" |
-| Nhật ký `docs/journal/NNN-*.md` | mỗi chức năng xong; sửa chức năng sau review | theo [mẫu](journal/README.md#mẫu-cho-file-mới): **Đọc thêm**, phần dễ hiểu, kỹ thuật, request/response thật, điểm tranh cãi `TC-n`, **lịch sử phiên bản**. Kết quả test chép từ lần chạy thật |
+| Nhật ký `docs/journal/NNN-*.md` | mỗi chức năng xong; sửa chức năng sau review | việc mới trong PLAN ⇒ nhật ký mới (số kế tiếp); chỉnh sửa hay mở rộng một việc đã có nhật ký ⇒ thêm phiên bản vào nhật ký đó (vd. UI-02 là 024 v1.1). Theo [mẫu](journal/README.md#mẫu-cho-file-mới): **Đọc thêm**, phần dễ hiểu, kỹ thuật, request/response thật, điểm tranh cãi `TC-n`, **lịch sử phiên bản**. Kết quả test chép từ lần chạy thật |
 | [README nhật ký](journal/README.md) | nhật ký mới; trạng thái đổi; điểm tranh cãi mới | dòng ở bảng Danh sách (cột Task dùng mã PLAN, trang đọc lấy nhãn đợt từ đây); dòng ở bảng Điểm tranh cãi |
 | [023 tổng hợp điểm tranh cãi](journal/023-tong-hop-diem-tranh-cai.md) | thêm điểm mới; điểm đổi trạng thái | chuyển dòng giữa các nhóm, sửa số đếm, thêm dòng lịch sử phiên bản. Điểm đổi trạng thái mà chức năng không đổi thì không sửa dòng trạng thái ở nhật ký gốc |
 | [glossary.md](glossary.md) | thuật ngữ, ký hiệu mới hoặc đổi | sửa cả spec mục 0b trong cùng lượt |
@@ -161,7 +175,8 @@ Ba nguồn phải khớp nhau: **spec artifact** (bản chia sẻ cho tổ chứ
 Python** (hành vi và DB thật của hệ cũ), **repo này**.
 
 - **Spec:** kéo về hoặc đẩy lên theo [docs/spec/README.md](spec/README.md). Kéo/đẩy cần công cụ artifact của agent;
-  agent không có công cụ đó thì báo Hiếu, không tự chép tay. Spec đổi bảng route ⇒ sinh lại route-mapping; đổi mục 0b
+  agent không có công cụ đó thì báo Hiếu, không tự chép tay. Artifact là bản chia sẻ cho tổ chức: **đẩy lên cần Hiếu
+  đồng ý** như push. Sửa bản sao trong repo rồi code tiếp được; chưa đẩy thì ghi chỗ lệch vào PLAN tới khi đẩy. Spec đổi bảng route ⇒ sinh lại route-mapping; đổi mục 0b
   ⇒ sửa glossary; đổi thiết kế ⇒ sửa tài liệu repo.
 - **Python:** artifact đã đối chiếu tới commit `80d9bc9b` của repo chatbot. Đầu mỗi đợt, ở repo chatbot chạy
   `git log 80d9bc9b..HEAD -- app/api app/alembic app/models app/schemas`. Có thay đổi ⇒ cập nhật spec rồi sinh lại
@@ -183,8 +198,8 @@ Python** (hành vi và DB thật của hệ cũ), **repo này**.
   chọn khác phương án đang chạy ⇒ báo phần code phải sửa trước khi sửa.
 - **Cần Hiếu quyết** mà chưa tới hạn ⇒ ghi vào "Việc cần Hiếu quyết" (gọi bằng tên, trỏ về `TC-n`, ghi hạn), chạy
   tiếp theo phương án tạm, hỏi lại đúng lúc bắt đầu task ở cột Hạn. Không chặn việc khác.
-- **Không tự push, tạo PR hay deploy** (luật 6). Hiếu bảo push trong lượt nào thì push lượt đó, không suy ra cho lượt
-  sau.
+- **Không tự push, tạo PR, deploy hay đăng lên artifact** (luật 6). Hiếu bảo push trong lượt nào thì push lượt đó,
+  không suy ra cho lượt sau.
 
 ## 9. Lệnh hay dùng
 

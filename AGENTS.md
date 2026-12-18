@@ -13,7 +13,8 @@
    nào chạm bảng Engine; cần dữ liệu thì qua API nội bộ, sự kiện Redis Streams hoặc kèm trong request.
 3. **`pnpm verify` xanh** trước khi đánh `[r]`/`[x]`. Chưa chạy thì nói chưa chạy.
    Mỗi chức năng xong ⇒ viết/cập nhật **nhật ký** `docs/journal/` (dễ hiểu + kỹ thuật + `TC-n` + lịch sử phiên bản).
-4. **Contract trước code**: đổi API/hợp đồng Engine ⇒ sửa `src/contracts/` và `docs/reference/` trước.
+4. **Contract trước code**: đổi route FE gọi ⇒ sửa spec (`docs/spec/`) và `docs/reference/` trước; đổi hợp đồng Engine
+   hay sự kiện ⇒ sửa `src/contracts/` và `docs/reference/` trước.
 5. **Spec là nguồn sự thật**: route theo [route-mapping.md](docs/reference/route-mapping.md), cột theo
    [database-schema.md](docs/reference/database-schema.md). Tên cột snake_case giữ nguyên.
    Không `synchronize`. Không kết nối DB của Engine. Chỗ spec còn giả định "DB dùng chung" thì

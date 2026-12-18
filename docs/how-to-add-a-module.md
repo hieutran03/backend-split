@@ -4,7 +4,8 @@ Ví dụ: module `feedback` (task FB-01).
 
 ## 1. Lấy task
 
-Sửa [PLAN.md](PLAN.md): `[ ]` → `[~] (<ngày bắt đầu>)` (WIP = 1, xem [AGENTS.md](../AGENTS.md)), commit.
+Sửa [PLAN.md](PLAN.md): `[ ]` → `[~] (<ngày bắt đầu>)` (WIP = 1, xem [AGENTS.md](../AGENTS.md)). Trạng thái đổi trong
+cùng commit với phần việc (luật 1), không commit riêng.
 
 ## 2. Tra spec
 
@@ -37,7 +38,7 @@ Controller dùng chính schema zod để sinh tài liệu (không viết DTO cla
 @ApiTags('feedback') @ApiBearerAuth(BEARER_AUTH) @Controller(...)
 ...
 @Post()
-@ApiOperation({ summary: 'Gửi feedback (A30)' })
+@ApiOperation({ summary: 'Rate a message (A30)' }) // English (AGENTS rule 9)
 @ApiZodBody(createFeedbackSchema)                    // cùng schema với ZodValidationPipe
 @ApiEnvelope(feedbackViewSchema, { status: 201 })    // z.ZodType<FeedbackView> để compiler canh lệch
 @ApiErrors(400, 401, 404, 409)
@@ -77,7 +78,7 @@ Engine có **database riêng** ([integration.md](integration.md)) — không có
 ## 6. Kiểm tra
 
 ```bash
-pnpm verify           # typecheck + lint + unit + architecture + build
+pnpm verify           # typecheck + lint + unit + architecture + build + dev-ui:verify + docs:build
 pnpm dev              # chạy thử, token: pnpm -s token:dev
 ```
 
