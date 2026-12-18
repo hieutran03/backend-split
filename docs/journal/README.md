@@ -40,6 +40,7 @@ File đặt tên `NNN-ten-chuc-nang.md`, số tăng dần theo thứ tự làm. 
 | 023 | [Tổng hợp điểm tranh cãi](023-tong-hop-diem-tranh-cai.md) | SYNC-03 | 2026-11-30 | chờ review |
 | 024 | [Giao diện thử (dev-ui) bằng React + AI SDK v6](024-dev-ui.md) | UI-01, UI-02, UI-03 | 2026-12-01 | chờ review |
 | 025 | [Spec về repo, trang đọc tài liệu, mục "Đọc thêm"](025-trang-doc-tai-lieu.md) | SYNC-04, SYNC-05 | 2026-12-10 | chờ review |
+| 026 | [Hướng dẫn cho agent](026-huong-dan-agent.md) | SYNC-06 | 2026-12-18 | chờ review |
 
 ## Điểm tranh cãi
 
@@ -130,6 +131,7 @@ Xếp theo nhóm (ai cần quyết, hạn, đang chạy tạm gì) và theo mố
 | TC-81 | `pnpm verify` build trang đọc để kiểm link | tạm chọn | 025 |
 | TC-82 | Link tới file code trong trang đọc mở bằng VS Code | tạm chọn | 025 |
 | TC-83 | Nhãn đợt của nhật ký suy từ PLAN, không khai tay | tạm chọn | 025 |
+| TC-84 | Hướng dẫn cho agent ở file riêng, AGENTS.md trỏ tới | tạm chọn | 026 |
 
 Số `TC-n` đánh liên tục toàn dự án (không reset theo file) để trích dẫn ngắn gọn.
 

@@ -10,7 +10,7 @@
 
 ## Tóm tắt dễ hiểu
 
-Dự án có 83 điểm tranh cãi (TC-1…TC-83). Mỗi điểm nằm trong nhật ký của chức năng sinh ra nó, rải ở 24 file. Muốn biết
+Dự án có 84 điểm tranh cãi (TC-1…TC-84). Mỗi điểm nằm trong nhật ký của chức năng sinh ra nó, rải ở 25 file. Muốn biết
 "còn gì phải quyết, quyết trước khi nào" thì phải mở từng file.
 
 File này gom tất cả về một chỗ, xếp theo việc cần làm:
@@ -30,7 +30,7 @@ này không chép lại.
 | Hiếu xem lại kiến trúc | 2 | [2](#2-hiếu-xem-lại-kiến-trúc) |
 | Còn mở, Claude tự giải | 1 | [3](#3-còn-mở-claude-tự-giải) |
 | Hoãn tới khi có bảng | 3 | [4](#4-hoãn-tới-khi-có-bảng) |
-| Claude đã tự chọn, chốt khi Hiếu review | 35 | [5](#5-claude-đã-tự-chọn-chốt-khi-hiếu-review) |
+| Claude đã tự chọn, chốt khi Hiếu review | 36 | [5](#5-claude-đã-tự-chọn-chốt-khi-hiếu-review) |
 | Đã đóng | 34 | [6](#6-đã-đóng) |
 
 ## Theo mốc: cần chốt gì để làm tiếp
@@ -115,6 +115,7 @@ review nhật ký gốc (phần lớn nằm trong các nhật ký còn "chờ re
 | `pnpm verify` có build trang đọc | Có: link hay `#mục` gãy là đỏ, thêm khoảng 6 giây | [025 · TC-81](025-trang-doc-tai-lieu.md#tc-81--pnpm-verify-có-build-trang-đọc-kiểm-link-không) |
 | Link tới file code trong trang đọc | Mở trong VS Code (`vscode://file/…`) | [025 · TC-82](025-trang-doc-tai-lieu.md#tc-82--link-tới-file-code-trong-trang-đọc-mở-bằng-gì) |
 | Nhãn đợt của nhật ký (lọc ở trang đọc) | Suy từ bảng PLAN chứa việc đầu tiên; mỗi nhật ký một nhãn | [025 · TC-83](025-trang-doc-tai-lieu.md#tc-83--nhãn-đợt-của-nhật-ký-suy-từ-plan-hay-khai-tay-trong-nhật-ký) |
+| Hướng dẫn cho agent | File riêng `docs/huong-dan-agent.md`, AGENTS.md giữ luật và trỏ tới | [026 · TC-84](026-huong-dan-agent.md#tc-84--hướng-dẫn-cho-agent-file-riêng-hay-viết-thẳng-vào-agentsmd) |
 
 ### Đăng nhập và logout
 
@@ -257,6 +258,7 @@ Không có điểm mới.
 | v1.4 | 2026-12-10 | TC-28, TC-30 chuyển từ mục 5 sang mục 6 (nhóm mới "Hiếu chốt khi duyệt từng nhật ký") | Hiếu duyệt nhật ký 009 |
 | v1.5 | 2026-12-10 | Thêm TC-83 (nhật ký 025 v1.2) vào mục 5 | Điểm mới khi thêm nhãn đợt cho trang đọc |
 | v1.6 | 2026-12-18 | Mục 5 trỏ tới bảng nhật ký thay vì ghi cứng dải "010–025 chờ review" | Dải này cũ đi mỗi lần duyệt một nhật ký (010 vừa duyệt) |
+| v1.7 | 2026-12-18 | Thêm TC-84 (nhật ký 026) vào mục 5 | Điểm mới từ hướng dẫn cho agent |
 
 ## Gợi ý review
 

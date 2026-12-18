@@ -81,6 +81,11 @@ pnpm verify           # typecheck + lint + unit + architecture + build
 pnpm dev              # chạy thử, token: pnpm -s token:dev
 ```
 
-Xong ⇒ viết nhật ký `docs/journal/`, đổi `[~]` → `[r]` trong PLAN (chỉ Hiếu chuyển `[r]` → `[x]`), thêm 1 dòng Nhật ký.
+## 7. dev-ui và demo
 
-Muốn xem chạy thật từ đầu tới cuối: thêm một kịch bản vào `scripts/demo/scenarios/` rồi `pnpm demo --only <id>` ([demo.md](demo.md)).
+- Giao diện thử: thêm feature `dev-ui/src/features/feedback/` (cùng tên module), type lấy qua
+  `dev-ui/src/shared/api/contract.ts`, ghép vào page; các bước ở [huong-dan-agent.md mục 4](huong-dan-agent.md#4-dev-ui-frontend-thử).
+- Demo: thêm một kịch bản vào `scripts/demo/scenarios/` rồi `pnpm demo --only <id>` ([demo.md](demo.md)).
+
+Xong ⇒ viết nhật ký `docs/journal/`, đổi `[~]` → `[r]` trong PLAN (chỉ Hiếu chuyển `[r]` → `[x]`), thêm 1 dòng Nhật ký.
+Danh sách đầy đủ những chỗ phải cập nhật: [huong-dan-agent.md mục 2](huong-dan-agent.md#2-đổi-gì-thì-cập-nhật-những-đâu).

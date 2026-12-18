@@ -146,6 +146,7 @@ export default defineConfig({
         text: 'Bắt đầu',
         items: [
           { text: 'Hướng dẫn đọc & duyệt', link: '/docs/huong-dan-doc' },
+          { text: 'Hướng dẫn cho agent', link: '/docs/huong-dan-agent' },
           { text: 'Tiến độ (từ PLAN)', link: '/tien-do' },
           { text: 'PLAN — kế hoạch & trạng thái', link: '/docs/PLAN' },
           { text: 'Luật làm việc (AGENTS)', link: '/AGENTS' },

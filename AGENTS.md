@@ -1,5 +1,8 @@
 # AGENTS.md — luật chung cho mọi agent và người
 
+> Đây là luật. **Cách làm** (đầu phiên làm gì, đổi gì thì cập nhật những đâu: code, dev-ui, mock Engine, demo, tài liệu,
+> spec; duyệt với Hiếu ra sao) ở [docs/huong-dan-agent.md](docs/huong-dan-agent.md): đọc trước khi bắt đầu việc.
+
 1. **Anchor là [docs/PLAN.md](docs/PLAN.md).** Claude làm chính, Hiếu review. Đầu mỗi buổi đọc
    PLAN (+ mục "Ghi chú review"). Bắt đầu/xong task ⇒ sửa trạng thái (`[~]` → `[r]`) trong cùng
    commit. WIP = 1. Chỉ Hiếu chuyển `[r]` → `[x]` (hoặc Claude sau khi đã sửa theo review).

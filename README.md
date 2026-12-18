@@ -8,6 +8,7 @@ Backend và Engine có **database riêng**; dữ liệu đi qua API nội bộ, 
 dùng chung và object storage — xem [docs/integration.md](docs/integration.md).
 
 - Kế hoạch & tiến độ: **[docs/PLAN.md](docs/PLAN.md)** ← đọc trước
+- Agent (và người mới) làm việc trên repo: luật ở [AGENTS.md](AGENTS.md), cách làm ở [docs/huong-dan-agent.md](docs/huong-dan-agent.md)
 - Cách đọc tài liệu & duyệt việc: [docs/huong-dan-doc.md](docs/huong-dan-doc.md); đọc mọi tài liệu ở một chỗ: `pnpm docs:dev` → **http://localhost:5174** ([docs-site/README.md](docs-site/README.md))
 - Spec gốc (artifact "Chatbot Backend Split"), bản sao trong repo: [docs/spec/](docs/spec/README.md)
 - Thuật ngữ & ký hiệu (dùng chung với artifact): [docs/glossary.md](docs/glossary.md)
